@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro do Bazar</title>
+<!-- Protótipo estático, Direção B "registro de catálogo". Rascunho: não versionado.
+     Itens reais de data/bazar.json (gerado por script; texto verbatim). -->
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+/* Espelho dos tokens do style.css (o style.css não é carregado aqui para não
+   trazer layout da nav). Valores idênticos aos de hoje. */
+:root {
+    --bg-primary: #0a0a0c; --bg-secondary: #12121a; --bg-tertiary: #1a1a24; --bg-card: #15151f;
+    --gold: #d4af37; --gold-light: #f4d03f;
+    --text-primary: #e8e6e3; --text-secondary: #a09c94; --text-muted: #6b6560; --text-muted-forte: #8a8580;
+    --border-color: #2a2a35;
+    --font-heading: 'Cinzel', serif; --font-body: 'Crimson Text', serif; --font-gothic: 'UnifrakturMaguntia', cursive;
+    --amber: #e08b2c; --amber-dim: #8a5518; --roxo: #6d4aa0; --roxo-claro: #c084fc;
+
+    /* ---- NOVOS (proposta) ---- */
+    /* texto de raridade: igual a --rar-* exceto Lixo (#8b6b6b = 3.6:1 no card; este = 5.5:1) */
+    --rar-lixo-tx: #a88a8a;
+    /* família Categoria: osso, neutro (não é raridade nem região) */
+    --fam-cat: #cfc6b3;
+    /* família Ofício: carimbo âmbar (lei de cor: âmbar neutro fora de Raridade/Região) */
+    --fam-of: var(--amber);
+    --fam-of-bd: color-mix(in srgb, var(--amber) 55%, transparent);
+    --fam-of-bg: #e08b2c0d;
+    /* família Tag (ação): pílula neutra */
+    --fam-tag: #b9b2a6; --fam-tag-bg: #1d1b24; --fam-tag-bd: #34303c;
+    /* rótulo tabular do rodapé */
+    --fam-rotulo: var(--text-muted-forte);
+    /* foco */
+    --foco: var(--amber);
+}
+
+/* cores de raridade — convenção fixa do sistema (igual ao bazar.css) */
+.rar-lixo       { --rc: var(--rar-lixo); --rbg: var(--rar-lixo-bg); --rbd: var(--rar-lixo-bd); --rtx: var(--rar-lixo-tx); }
+.rar-ordinario  { --rc: var(--rar-ordinario); --rbg: var(--rar-ordinario-bg); --rbd: var(--rar-ordinario-bd); }
+.rar-incomum    { --rc: var(--rar-incomum); --rbg: var(--rar-incomum-bg); --rbd: var(--rar-incomum-bd); }
+.rar-exotico    { --rc: var(--rar-exotico); --rbg: var(--rar-exotico-bg); --rbd: var(--rar-exotico-bd); }
+.rar-luxaria    { --rc: var(--rar-luxaria); --rbg: var(--rar-luxaria-bg); --rbd: var(--rar-luxaria-bd); }
+
+/* regra que o ficha.js injeta hoje (sem camada: vence o bazar.css em camada) */
+.kf-addbtn{display:inline-block;margin-left:8px;background:rgba(212,175,55,.12);color:#d4af37;border:1px solid rgba(212,175,55,.4);border-radius:4px;padding:1px 7px;cursor:pointer;font-size:11px;font-family:Cinzel,serif;vertical-align:middle;user-select:none}
+.kf-addbtn:hover{background:rgba(212,175,55,.25)}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    margin: 0; background: var(--bg-primary); color: var(--text-primary);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+}
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg { flex: 0 0 auto; }
+
+/* ================================================================ FOCO
+   Só teclado (:focus-visible). Contorno âmbar + brilho sutil que respira.
+   Vale para links, botões, campos e tudo com tabindex. */
+@property --brilho { syntax: '<number>'; inherits: false; initial-value: .55; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgb(224 139 44 / calc(var(--brilho) * .22)),
+                0 0 18px -3px rgb(224 139 44 / var(--brilho));
+    animation: foco-brilho 1.8s ease-in-out infinite alternate;
+}
+@keyframes foco-brilho { from { --brilho: .32; } to { --brilho: .72; } }
+
+/* ================================================================ MESA + ESCALA */
+.mesa {
+    --card-min: 270px; --card-fs: 16px; --linhas: 4; --lista-fs: 14.5px;
+    max-width: 1500px; margin: 0 auto; padding: 20px 16px 48px;
+}
+.mesa:has(#esc-p:checked)  { --card-min: 220px; --card-fs: 14px;   --linhas: 3; --lista-fs: 13px; }
+.mesa:has(#esc-g:checked)  { --card-min: 330px; --card-fs: 17.5px; --linhas: 5; --lista-fs: 16px; }
+.mesa:has(#esc-gg:checked) { --card-min: 410px; --card-fs: 19px;   --linhas: 6; --lista-fs: 17.5px; }
+
+.topo h1 { font-family: var(--font-heading); color: var(--gold); font-size: 1.5rem; margin: 0 0 .2rem; letter-spacing: .04em; }
+.topo p { margin: 0 0 1rem; color: var(--text-secondary); max-width: 70ch; }
+.barra {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem;
+    padding: .6rem .8rem; margin-bottom: 1.1rem;
+    background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px;
+}
+.barra-rot { font-family: var(--font-heading); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; color: var(--text-muted-forte); }
+
+/* controle de escala: radiogroup nativo (setas trocam o passo) */
+.escala { display: flex; align-items: center; gap: .5rem; border: 0; margin: 0; padding: 0; }
+.escala legend { float: left; margin-right: .5rem; }
+.escala-segs { display: inline-flex; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
+.escala input { position: absolute; opacity: 0; pointer-events: none; }
+.escala label {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .28rem .6rem; cursor: pointer;
+    font-family: var(--font-heading); font-size: .74rem; letter-spacing: .06em;
+    color: var(--text-secondary); background: var(--bg-tertiary);
+    border-right: 1px solid var(--border-color);
+    transition: color .15s, background .15s;
+}
+.escala label:last-of-type { border-right: 0; }
+.escala label i { display: block; border: 1.3px solid currentColor; border-radius: 2px; }
+.escala label:hover { color: var(--text-primary); }
+.escala input:checked + label { color: #f4f1ea; background: #241809; box-shadow: inset 0 -2px 0 var(--amber); }
+.escala input:focus-visible + label {
+    outline: 2px solid var(--foco); outline-offset: -2px;
+    box-shadow: inset 0 0 14px -2px rgb(224 139 44 / .5), inset 0 -2px 0 var(--amber);
+}
+.chk { display: inline-flex; align-items: center; gap: .45rem; color: var(--text-secondary); cursor: pointer; font-size: .95rem; }
+.chk input { accent-color: var(--amber); width: 15px; height: 15px; }
+.legenda { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .85rem; color: var(--text-secondary); }
+.legenda b { color: var(--text-primary); font-weight: 600; }
+
+h2.secao { font-family: var(--font-heading); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted-forte); margin: 1.6rem 0 .7rem; border-bottom: 1px solid var(--border-color); padding-bottom: .35rem; }
+
+/* ================================================================ GRADE */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min), 100%), 1fr));
+    gap: calc(var(--card-fs) * .9);
+}
+
+/* ================================================================ CARD
+   Tudo em em: o passo de escala só troca --card-fs e --card-min. */
+/* padrão sem especificidade: a .rar-* do mesmo nó sempre vence */
+:where(.item-card) { --rc: var(--rar-ordinario); --rbg: var(--rar-ordinario-bg); --rbd: var(--rar-ordinario-bd); --rtx: var(--rc); }
+.item-card {
+    --spine: .28em;
+    --marca: linear-gradient(transparent, transparent);
+    font-size: var(--card-fs);
+    position: relative;
+    display: flex; flex-direction: column; gap: .62em;
+    height: 100%;
+    padding: .95em 1em .8em 1.25em;
+    border: 1px solid var(--border-color);
+    border-left-width: 0;
+    border-radius: .55em;
+    background:
+        var(--marca) 0 .95em / .6em 1.9em no-repeat,
+        linear-gradient(var(--rc), var(--rc)) 0 0 / var(--spine) 100% no-repeat,
+        linear-gradient(90deg, color-mix(in srgb, var(--rbg) 70%, transparent), transparent 46%),
+        linear-gradient(160deg, #17161f, #0f0e15);
+    cursor: pointer;
+    transition: transform .22s cubic-bezier(.34, 1.4, .5, 1), border-color .2s, background-size .2s, box-shadow .2s;
+}
+/* hover: sobe 2px, lombada engrossa, borda assume a raridade, fio de luz no topo */
+.item-card:hover {
+    --spine: .42em;
+    transform: translateY(-2px);
+    border-color: var(--rbd);
+    box-shadow: 0 18px 40px -22px #000, 0 0 0 1px color-mix(in srgb, var(--rbd) 60%, transparent) inset;
+}
+.item-card::after {
+    content: ''; position: absolute; inset: 0 0 auto .4em; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rc), transparent);
+    opacity: 0; transform: scaleX(.4);
+    transition: opacity .3s, transform .45s cubic-bezier(.34, 1.4, .5, 1);
+}
+.item-card:hover::after { opacity: .8; transform: scaleX(1); }
+.item-card:hover .item-name { color: var(--gold-light); }
+/* receita aberta no painel */
+.item-card.selecionado {
+    border-color: var(--amber-dim);
+    box-shadow: 0 0 0 1px var(--amber-dim) inset, 0 0 24px -8px var(--amber);
+}
+/* foco de teclado no card: contorno + brilho âmbar vencem hover e seleção */
+.item-card:focus-visible {
+    border-color: var(--rbd);
+    box-shadow: 0 0 0 4px rgb(224 139 44 / calc(var(--brilho) * .22)),
+                0 0 18px -3px rgb(224 139 44 / var(--brilho));
+}
+/* na mochila: marca-página verde sobre a lombada + selo ×N */
+.item-card.tem { --marca: linear-gradient(var(--tem), var(--tem)); }
+/* Luxária: varredura lenta de brilho (some com movimento reduzido) */
+.item-card.rar-luxaria::before {
+    content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, #f4d03f14 50%, transparent 62%);
+    background-size: 280% 100%;
+    animation: brilho 7s linear infinite;
+}
+@keyframes brilho { from { background-position: 180% 0; } to { background-position: -80% 0; } }
+
+/* ---- cabeçalho: medalhão | nome + linha de metadados | carimbo */
+.item-head { display: flex; align-items: flex-start; gap: .7em; }
+.item-med {
+    flex: 0 0 auto; width: 2.55em; height: 2.55em;
+    display: grid; place-items: center;
+    border-radius: 26%; background: var(--rbg); border: 1px solid var(--rbd);
+    color: var(--rc); overflow: hidden;
+}
+.item-med svg { width: 1.45em; height: 1.45em; }
+.item-med img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item-tit { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .22em; }
+.item-nomeln { display: flex; align-items: baseline; gap: .45em; }
+.item-name {
+    font-family: var(--font-heading); font-weight: 600; color: var(--gold);
+    font-size: 1.06em; line-height: 1.22; overflow-wrap: break-word; min-width: 0;
+    transition: color .2s;
+}
+.bz-selo-n {
+    flex: 0 0 auto; font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: .72em; line-height: 1; padding: .22em .4em; border-radius: 4px;
+    color: var(--tem); background: var(--tem-bg); border: 1px solid #2d5a3d;
+}
+
+/* linha de metadados: tipografia por família, cor só na raridade e no calor */
+.item-linha {
+    margin: 0; font-size: .8em; line-height: 1.5; color: var(--text-secondary);
+    display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .42em;
+}
+.item-linha > * { display: inline-flex; align-items: baseline; gap: .3em; white-space: nowrap; }
+.item-linha > * + *::before { content: '·'; color: var(--text-muted); margin-right: .12em; }
+.m-rar {
+    color: var(--rtx); font-family: var(--font-heading); font-weight: 600;
+    font-size: .86em; letter-spacing: .09em; text-transform: uppercase;
+}
+.m-rar svg { width: 1em; height: 1em; align-self: center; }
+.m-cat { color: var(--fam-cat); font-family: var(--font-heading); font-size: .86em; letter-spacing: .09em; text-transform: uppercase; }
+.m-arq { font-style: italic; color: var(--text-primary); }
+.m-reg { color: var(--text-secondary); }
+/* calor 1–8: a mesma cor e o mesmo número da trilha de Região dos filtros */
+.calor {
+    --h: calc(190deg - var(--r, 0) * 24deg);
+    display: inline-block; align-self: center;
+    font-family: var(--mono); font-size: .8em; line-height: 1.25; font-style: normal;
+    padding: 0 .3em; border-radius: 3px 3px 1px 1px;
+    color: hsl(var(--h) 60% 66%);
+    background: hsl(var(--h) 40% 13%);
+    border-bottom: 2px solid hsl(var(--h) 50% 40%);
+}
+.calor-quest { color: var(--text-secondary); background: #1b1826; border-bottom: 2px dashed #6a6280; }
+
+/* carimbo de ofício: canto superior direito, borda dupla, levemente torto */
+.item-carimbo {
+    flex: 0 0 auto; display: grid; justify-items: center; gap: .12em;
+    min-width: 2.9em; padding: .32em .42em .26em;
+    color: var(--fam-of); background: var(--fam-of-bg);
+    border: 3px double var(--fam-of-bd); border-radius: .3em;
+    transform: rotate(-3deg);
+}
+.item-carimbo svg { width: 1.3em; height: 1.3em; }
+.carimbo-of { display: none; font: 600 .56em/1.1 var(--font-heading); letter-spacing: .08em; text-transform: uppercase; }
+.mesa:has(#esc-g:checked, #esc-gg:checked) .carimbo-of { display: block; }
+.item-cd { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: .72em; line-height: 1; white-space: nowrap; }
+/* Bancada: alcançável = carimbo verde; difícil = carimbo tracejado */
+.item-card.alcancavel .item-carimbo { color: var(--tem); border-color: color-mix(in srgb, var(--tem) 50%, transparent); background: #6ee7a00d; }
+.item-card.dificil .item-carimbo { border-style: dashed; border-width: 1.5px; }
+
+/* ---- efeito */
+.item-efeito {
+    margin: 0; font-size: .93em; line-height: 1.52; color: var(--text-primary);
+    display: -webkit-box; -webkit-line-clamp: var(--linhas); -webkit-box-orient: vertical; overflow: hidden;
+}
+/* ---- tags: único lugar com chip (ação: buscar a tag) */
+.item-chips { display: flex; flex-wrap: wrap; gap: .32em; }
+.tag {
+    font: .74em/1.2 var(--font-body); letter-spacing: .01em;
+    padding: .16em .62em; border-radius: 999px;
+    color: var(--fam-tag); background: var(--fam-tag-bg); border: 1px solid var(--fam-tag-bd);
+    cursor: pointer; transition: color .15s, border-color .15s;
+}
+.tag::before { content: '#'; color: var(--text-muted); margin-right: .1em; }
+.tag:hover { color: var(--amber); border-color: var(--amber-dim); }
+.item-aviso {
+    display: flex; align-items: center; gap: .4em; margin: 0;
+    font-size: .76em; color: var(--amber);
+    background: #e08b2c14; border: 1px solid var(--amber-dim); border-radius: .4em; padding: .25em .55em;
+}
+.bz-ico-aviso { width: 1.2em; height: 1.2em; }
+
+/* ---- rodapé tabular: Valor | CR | Slot, com a ação no canto */
+.item-meta {
+    margin-top: auto;
+    display: flex; gap: 1.2em; align-items: flex-end;
+    padding: .55em 92px 0 0;
+    border-top: 1px solid var(--border-color);
+    font-size: .8em;
+}
+.item-meta > span { display: grid; gap: .12em; }
+.item-meta b {
+    font: 600 .7em/1 var(--font-heading); letter-spacing: .13em; text-transform: uppercase;
+    color: var(--fam-rotulo);
+}
+.item-meta .v { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--text-primary); white-space: nowrap; }
+.item-meta .item-valor { color: var(--gold-light); }
+.v-slot { display: inline-flex; align-items: center; gap: .3em; }
+.v-slot .emp { width: 1.1em; height: 1.1em; color: var(--text-secondary); }
+.mesa:has(#esc-p:checked) .item-meta > span:nth-child(3) { display: none; }
+/* o ficha.js põe o botão no fim de .item-head; aqui ele desce ao canto do rodapé */
+.item-card > .item-head > .kf-addbtn { position: absolute; right: 1em; bottom: .85em; margin: 0; }
+
+/* ================================================================ LISTA
+   Mesma gramática: lombada na 1ª célula, raridade só em texto+glifo, calor na
+   região, carimbo pequeno no CD. Colunas e ordenação de hoje. */
+.registro { container: registro / inline-size; }
+.bz-tabela { width: 100%; border-collapse: collapse; font-size: var(--lista-fs); }
+.bz-tabela thead th {
+    background: var(--bg-tertiary); color: var(--text-muted-forte);
+    font: 600 .7em/1.2 var(--font-heading); letter-spacing: .1em; text-transform: uppercase;
+    text-align: left; padding: .6em .6em; white-space: nowrap;
+    border-bottom: 1px solid var(--amber-dim);
+}
+.bz-tabela tbody tr { border-bottom: 1px solid var(--border-color); cursor: pointer; transition: background .16s; }
+.bz-tabela tbody tr:hover { background: #ffffff07; }
+.bz-tabela tbody tr:focus-visible { outline-offset: -2px; }
+.bz-tabela tbody tr.selecionado { background: #e08b2c10; }
+.bz-tabela td { padding: .55em .6em; vertical-align: top; color: var(--text-secondary); overflow-wrap: anywhere; }
+.bz-tabela td.c-nome {
+    background:
+        linear-gradient(var(--rc), var(--rc)) 0 0 / .22em 100% no-repeat,
+        linear-gradient(90deg, color-mix(in srgb, var(--rbg) 70%, transparent), transparent 80%);
+    padding-left: .8em; min-width: 11em;
+}
+.bz-tabela tr.tem td.c-nome { background:
+        linear-gradient(var(--tem), var(--tem)) 0 .55em / .45em 1.5em no-repeat,
+        linear-gradient(var(--rc), var(--rc)) 0 0 / .22em 100% no-repeat,
+        linear-gradient(90deg, color-mix(in srgb, var(--rbg) 70%, transparent), transparent 80%); }
+.c-nome-in { display: flex; gap: .55em; align-items: flex-start; }
+.c-med { flex: 0 0 auto; width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 26%; background: var(--rbg); border: 1px solid var(--rbd); color: var(--rc); overflow: hidden; }
+.c-med svg { width: 1.15em; height: 1.15em; }
+.c-med img { width: 100%; height: 100%; object-fit: cover; }
+.c-nome-tx { display: flex; flex-direction: column; gap: .1em; min-width: 0; }
+.c-nome-tx .item-name { font-size: 1em; }
+.c-nome-tx .bz-selo-n { align-self: flex-start; }
+.c-sub { font-style: italic; color: var(--text-primary); font-size: .88em; }
+.bz-tabela tr:hover .item-name { color: var(--gold-light); }
+.bz-tabela td.c-raridade, .bz-tabela td.c-categoria, .bz-tabela td.c-valor, .bz-tabela td.c-cd { white-space: nowrap; }
+.bz-tabela .m-rar, .bz-tabela .m-cat { display: inline-flex; align-items: center; gap: .3em; font-size: .78em; }
+.bz-tabela td.c-efeito { color: var(--text-primary); min-width: 8rem; }
+.bz-tabela td.c-efeito span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bz-tabela tbody tr:hover td.c-efeito span { -webkit-line-clamp: 6; }
+.bz-tabela td.c-valor { font-family: var(--mono); color: var(--gold-light); }
+.bz-tabela .m-reg { display: inline-flex; align-items: baseline; gap: .35em; }
+.of-mini { display: inline-flex; align-items: center; gap: .35em; }
+.of-mini svg { width: 1.2em; height: 1.2em; color: var(--fam-of); }
+.of-nao { color: var(--text-muted-forte); font-style: italic; }
+.cd-selo {
+    display: inline-block; font-family: var(--mono); font-size: .9em; line-height: 1;
+    padding: .2em .38em; color: var(--fam-of); background: var(--fam-of-bg);
+    border: 3px double var(--fam-of-bd); border-radius: .25em;
+}
+.c-vazio { color: var(--text-muted-forte); }
+@container registro (max-width: 899px) { .bz-tabela .c-obtencao, .bz-tabela .c-regiao { display: none; } }
+@container registro (max-width: 699px) { .bz-tabela .c-categoria { display: none; } }
+
+/* ================================================================ MOVIMENTO REDUZIDO
+   Opção do site (no protótipo: a caixa na barra) + preferência do sistema.
+   Tira deslocamento, varredura, fio de luz e a respiração do foco; o brilho fica parado. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .item-card:hover { transform: none; }
+    .item-card.rar-luxaria::before { opacity: 0; }
+}
+html:has(#mov:checked) *, html:has(#mov:checked) *::before, html:has(#mov:checked) *::after { transition: none !important; animation: none !important; }
+html:has(#mov:checked) .item-card:hover { transform: none; }
+html:has(#mov:checked) .item-card.rar-luxaria::before { opacity: 0; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="ico-arma" viewBox="0 0 24 24">
+        <path d="M4 20l3-3M6.5 17.5 4.2 19.8M17.8 3.2l3 .0.0 3L11 16l-3-3 9.8-9.8ZM8 13l3 3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6.6 14.4 9.6 17.4 7.8 19.2 4.8 16.2Z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      </symbol>
+<symbol id="ico-armadura" viewBox="0 0 24 24">
+        <path d="M12 2.6 19.4 5v6.4c0 4.6-3 8-7.4 10-4.4-2-7.4-5.4-7.4-10V5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M12 4.6v16M8.2 7.4v8.2M15.8 7.4v8.2" fill="none" stroke="currentColor" stroke-width=".9" opacity=".65"/>
+      </symbol>
+<symbol id="ico-escudo" viewBox="0 0 24 24">
+        <path d="M12 2.8c2.6 1.5 5 2.2 7.2 2.2 0 7.6-2.2 12.6-7.2 16.2C7 17.6 4.8 12.6 4.8 5c2.2 0 4.6-.7 7.2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M12 7.2 13.6 11h3.8l-3 2.6 1.1 3.8L12 15.2 8.5 17.4l1.1-3.8-3-2.6h3.8Z" fill="none" stroke="currentColor" stroke-width=".9" opacity=".7"/>
+      </symbol>
+<symbol id="ico-consumivel" viewBox="0 0 24 24">
+        <path d="M10 2.6h4M10.6 2.6v5.2L6.4 16.2c-1.1 2.3.2 4.6 2.6 4.6h6c2.4 0 3.7-2.3 2.6-4.6l-4.2-8.4V2.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7.6 14.4c2 .9 3 .9 4.4 0s2.4-.9 4.4 0" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      </symbol>
+<symbol id="ico-municao" viewBox="0 0 24 24">
+        <path d="M12 2.4 15 8.6v9.2l-3 3.8-3-3.8V8.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M9 8.6h6M12 11v7" fill="none" stroke="currentColor" stroke-width=".9" opacity=".65"/>
+      </symbol>
+<symbol id="ico-bugiganga" viewBox="0 0 24 24">
+        <path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M12 2.8v3M12 18.2v3M21.2 12h-3M5.8 12h-3M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1M18.5 18.5l-2.1-2.1M7.6 7.6 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </symbol>
+<symbol id="ico-magico" viewBox="0 0 24 24">
+        <path d="M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 0 0 0-17.6Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M12 6.6 13.8 11l4.4.4-3.4 2.9 1.1 4.3L12 16.2 8.1 18.6l1.1-4.3-3.4-2.9 4.4-.4Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".8"/>
+      </symbol>
+<symbol id="ico-material" viewBox="0 0 24 24">
+        <path d="M3.4 14.6 7 9.4h10l3.6 5.2-3.6 5.2H7Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M7 9.4 9.4 4.2h5.2L17 9.4M9.4 14.6h5.2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+      </symbol>
+<symbol id="ico-lixo" viewBox="0 0 24 24">
+        <path d="M5.6 7.8c1.6-1.9 3.4-1.2 5 .1 1.7 1.4 3.4 2.1 5 .2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M4.4 12.6c2.4 2 4.2.6 6.2-.6 2-1.2 4.2-1.5 5.8 1.2M6.6 18c2.6-1.4 4-.4 6.4.6 1.6.7 3 .4 3.9-.9" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".75"/>
+      </symbol>
+<symbol id="of-ferraria" viewBox="0 0 24 24">
+        <path d="M4 12.8h12.4c1.4 0 2.8-.6 3.6-1.6v2.2c-.8 1.2-2 1.8-3.4 1.8H14l-.8 2.6h2.4v1.8H8.4v-1.8h2.4l-.8-2.6H7.2c-1.8 0-3-1.1-3.2-2.4ZM12.3 2.1 16.6 6.3 14.9 8 10.6 3.7ZM12.7 5.9 7.6 11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.2 8.8l1.8.6M18.8 2.8l1-1.2M20 5.6h1.6" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round" opacity=".65"/>
+      </symbol>
+<symbol id="of-engenharia" viewBox="0 0 24 24">
+        <path d="M9.9 5.8 10.1 3.6h3.8l.2 2.2A6.6 6.6 0 0 1 16.3 7l2-.9 1.9 3.4-1.7 1.2a6.6 6.6 0 0 1 0 2.6l1.7 1.2-1.9 3.4-2-.9a6.6 6.6 0 0 1-2.2 1.2l-.2 2.2h-3.8l-.2-2.2A6.6 6.6 0 0 1 7.7 17l-2 .9-1.9-3.4 1.7-1.2a6.6 6.6 0 0 1 0-2.6L3.8 9.5l1.9-3.4 2 .9a6.6 6.6 0 0 1 2.2-1.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width=".9" opacity=".65"/>
+      </symbol>
+<symbol id="of-alquimia" viewBox="0 0 24 24">
+        <path d="M12.2 11.8A4.8 4.8 0 1 0 12.7 15L20.2 16.8M12.2 11.8 20.6 15.4 20.2 16.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6.8" cy="15.6" r="1.1" fill="none" stroke="currentColor" stroke-width=".9" opacity=".65"/>
+        <circle cx="9.2" cy="12.6" r=".6" fill="none" stroke="currentColor" stroke-width=".9" opacity=".65"/>
+      </symbol>
+<symbol id="of-sobrevivencia" viewBox="0 0 24 24">
+        <path d="M12 2.8c2.6 2.8 4 5 4 7 0 2.2-1.8 3.8-4 3.8s-4-1.6-4-3.8c0-1.6.8-2.8 2-3.8.2 1.4.8 2.2 1.6 2.6.2-2 .4-3.8.4-5.8ZM4.4 20.6 19.6 16M4.4 16l15.2 4.6M5 18.3h14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 13.6c-1.1 0-1.9-.7-1.9-1.7 0-.8.7-1.7 1.9-2.6 1.2.9 1.9 1.8 1.9 2.6 0 1-.8 1.7-1.9 1.7Z" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" opacity=".65"/>
+      </symbol>
+<symbol id="of-nenhum" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M6.6 17.4 17.4 6.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+<symbol id="rar-lixo" viewBox="0 0 16 16"><path d="M3 8h10M5.5 5.6 8 8l-2.5 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="rar-ordinario" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="rar-incomum" viewBox="0 0 16 16"><path d="M8 2.6 13.4 8 8 13.4 2.6 8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="rar-exotico" viewBox="0 0 16 16"><path d="M8 1.8 9.7 6.3 14.2 8 9.7 9.7 8 14.2 6.3 9.7 1.8 8 6.3 6.3Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+<symbol id="rar-luxaria" viewBox="0 0 16 16"><path d="M2.2 12.4 3.4 4l3 3.4L8 2.6l1.6 4.8 3-3.4 1.2 8.4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M2.6 14h10.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+<symbol id="ico-empilhavel" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="6.4" ry="2.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5.6 7v3.6c0 1.3 2.9 2.4 6.4 2.4s6.4-1.1 6.4-2.4V7M5.6 10.6v3.6c0 1.3 2.9 2.4 6.4 2.4s6.4-1.1 6.4-2.4v-3.6M5.6 14.2v3.2c0 1.3 2.9 2.4 6.4 2.4s6.4-1.1 6.4-2.4v-3.2" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+<symbol id="ico-aviso" viewBox="0 0 24 24"><path d="M12 3.8 21 19.4H3Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 9.6v4.8M12 16.6v.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+</svg>
+<main class="mesa">
+  <header class="topo">
+    <h1>Registro do Bazar</h1>
+    <p>Direção B, "registro de catálogo". Doze itens reais do <code>data/bazar.json</code>. A lombada e o medalhão dizem a raridade, a linha abaixo do nome diz o resto, o carimbo diz como fabricar. Só as tags são chips, porque são as únicas coisas clicáveis.</p>
+  </header>
+
+  <div class="barra">
+    <fieldset class="escala">
+      <legend class="barra-rot">Escala</legend>
+      <span class="escala-segs" role="presentation">
+        <input type="radio" name="esc" id="esc-p"><label for="esc-p" title="Pequena: mais cards por linha"><i style="width:7px;height:7px"></i>P</label>
+        <input type="radio" name="esc" id="esc-m" checked><label for="esc-m" title="Média (padrão)"><i style="width:9px;height:9px"></i>M</label>
+        <input type="radio" name="esc" id="esc-g"><label for="esc-g" title="Grande"><i style="width:11px;height:11px"></i>G</label>
+        <input type="radio" name="esc" id="esc-gg"><label for="esc-gg" title="Gigante: leitura confortável"><i style="width:13px;height:13px"></i>GG</label>
+      </span>
+    </fieldset>
+    <label class="chk"><input type="checkbox" id="mov"> Movimento reduzido</label>
+    <div class="legenda">
+      <span><b>Cimitarra</b>: receita aberta</span>
+      <span><b>Bola, Apito</b>: na mochila</span>
+      <span><b>Apito</b>: alcançável</span>
+      <span><b>Armadura Viva</b>: difícil</span>
+      <span>Tab: foco âmbar</span>
+    </div>
+  </div>
+
+  <h2 class="secao">Cards</h2>
+  <section class="grade" aria-label="Itens do Bazar em cards">
+<article class="item-card rar-exotico selecionado" data-n="Cimitarra do Caçador" data-id="item-cimitarra-do-cacador" data-kf-tipo="item" data-kf-id="item-cimitarra-do-cacador" style="--i:0" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-arma"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-cimitarra-do-cacador">Cimitarra do Caçador</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-exotico"/></svg>Exótico</span><span class="m-cat">Arma</span><span class="m-arq">Leve Cortante</span><span class="m-reg"><span class="calor" style="--r:5" title="Calor 6 de 8">6</span>Cordilheira Cristalina</span></p></div><span class="item-carimbo" title="Ferraria CD 17"><svg class="" aria-hidden="true"><use href="#of-ferraria"/></svg><span class="carimbo-of">Ferraria</span><span class="item-cd">CD 17</span><span class="sr">Ofício: Ferraria, CD 17</span></span><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">Leve Cortante +2. 3d6 Cortante (Destreza). +2 em Atacar. Atacar(1), Arremessar(1). +1d6 Necrótico por categoria de tamanho do alvo acima da sua. Efeito: Dilacerar (2 Stamina): seu próximo ataque aplica Sangramento 1 no acerto. Requisito: Destreza ≥ 12.</p><div class="item-meta"><span><b>Valor</b><span class="v item-valor">5d12+180</span></span><span><b>CR</b><span class="v">3</span></span><span><b>Slot</b><span class="v">Equip.</span></span></div></article>
+<article class="item-card rar-luxaria" data-n="Fio do Oblívio" data-id="item-fio-do-oblivio" data-kf-tipo="item" data-kf-id="item-fio-do-oblivio" style="--i:1" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-arma"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-fio-do-oblivio">Fio do Oblívio</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-luxaria"/></svg>Luxária</span><span class="m-cat">Arma</span><span class="m-arq">Arremesso</span><span class="m-reg"><span class="calor calor-quest" title="Fora da escala de calor">&#8212;</span>Único/Quest</span></p></div><span class="item-carimbo" title="Ferraria CD 21"><svg class="" aria-hidden="true"><use href="#of-ferraria"/></svg><span class="carimbo-of">Ferraria</span><span class="item-cd">CD 21</span><span class="sr">Ofício: Ferraria, CD 21</span></span><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">Arremesso +3. 4d8 Perfurante (Destreza). +3 em Atacar. Atacar(1). Alcance 9 m. Consome 1 munição (Conjunto de Arremesso) por cena de combate. + 1d8 Cortante. Na sua rodada, como ação livre, faça um ataque contra todas as criaturas em até 6 m para cada marca de Sangramento aplicada a elas. A PMA é contada separadamente para cada alvo: o segundo ataque contra a mesma criatura sofre −5, o terceiro −10, e assim por diante; ao trocar de alvo a PMA zera. 3x/Descanso Longo. Efeito: Dilacerar (2 Stamina): seu próximo ataque aplica Sangramento 1 no acerto. Requisito: Destreza ≥ 14.</p><div class="item-meta"><span><b>Valor</b><span class="v item-valor">6d20+620</span></span><span><b>CR</b><span class="v">—</span></span><span><b>Slot</b><span class="v">Equip.</span></span></div></article>
+<article class="item-card rar-luxaria dificil" data-n="Armadura Viva" data-id="item-armadura-viva" data-kf-tipo="item" data-kf-id="item-armadura-viva" style="--i:2" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-armadura"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-armadura-viva">Armadura Viva</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-luxaria"/></svg>Luxária</span><span class="m-cat">Armadura</span><span class="m-arq">Pesada</span><span class="m-reg"><span class="calor" style="--r:6" title="Calor 7 de 8">7</span>Ermo das Cinzas</span></p></div><span class="item-carimbo" title="Ferraria CD 21"><svg class="" aria-hidden="true"><use href="#of-ferraria"/></svg><span class="carimbo-of">Ferraria</span><span class="item-cd">CD 21</span><span class="sr">Ofício: Ferraria, CD 21</span></span><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">[Pesada] Ar 7. Orgânica: na primeira vez que você recebe dano em cada combate, ganha +2 Ar até o próximo descanso longo. -1,5 m Movimento.</p><p class="item-aviso"><svg class="bz-ico-aviso" aria-hidden="true"><use href="#ico-aviso"/></svg>CD 21 — acima da sua régua confortável (13), ainda alcançável.</p><div class="item-meta"><span><b>Valor</b><span class="v item-valor">6d20+620</span></span><span><b>CR</b><span class="v">4+</span></span><span><b>Slot</b><span class="v">Equip.</span></span></div></article>
+<article class="item-card rar-incomum tem" data-n="Bola de Eletricidade" data-id="item-bola-de-eletricidade" data-kf-tipo="item" data-kf-id="item-bola-de-eletricidade" style="--i:3" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-consumivel"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-bola-de-eletricidade">Bola de Eletricidade</span><span class="bz-selo-n" title="No inventário: 3">&#215;3</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-incomum"/></svg>Incomum</span><span class="m-cat">Consumível</span><span class="m-reg"><span class="calor" style="--r:2" title="Calor 3 de 8">3</span>Emaranhado de Raízes</span></p></div><span class="item-carimbo" title="Alquimia CD 12"><svg class="" aria-hidden="true"><use href="#of-alquimia"/></svg><span class="carimbo-of">Alquimia</span><span class="item-cd">CD 12</span><span class="sr">Ofício: Alquimia, CD 12</span></span><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">2d6 Elétrico. Contra alvo de metal: +1d6 e Atordoado.</p><div class="item-chips"><button type="button" class="tag" title="Buscar &#8220;Arremesso&#8221;">Arremesso</button><button type="button" class="tag" title="Buscar &#8220;Ofensivo&#8221;">Ofensivo</button><button type="button" class="tag" title="Buscar &#8220;Uso Único&#8221;">Uso Único</button></div><div class="item-meta"><span><b>Valor</b><span class="v item-valor">4d10+45</span></span><span><b>CR</b><span class="v">2</span></span><span><b>Slot</b><span class="v">Bugig.</span></span></div></article>
+<article class="item-card rar-exotico" data-n="Couro Bestial" data-id="item-couro-bestial" data-kf-tipo="item" data-kf-id="item-couro-bestial" style="--i:4" tabindex="0"><div class="item-head"><span class="item-med"><img src="../../images/materiais/couro-bestial.webp" alt="" loading="lazy" decoding="async"></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-couro-bestial">Couro Bestial</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-exotico"/></svg>Exótico</span><span class="m-cat">Material</span><span class="m-reg"><span class="calor" style="--r:4" title="Calor 5 de 8">5</span>Terras Livres</span></p></div><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">Ingrediente-base de craft (couro). Usado em receitas de Ferraria e Engenharia da raridade Exótico. Empilhável: pesa 1 bugiganga a cada 10 unidades.</p><div class="item-meta"><span><b>Valor</b><span class="v item-valor">4d10+45</span></span><span><b>CR</b><span class="v">3</span></span><span><b>Slot</b><span class="v v-slot">Bugig.<svg class="emp" aria-hidden="true"><use href="#ico-empilhavel"/></svg><span class="sr"> empilhável, 10 unidades = 1 de peso</span></span></span></div></article>
+<article class="item-card rar-ordinario alcancavel tem" data-n="Apito" data-id="item-apito" data-kf-tipo="item" data-kf-id="item-apito" style="--i:5" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-bugiganga"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-apito">Apito</span><span class="bz-selo-n" title="No inventário: 1">&#215;1</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-ordinario"/></svg>Ordinário</span><span class="m-cat">Bugiganga</span><span class="m-reg"><span class="calor" style="--r:1" title="Calor 2 de 8">2</span>Bosque Corrompido</span></p></div><span class="item-carimbo" title="Engenharia CD 10"><svg class="" aria-hidden="true"><use href="#of-engenharia"/></svg><span class="carimbo-of">Engenharia</span><span class="item-cd">CD 10</span><span class="sr">Ofício: Engenharia, CD 10</span></span><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">Sinal sonoro audível a até 300m. Coordena grupo ou alerta.</p><div class="item-chips"><button type="button" class="tag" title="Buscar &#8220;Sinalização&#8221;">Sinalização</button></div><div class="item-meta"><span><b>Valor</b><span class="v item-valor">2d10+10</span></span><span><b>CR</b><span class="v">1</span></span><span><b>Slot</b><span class="v">Bugig.</span></span></div></article>
+<article class="item-card rar-luxaria" data-n="Coroa de Kha" data-id="item-coroa-de-kha" data-kf-tipo="item" data-kf-id="item-coroa-de-kha" style="--i:6" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-magico"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-coroa-de-kha">Coroa de Kha</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-luxaria"/></svg>Luxária</span><span class="m-cat">Item Mágico</span><span class="m-reg"><span class="calor calor-quest" title="Fora da escala de calor">&#8212;</span>Único/Quest</span></p></div><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">Uma coroa de energia primordial amarela com seções sólidas roxas. Sintonizar-se com esse item leva 2 Descansos Longos. Enquanto sintonizado: +1 em todos os atributos; +1 em Vitalidade, Vigor e Ressonância. Item único.</p><div class="item-chips"><button type="button" class="tag" title="Buscar &#8220;Suporte&#8221;">Suporte</button></div><div class="item-meta"><span><b>Valor</b><span class="v item-valor">6d20+620</span></span><span><b>CR</b><span class="v">—</span></span><span><b>Slot</b><span class="v">Bugig.</span></span></div></article>
+<article class="item-card rar-exotico" data-n="Escudo Espelhado" data-id="item-escudo-espelhado" data-kf-tipo="item" data-kf-id="item-escudo-espelhado" style="--i:7" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-escudo"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-escudo-espelhado">Escudo Espelhado</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-exotico"/></svg>Exótico</span><span class="m-cat">Escudo</span><span class="m-reg"><span class="calor" style="--r:4" title="Calor 5 de 8">5</span>Terras Livres</span></p></div><span class="item-carimbo" title="Ferraria CD 17"><svg class="" aria-hidden="true"><use href="#of-ferraria"/></svg><span class="carimbo-of">Ferraria</span><span class="item-cd">CD 17</span><span class="sr">Ofício: Ferraria, CD 17</span></span><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">+3 Defender ao usar a reação Defender. 1x por combate: reflete um projétil mágico de volta. -1,5 m Movimento.</p><div class="item-meta"><span><b>Valor</b><span class="v item-valor">5d12+180</span></span><span><b>CR</b><span class="v">3</span></span><span><b>Slot</b><span class="v">Equip.</span></span></div></article>
+<article class="item-card rar-incomum" data-n="Flechas Elétricas" data-id="item-flechas-eletricas" data-kf-tipo="item" data-kf-id="item-flechas-eletricas" style="--i:8" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-municao"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-flechas-eletricas">Flechas Elétricas</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-incomum"/></svg>Incomum</span><span class="m-cat">Munição</span><span class="m-arq">Distância Simples</span><span class="m-reg"><span class="calor" style="--r:3" title="Calor 4 de 8">4</span>Costas Rochosas</span></p></div><span class="item-carimbo" title="Engenharia CD 13"><svg class="" aria-hidden="true"><use href="#of-engenharia"/></svg><span class="carimbo-of">Engenharia</span><span class="item-cd">CD 13</span><span class="sr">Ofício: Engenharia, CD 13</span></span><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">[Distância Simples] +1d4 Elétrico no acerto. Crítico: Desorientado. Empilhável: pesa 1 bugiganga a cada 10 unidades.</p><div class="item-chips"><button type="button" class="tag" title="Buscar &#8220;Munição/Distância Simples&#8221;">Munição/Distância Simples</button></div><div class="item-meta"><span><b>Valor</b><span class="v item-valor">4d10+45</span></span><span><b>CR</b><span class="v">2</span></span><span><b>Slot</b><span class="v v-slot">Bugig.<svg class="emp" aria-hidden="true"><use href="#ico-empilhavel"/></svg><span class="sr"> empilhável, 10 unidades = 1 de peso</span></span></span></div></article>
+<article class="item-card rar-luxaria" data-n="Veneno da Viúva Pálida" data-id="item-veneno-da-viuva-palida" data-kf-tipo="item" data-kf-id="item-veneno-da-viuva-palida" style="--i:9" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-consumivel"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-veneno-da-viuva-palida">Veneno da Viúva Pálida</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-luxaria"/></svg>Luxária</span><span class="m-cat">Consumível</span><span class="m-reg"><span class="calor" style="--r:6" title="Calor 7 de 8">7</span>Ermo das Cinzas</span></p></div><span class="item-carimbo" title="Alquimia CD 21"><svg class="" aria-hidden="true"><use href="#of-alquimia"/></svg><span class="carimbo-of">Alquimia</span><span class="item-cd">CD 21</span><span class="sr">Ofício: Alquimia, CD 21</span></span><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">Aplicado em arma: +3d6 Veneno por 3 ataques. Cada acerto: Fortitude ou Paralisado 1 rodada. Empilhável: pesa 1 bugiganga a cada 10 unidades.</p><div class="item-meta"><span><b>Valor</b><span class="v item-valor">6d20+620</span></span><span><b>CR</b><span class="v">4+</span></span><span><b>Slot</b><span class="v v-slot">Bugig.<svg class="emp" aria-hidden="true"><use href="#ico-empilhavel"/></svg><span class="sr"> empilhável, 10 unidades = 1 de peso</span></span></span></div></article>
+<article class="item-card rar-ordinario" data-n="Grevas de Couro" data-id="item-grevas-de-couro" data-kf-tipo="item" data-kf-id="item-grevas-de-couro" style="--i:10" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-armadura"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-grevas-de-couro">Grevas de Couro</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-ordinario"/></svg>Ordinário</span><span class="m-cat">Armadura</span><span class="m-arq">Leve</span><span class="m-reg"><span class="calor" style="--r:1" title="Calor 2 de 8">2</span>Bosque Corrompido</span></p></div><span class="item-carimbo" title="Ferraria CD 10"><svg class="" aria-hidden="true"><use href="#of-ferraria"/></svg><span class="carimbo-of">Ferraria</span><span class="item-cd">CD 10</span><span class="sr">Ofício: Ferraria, CD 10</span></span><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">[Leve] Ae(Perfurante, 3).</p><div class="item-meta"><span><b>Valor</b><span class="v item-valor">2d10+10</span></span><span><b>CR</b><span class="v">1</span></span><span><b>Slot</b><span class="v">Equip.</span></span></div></article>
+<article class="item-card rar-lixo" data-n="Botão de Osso" data-id="item-botao-de-osso" data-kf-tipo="item" data-kf-id="item-botao-de-osso" style="--i:11" tabindex="0"><div class="item-head"><span class="item-med"><svg class="" aria-hidden="true"><use href="#ico-lixo"/></svg></span><div class="item-tit"><div class="item-nomeln"><span class="item-name" data-prever="item-botao-de-osso">Botão de Osso</span></div><p class="item-linha"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-lixo"/></svg>Lixo</span><span class="m-cat">Lixo</span><span class="m-reg"><span class="calor" style="--r:0" title="Calor 1 de 8">1</span>Cinturão Silencioso</span></p></div><span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></div><p class="item-efeito">Botão primitivo esculpido em osso. Vendor trash.</p><div class="item-meta"><span><b>Valor</b><span class="v item-valor">1d8+2</span></span><span><b>CR</b><span class="v">&lt;1</span></span><span><b>Slot</b><span class="v">Bugig.</span></span></div></article>
+  </section>
+
+  <h2 class="secao">Lista</h2>
+  <div class="registro">
+    <table class="bz-tabela">
+      <thead><tr>
+        <th class="c-nome" aria-sort="ascending">Nome</th><th class="c-raridade">Raridade</th><th class="c-categoria">Categoria</th>
+        <th class="c-efeito">Efeito</th><th class="c-valor">Valor</th><th class="c-obtencao">Obtenção</th>
+        <th class="c-regiao">Região</th><th class="c-craft">Ofício</th><th class="c-cd">CD</th>
+      </tr></thead>
+      <tbody>
+<tr class="item-card rar-incomum selecionado" data-n="Machado de Duas Cabeças" data-id="item-machado-de-duas-cabecas" data-kf-tipo="item" data-kf-id="item-machado-de-duas-cabecas" tabindex="0"><td class="c-nome" data-prever="item-machado-de-duas-cabecas"><div class="c-nome-in"><span class="c-med"><svg class="" aria-hidden="true"><use href="#ico-arma"/></svg></span><span class="c-nome-tx"><span class="item-name">Machado de Duas Cabeças<span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></span><span class="c-sub">Pesada Brutal</span></span></div></td><td class="c-raridade"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-incomum"/></svg>Incomum</span></td><td class="c-categoria"><span class="m-cat">Arma</span></td><td class="c-efeito"><span>Pesada Brutal +1. 3d12 Cortante, Perfurante ou Contundente (Força). +1 em Atacar. Atacar(3). + 1d8 Cortante. Ao acertar, uma segunda criatura a até 1,5 m do alvo recebe metade do dano. Efeito: Executar (3 Stamina): seu próximo ataque tem +1 dado de dano. Requisito: Força ≥ 14.</span></td><td class="c-valor">4d10+45</td><td class="c-obtencao">Drop CR 2 · Emaranhado de Raízes · Loja</td><td class="c-regiao"><span class="m-reg"><span class="calor" style="--r:2" title="Calor 3 de 8">3</span>Emaranhado de Raízes</span></td><td class="c-craft"><span class="of-mini"><svg class="" aria-hidden="true"><use href="#of-ferraria"/></svg>Ferraria</span></td><td class="c-cd"><span class="cd-selo">13</span></td></tr>
+<tr class="item-card rar-luxaria" data-n="Pergaminho — Dádiva de Kha" data-id="item-pergaminho-dadiva-de-kha" data-kf-tipo="item" data-kf-id="item-pergaminho-dadiva-de-kha" tabindex="0"><td class="c-nome" data-prever="item-pergaminho-dadiva-de-kha"><div class="c-nome-in"><span class="c-med"><svg class="" aria-hidden="true"><use href="#ico-consumivel"/></svg></span><span class="c-nome-tx"><span class="item-name">Pergaminho — Dádiva de Kha<span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></span></span></div></td><td class="c-raridade"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-luxaria"/></svg>Luxária</span></td><td class="c-categoria"><span class="m-cat">Consumível</span></td><td class="c-efeito"><span>1 uso: conjura Dádiva de Kha (magia de Conhecimento, Nível 5).</span></td><td class="c-valor">6d20+620</td><td class="c-obtencao">Drop CR 4+ · Ermo das Cinzas · Loja</td><td class="c-regiao"><span class="m-reg"><span class="calor" style="--r:6" title="Calor 7 de 8">7</span>Ermo das Cinzas</span></td><td class="c-craft"><span class="of-mini of-nao">Não-craftável</span></td><td class="c-cd"><span class="c-vazio">—</span></td></tr>
+<tr class="item-card rar-ordinario tem" data-n="Gambeson" data-id="item-gambeson" data-kf-tipo="item" data-kf-id="item-gambeson" tabindex="0"><td class="c-nome" data-prever="item-gambeson"><div class="c-nome-in"><span class="c-med"><svg class="" aria-hidden="true"><use href="#ico-armadura"/></svg></span><span class="c-nome-tx"><span class="item-name">Gambeson<span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></span><span class="bz-selo-n" title="No inventário: 2">&#215;2</span><span class="c-sub">Pesada</span></span></div></td><td class="c-raridade"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-ordinario"/></svg>Ordinário</span></td><td class="c-categoria"><span class="m-cat">Armadura</span></td><td class="c-efeito"><span>[Pesada] Ar 2. Acolchoado: Ae(Contundente, 3). -1,5 m Movimento.</span></td><td class="c-valor">2d10+10</td><td class="c-obtencao">Drop CR 1 · Bosque Corrompido · Loja</td><td class="c-regiao"><span class="m-reg"><span class="calor" style="--r:1" title="Calor 2 de 8">2</span>Bosque Corrompido</span></td><td class="c-craft"><span class="of-mini"><svg class="" aria-hidden="true"><use href="#of-ferraria"/></svg>Ferraria</span></td><td class="c-cd"><span class="cd-selo">10</span></td></tr>
+<tr class="item-card rar-lixo" data-n="Pelo Seboso" data-id="item-pelo-seboso" data-kf-tipo="item" data-kf-id="item-pelo-seboso" tabindex="0"><td class="c-nome" data-prever="item-pelo-seboso"><div class="c-nome-in"><span class="c-med"><svg class="" aria-hidden="true"><use href="#ico-lixo"/></svg></span><span class="c-nome-tx"><span class="item-name">Pelo Seboso<span class="kf-addbtn" title="Guardar no inventário (Shift+clique: 10)">+ inventário</span></span></span></div></td><td class="c-raridade"><span class="m-rar"><svg class="" aria-hidden="true"><use href="#rar-lixo"/></svg>Lixo</span></td><td class="c-categoria"><span class="m-cat">Lixo</span></td><td class="c-efeito"><span>Tufo de pelo imundo. Cheiro terrível. Vendor trash.</span></td><td class="c-valor">1d8+2</td><td class="c-obtencao">Drop CR &lt;1 · Cinturão Silencioso · Loja</td><td class="c-regiao"><span class="m-reg"><span class="calor" style="--r:0" title="Calor 1 de 8">1</span>Cinturão Silencioso</span></td><td class="c-craft"><span class="of-mini of-nao">Não-craftável</span></td><td class="c-cd"><span class="c-vazio">—</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

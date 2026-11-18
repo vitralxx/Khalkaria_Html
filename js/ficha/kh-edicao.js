@@ -608,6 +608,41 @@
       var mn = typeof reg.max.minimo === 'number' ? reg.max.minimo : 0;
       return mn > 0 && soma < mn ? { valor: mn, partes: partes, minimo: mn } : { valor: Math.max(0, soma), partes: partes };
     }
+    var COLUNAS_INV = ['bugigangas', 'equipamentos'];
+    function qtdItem(x) { return Math.max(1, parseInt(obj(x) ? x.qtd : 1, 10) || 1); }
+    // o item do inventário (03 §19): o limite e as cargas são por unidade; a linha
+    // com várias unidades soma (3 usos × 2 = 6), e a conta mostra o "× qtd"
+    function maxDoItem(reg, item, ficha, nos) {
+      var mx = maxUsos(reg, ficha, nos), q = qtdItem(item);
+      if (!mx || q === 1) return mx;
+      return { valor: mx.valor * q, partes: mx.partes.concat([{ rotulo: '× ' + q + ' unidades', valor: null }]), porUnidade: mx.valor, qtd: q };
+    }
+    function cargasDoItem(reg, item) { return obj(reg) && obj(reg.cargas) && typeof reg.cargas.n === 'number' ? reg.cargas.n * qtdItem(item) : null; }
+    function cargasGastas(x) {
+      var c = obj(x) && obj(x.estado) && obj(x.estado.cargas) ? x.estado.cargas : null;
+      return c ? Math.max(0, parseInt(c.gastas, 10) || 0) : 0;
+    }
+    // o dono de um contador (03 §17-19): a entrada (arg = uid), a escolha da
+    // identidade (arg = 'identidade.variante') ou o item do inventário (arg = uid).
+    // -> {en (cópia), nome, item, salva(en) -> a mudança} | {erro}
+    function donoDoUso(f, arg) {
+      var mi = /^identidade\.([a-z]+)$/.exec(str(arg));
+      if (mi) {
+        if (REFS_COM_USOS.indexOf(mi[1]) < 0) return { erro: 'Essa escolha não tem contador de usos.' };
+        var rf = obj(pega(f, arg)) ? clone(pega(f, arg)) : null;
+        if (!rf || !rf.id) return { erro: 'Essa escolha não está mais na ficha.' };
+        return { en: rf, nome: semEmoji(rf.nome), salva: function (x) { return { caminho: arg, valor: x }; } };
+      }
+      var es = clone(lista(f.entradas)), k = es.map(function (e) { return obj(e) ? e.uid : null; }).indexOf(arg);
+      if (k >= 0) return { en: es[k], nome: semEmoji(es[k].cache && es[k].cache.nome), salva: function (x) { es[k] = x; return { caminho: 'entradas', valor: es }; } };
+      var achou = null;
+      COLUNAS_INV.forEach(function (col) {
+        if (achou) return;
+        var l = clone(lista(pega(f, 'inventario.' + col))), j = l.map(function (e) { return obj(e) ? e.uid : null; }).indexOf(arg);
+        if (j >= 0) achou = { en: l[j], item: true, nome: semEmoji(l[j].nome), salva: function (x) { l[j] = x; return { caminho: 'inventario.' + col, valor: l }; } };
+      });
+      return achou || { erro: 'Isso não está mais na ficha.' };
+    }
     function gastosDe(e) {
       var u = obj(e) && obj(e.estado) && obj(e.estado.usos) ? e.estado.usos : null;
       return u ? Math.max(0, parseInt(u.gastos, 10) || 0) : 0;
@@ -707,7 +742,8 @@
         }
         var tmp = Number(pega(f, 'recursos.saude.temporaria')) || 0;
         if (longo && tmp > 0) { mud.push({ caminho: 'recursos.saude.temporaria', valor: 0 }); feitos.push('Saúde temporária ' + fmt(tmp) + ' → 0'); }
-        var U = obj(op.usos) ? op.usos : {}, es = clone(lista(f.entradas)), nus = 0, mudouEs = false;
+        var U = obj(op.usos) ? op.usos : {}, UI = obj(op.usosItens) ? op.usosItens : {};
+        var es = clone(lista(f.entradas)), nus = 0, mudouEs = false;
         es.forEach(function (e) {
           var u = obj(e) && obj(e.estado) && obj(e.estado.usos) ? e.estado.usos : null;
           var per = obj(e) && obj(U[e.id]) ? U[e.id].periodo : null;
@@ -724,7 +760,18 @@
             nus++;
           }
         });
+        // o inventário: uma cópia por coluna, uma mudança por coluna no fim (os usos
+        // do item e o item criado no descanso mexem na mesma lista); as cargas não voltam
+        var invW = {}, invMexeu = {}, nItens = 0;
+        function colW(col) { if (!invW[col]) invW[col] = clone(lista(pega(f, 'inventario.' + col))); return invW[col]; }
+        COLUNAS_INV.forEach(function (col) {
+          colW(col).forEach(function (x) {
+            var per = obj(x) && obj(UI[x.id]) ? UI[x.id].periodo : null;
+            if (gastosDe(x) > 0 && per && regra.usos.indexOf(per) >= 0) { x.estado.usos.gastos = 0; nItens++; invMexeu[col] = true; }
+          });
+        });
         if (nus) feitos.push(nus + (nus === 1 ? ' técnica com usos de volta' : ' técnicas com usos de volta'));
+        if (nItens) feitos.push(nItens + (nItens === 1 ? ' item com usos de volta' : ' itens com usos de volta'));
         // o que a técnica faz no descanso (data/usos.json aoDescansar, 03 §18): o
         // lembrete; o item criado (Kit de Manutenção) soma 1 à pilha que já existe
         var AD = obj(op.aoDescansar) ? op.aoDescansar : {}, temId = {}, lembra = [];
@@ -734,43 +781,33 @@
           if (!temId[id] || !t) return;
           var pilha = null;
           if (a.item) {
-            ['bugigangas', 'equipamentos'].forEach(function (col) {
+            COLUNAS_INV.forEach(function (col) {
               if (pilha) return;
-              var l = clone(lista(pega(f, 'inventario.' + col))), j = -1;
+              var l = colW(col), j = -1;
               l.forEach(function (x, k) { if (j < 0 && obj(x) && KhEstado.normaliza(x.nome) === KhEstado.normaliza(a.item)) j = k; });
-              if (j >= 0) pilha = { col: col, l: l, j: j };
+              if (j >= 0) pilha = { col: col, it: l[j] };
             });
           }
           if (pilha) {
-            var it2 = pilha.l[pilha.j], q2 = Math.max(1, parseInt(it2.qtd, 10) || 1);
-            it2.qtd = q2 + 1;
-            mud.push({ caminho: 'inventario.' + pilha.col, valor: pilha.l });
-            feitos.push(semEmoji(it2.nome) + ' ×' + q2 + ' → ×' + (q2 + 1) + ' (' + temId[id] + ')');
+            var q2 = qtdItem(pilha.it);
+            pilha.it.qtd = q2 + 1;
+            invMexeu[pilha.col] = true;
+            feitos.push(semEmoji(pilha.it.nome) + ' ×' + q2 + ' → ×' + (q2 + 1) + ' (' + temId[id] + ')');
           } else lembra.push(temId[id] + ': ' + t + (a.item ? ' (adicione pelo Bazar)' : ''));
         });
+        Object.keys(invMexeu).forEach(function (col) { mud.push({ caminho: 'inventario.' + col, valor: invW[col] }); });
         var rot = longo ? (sem ? 'Descanso longo sem comida ou luz' : 'Descanso longo') : 'Descanso curto';
         var lem = lembra.length ? ' Lembrete: ' + lembra.join(' · ') + '.' : '';
         if (!mud.length) return { ok: false, erro: rot + ': nada muda sozinho nesta ficha.' + lem + ' A recuperação (os dados) é à mão.' };
         return so(mud, rot, rot + ': ' + feitos.join(' · ') + '.' + lem + ' A recuperação (os dados) é à mão.');
       }
       if ((m = /^uso\.(gastar|devolver)$/.exec(nome))) {
-        // o dono do contador: a entrada (arg = uid) ou a variante/subespécie da
-        // identidade (arg = 'identidade.variante'), que guarda os usos na referência (03 §18)
-        var mi = /^identidade\.([a-z]+)$/.exec(str(arg)), es2 = null, k2 = -1, en = null;
-        if (mi) {
-          if (REFS_COM_USOS.indexOf(mi[1]) < 0) return { ok: false, erro: 'Essa escolha não tem contador de usos.' };
-          en = obj(pega(f, arg)) ? clone(pega(f, arg)) : null;
-          if (!en || !en.id) return { ok: false, erro: 'Essa escolha não está mais na ficha.' };
-        } else {
-          es2 = clone(lista(f.entradas));
-          k2 = es2.map(function (e) { return obj(e) ? e.uid : null; }).indexOf(arg);
-          if (k2 < 0) return { ok: false, erro: 'Essa técnica não está mais na ficha.' };
-          en = es2[k2];
-        }
-        var reg = obj(op.usos) && en.id ? op.usos[en.id] : null;
-        var nm = semEmoji(mi ? en.nome : en.cache && en.cache.nome) || 'Técnica';
+        var dn = donoDoUso(f, arg);
+        if (dn.erro) return { ok: false, erro: dn.erro };
+        var en = dn.en, nm = dn.nome || (dn.item ? 'Item' : 'Técnica');
+        var tab = dn.item ? op.usosItens : op.usos, reg = obj(tab) && en.id ? tab[en.id] : null;
         if (!obj(reg) || !USOS_DA_FICHA[reg.periodo]) return { ok: false, erro: nm + ': sem contador de usos na ficha.' };
-        var mxu = maxUsos(reg, f, op.nos), g = gastosDe(en);
+        var mxu = dn.item ? maxDoItem(reg, en, f, op.nos) : maxUsos(reg, f, op.nos), g = gastosDe(en);
         if (m[1] === 'gastar') {
           if (!mxu) return { ok: false, erro: nm + ': o máximo de usos depende de um número que a ficha não tem.' };
           if (g >= mxu.valor) return { ok: false, erro: nm + ': sem usos até o ' + USOS_DA_FICHA[reg.periodo] + '.' };
@@ -780,7 +817,24 @@
           g--;
         }
         en.estado = Object.assign({}, obj(en.estado) ? en.estado : {}, { usos: { gastos: g } });
-        return so([mi ? { caminho: arg, valor: en } : { caminho: 'entradas', valor: es2 }], (m[1] === 'gastar' ? 'Usar ' : 'Devolver um uso de ') + nm);
+        return so([dn.salva(en)], (m[1] === 'gastar' ? 'Usar ' : 'Devolver um uso de ') + nm);
+      }
+      // as cargas do item sem período (03 §19): só descem; no 0 o item fica Esgotado
+      if ((m = /^carga\.(gastar|devolver)$/.exec(nome))) {
+        var dc = donoDoUso(f, arg);
+        if (dc.erro || !dc.item) return { ok: false, erro: dc.erro || 'Só item tem cargas.' };
+        var it3 = dc.en, nm3 = dc.nome || 'Item', rg = obj(op.usosItens) && it3.id ? op.usosItens[it3.id] : null;
+        var tot = cargasDoItem(rg, it3), gs = cargasGastas(it3);
+        if (tot === null) return { ok: false, erro: nm3 + ': sem cargas na ficha.' };
+        if (m[1] === 'gastar') {
+          if (gs >= tot) return { ok: false, erro: nm3 + ': esgotado.' };
+          gs++;
+        } else {
+          if (gs <= 0) return { ok: false, erro: nm3 + ': nenhuma carga gasta.' };
+          gs--;
+        }
+        it3.estado = Object.assign({}, obj(it3.estado) ? it3.estado : {}, { cargas: { gastas: gs } });
+        return so([dc.salva(it3)], (m[1] === 'gastar' ? 'Usar ' : 'Devolver uma carga de ') + nm3, gs >= tot ? nm3 + ': esgotado.' : undefined);
       }
       if (nome === 'consumir') {
         var inv = obj(f.inventario) ? f.inventario : {}, achou = null;
@@ -799,7 +853,8 @@
     }
 
     return { NOME_AT: NOME_AT, RECURSOS: RECURSOS, REFS: REFS, MANTER: MANTER, MODOS: MODOS, MAX_MOTIVO: MAX_MOTIVO,
-      acao: acao, POR_DESCANSO: POR_DESCANSO, USOS_DA_FICHA: USOS_DA_FICHA, maxUsos: maxUsos, gastosDe: gastosDe, attrsTroca: attrsTroca, evento: evento, restos: restos, mudancaRestos: mudancaRestos, pendenciaOficio: pendenciaOficio, oficios: oficios,
+      acao: acao, POR_DESCANSO: POR_DESCANSO, USOS_DA_FICHA: USOS_DA_FICHA, maxUsos: maxUsos, gastosDe: gastosDe,
+      maxDoItem: maxDoItem, cargasDoItem: cargasDoItem, cargasGastas: cargasGastas, attrsTroca: attrsTroca, evento: evento, restos: restos, mudancaRestos: mudancaRestos, pendenciaOficio: pendenciaOficio, oficios: oficios,
       MAX_TEXTO: MAX_TEXTO, MAX_LISTA: MAX_LISTA, MAX_LORE: MAX_LORE,
       lerNumero: lerNumero, lerInteiro: lerInteiro, campo: campo, ler: ler, mudancas: mudancas, passo: passo,
       grauClicado: grauClicado, rotuloGrau: rotuloGrau, opcoesRef: opcoesRef, opcoesCondicao: opcoesCondicao, chaveItem: chaveItem,

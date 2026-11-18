@@ -372,6 +372,9 @@
         "equipado": { "type": "boolean" },
         "sintonizado": { "type": "boolean" },
         "avulso": { "type": "boolean" },
+        "estado": { "type": "object", "additionalProperties": false, "description": "Estado de jogo do item (03 §19): usos gastos do limite por descanso e cargas gastas (sem período; no 0 o item fica Esgotado). Por linha: o limite e as cargas multiplicam pela qtd.",
+          "properties": { "usos": { "type": ["object", "null"], "additionalProperties": false, "properties": { "gastos": { "type": "integer", "minimum": 0 } } },
+            "cargas": { "type": ["object", "null"], "additionalProperties": false, "properties": { "gastas": { "type": "integer", "minimum": 0 } } } } },
         "situacoes": {
           "type": "array", "uniqueItems": true,
           "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]*#\\d+$" },

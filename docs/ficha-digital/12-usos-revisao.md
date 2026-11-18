@@ -228,6 +228,123 @@ Lembrete no botão de descanso; com `item`, a ficha soma 1 à pilha desse item n
 | automato-auto-reparador | — | Cria 1 Kit de Manutenção por descanso longo. | Kit de Manutenção |
 | teurgo-eterno-aprendiz | — | Você só pode aprender 1 magia por descanso longo. | — |
 
+## Itens do Bazar (03 §19)
+
+Com contador na ficha: **42** · só na Mesa (turno, rodada, combate, cena): **49** · com cargas: **10** · não lidos: **4**. O consumível de uso único fica com o botão Consumir.
+
+| Item | Trecho | Contador na ficha | Cargas | Na Mesa |
+|---|---|---|---|---|
+| Agulha do Vazio | 3x/Descanso Longo | longo / 3 | — | — |
+| Alabarda de Hyven Danificada | 1x/turno | — | — | turno / 1 |
+| Amuleto de Retorno | 1x por descanso longo | longo / 1 | — | — |
+| Amuleto do Vínculo | 1x por descanso longo | longo / 1 | — | — |
+| Anel da Imortalidade | 1x por descanso longo | longo / 1 | — | — |
+| Anel do Deslize | 3x por descanso longo | longo / 3 | — | — |
+| Anel do Último Suspiro | 1x por descanso longo | longo / 1 | — | — |
+| Arco Prismático | 3x/Descanso Longo | longo / 3 | — | — |
+| Arma Marcial Longa | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Longa +1 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Longa +2 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Longa +3 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Pesada | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Pesada +1 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Pesada +2 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Pesada +3 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Precisa | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Precisa +1 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Precisa +2 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Precisa +3 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Versátil | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Versátil +1 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Versátil +2 | 1x/turno | — | — | turno / 1 |
+| Arma Marcial Versátil +3 | 1x/turno | — | — | turno / 1 |
+| Armadura do Imperador | 1x por descanso longo | longo / 1 | — | — |
+| Arpéu Mecânico | 1x por combate | — | — | combate / 1 |
+| Badalo de Kharavel | 3x/Descanso Longo | longo / 3 | — | — |
+| Balestra de Kali | 1x/combate | — | — | combate / 1 |
+| Bastão de Karmath | 1x/turno | — | — | turno / 1 |
+| Bordão Contra-Tempo | 1x/turno | — | — | turno / 1 |
+| Bordão da Sentença | 1x/turno | — | — | turno / 1 |
+| Bordão de Kali | 1x/combate | — | — | combate / 1, turno / 1 |
+| Botas Aracnídeas | 2x por descanso longo | longo / 2 | — | — |
+| Botas da Dimensão | 3x por descanso longo | longo / 3 | — | — |
+| Bracelete do Escudo | 1x por descanso longo | longo / 1 | — | — |
+| Caixa Harmônica | 1 uso por descanso longo | longo / 1 | — | — |
+| Cajado do Vilão | 1x por descanso longo | longo / 1 | — | — |
+| Capa de Deslocamento | 1x por descanso longo | longo / 1 | — | — |
+| Capa do Salto | 1x por descanso longo | longo / 1 | — | — |
+| Capa do Vazio | 1x por descanso longo | longo / 1 | — | — |
+| Cápsula de Reanimação | 3 usos | — | 3 | — |
+| Ceifadora | 3x/Descanso Longo | longo / 3 | — | turno / 1 |
+| Conjunto Ricochete | 1x por turno | — | — | turno / 1 |
+| Conta-gotas de Purificação | 3 usos por descanso longo | longo / 3 | — | — |
+| Coroa do Eco Mental | 1x por descanso longo | longo / 1 | — | — |
+| Cronômetro Estagnante | 1x por descanso longo | longo / 1 | — | — |
+| Emplastro de Regeneração | 1x/Combate | — | — | combate / 1 |
+| Escudo Espelhado | 1x por combate | — | — | combate / 1 |
+| Escudo Primordial | 1x por combate | — | — | combate / 1 |
+| Escudo Rúnico | 1x por combate | — | — | combate / 1 |
+| Expurgador Etérico de Hyven | 3x/Descanso Longo | longo / 3 | — | — |
+| Ferramentas de Escoteiro | Gasto após o uso | — | 1 | — |
+| Fio do Oblívio | 3x/Descanso Longo | longo / 3 | — | — |
+| Foco da Maré | 1x por combate | — | — | combate / 1 |
+| Foco da Premonição | 1x por combate | — | — | combate / 1 |
+| Foco do Demiurgo | 3x/Descanso Longo | longo / 3 | — | — |
+| Foco do Inquebrável | 1x/Descanso Longo | longo / 1 | — | — |
+| Foco do Oráculo | 1x por descanso longo | longo / 1 | — | — |
+| Foices Abissais | 1x/turno | — | — | turno / 1 |
+| Fragmento do Oblívio | 1x/turno | — | — | turno / 1 |
+| Gancho do Carniceiro | 1x/turno | — | — | turno / 1 |
+| Garra Serrilhada | Uma vez por turno | — | — | turno / 1, turno / 1 |
+| Glaive do Artista Marcial | 1x/turno | — | — | turno / 1 |
+| Grilhões de Osh'Kar | 1x por descanso longo | longo / 1 | — | turno / 1 |
+| Guilhotina do Ocaso | 3x/Descanso Longo | longo / 3 | — | — |
+| Guisarma | 1x/turno | — | — | turno / 1 |
+| Juízo Primordial | 3x/Descanso Longo | longo / 3 | — | turno / 1 |
+| Kit de Crime | 3 usos | — | 3 | — |
+| Kit de Disfarce | 3 usos | — | 3 | — |
+| Kit de Ferramentas Básico | 3 usos | — | 3 | — |
+| Kit de Medicina | 3 usos | — | 3 | — |
+| Lâmina de Hyven | 1x/turno | — | — | turno / 1 |
+| Lâmina de Vytália | 1x/turno | — | — | turno / 1 |
+| Lâmina Etérea | 3x/Descanso Longo | longo / 3 | — | — |
+| Lança de Casca-Seiva | 1x/turno | — | — | turno / 1 |
+| Lança do Horizonte Primordial | 3x/Descanso Longo | longo / 3 | — | — |
+| Lança Tectônica | 1x/turno | — | — | turno / 1 |
+| Maça de Karmath | 1x/Descanso Longo | longo / 1 | — | — |
+| Malho de Casca-Raiz | 1x/turno | — | — | turno / 1 |
+| Malho de Kali | 1x/combate | — | — | combate / 1 |
+| Mangual de Kali | 1x/combate | — | — | combate / 1, turno / 1 |
+| Manopla do Trovão | 1x por descanso curto | curto / 1 | — | — |
+| Manopla Trovejante | 1x por descanso longo | longo / 1 | — | — |
+| Marreta Violenta | 1x/turno | — | — | turno / 1 |
+| Martelo Grande do Carcereiro | 1x/turno | — | — | turno / 1 |
+| Máscara dos Mil Rostos | 1x por descanso longo | longo / 1 | — | — |
+| Núcleo de Sobrecarga | 3 usos | — | 3 | — |
+| Óculos do Vidente | 1x por cena | — | — | cena / 1 |
+| Olho do Tirano | 1x por descanso longo | longo / 1 | — | — |
+| Pedaço de Carvão | ~10 usos | — | ~10 | — |
+| Pedra de Amolar Gasta | Último uso restante | — | 1 | — |
+| Pedra de Mensagem | 1x por descanso longo | longo / 1 | — | — |
+| Punho de Mundarak | 1x por descanso longo | longo / 1 | — | — |
+| Rapieira de Kali | 1x/turno | — | — | turno / 1 |
+| Regulador Temporal | 3 usos | — | 3 | — |
+| Sabre de Kali | 1x/turno | — | — | turno / 1 |
+| Sabre do Esgrimista | 1x/turno | — | — | turno / 1 |
+| Selo de Velúria | 1x por descanso longo | longo / 1 | — | — |
+| Sino Místico de Revavena | 3x/Descanso Longo | longo / 3 | — | — |
+| Tônico Anti-Exaustão | 1x por descanso longo | longo / 1 | — | — |
+| Véu de Velúria | 1x por descanso longo | longo / 1 | — | — |
+
+### Itens não lidos
+
+| Item | Trecho | Motivo |
+|---|---|---|
+| Facas de Lançamento | 1x/alvo | período fora do conjunto: "alvo" |
+| Machado da Fúria | 1x/alvo | período fora do conjunto: "alvo" |
+| Mapa | 1x/área | período fora do conjunto: "área" |
+| Pena Auto-Escrevente | 10 min por descanso longo. | cita limite de uso em forma não lida |
+
 ## Recursos de classe (fora do catálogo)
 
 | Id | Trechos | Motivo |
