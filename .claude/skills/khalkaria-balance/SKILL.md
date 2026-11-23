@@ -92,6 +92,16 @@ verbatim**, que é exatamente o que o Pedro opina antes de reinserir no CSV.
   Fontes **empilham**: dois "Treinado em X" viram Experiente.
 - Moeda: **Sins**. Raridade: Lixo → Ordinário → Incomum → Exótico → Luxária.
 
+## Ramos e combinações (D181) — confira antes de qualquer pilha
+- **Técnicas de Tier 1 de ramos diferentes não coexistem no mesmo personagem.** O Pedro: *"é impossivel pegar mão de
+  ferro e tiro carregado no mesmo personagem, são duas técnicas de tier 1"*. O texto das classes ("3 no Tier 1" e "É
+  extremamente aceitável que você misture os 3 ramos") lê como mistura livre; não confie nele.
+- Antes de concluir uma pilha ou um combo, **liste o tier e o ramo de cada peça** e confira a exclusividade. Técnicas
+  gerais e características entram em qualquer pilha. Marcas e Tier 2/3: confirmar a regra com o Pedro (`ramos-um-por-tier?`).
+- As contagens do painel são **ofertas** (quantos lugares dão algo), não a soma de um personagem.
+- Este erro já apareceu duas vezes: em 2026-11-19 (o "Artilheiro com 3 treinos de Atacar no Tier 1") e em 2026-11-23
+  (Mão de Ferro + Tiro Carregado na margem de crítico).
+
 ## Modelo de cálculo (v2, 2026-11-19, D176) — use `modelo.py`
 
 O modelo antigo ("Atacar +5 contra Evasão 14, 60/35/10% em todo nível") **só vale no nível 1**. As regras reais:
