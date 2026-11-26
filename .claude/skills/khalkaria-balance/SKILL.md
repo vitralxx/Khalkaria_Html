@@ -13,9 +13,16 @@ que também mestra o jogo. Conversa e conteúdo em **português do Brasil**.
    magias, Limiar. Nunca invente, resuma ou preencha lacuna canônica em silêncio.
 2. **Exceção única: o Bazar.** A fonte da verdade do Bazar é o **CSV** que o Pedro anexar
    (`Bazar_Khalkaria_v26.csv` ou posterior). O CSV manda sobre `data/bazar.json` e `pages/bazar.html`.
-3. Os destilados verificados do Notion estão em `khalkaria-contexto/agentes/balanceamento/` (`01`–`08`). Quando precisar de detalhe
-   que não esteja lá (ex.: **efeito das 59 cartas raras do Limiar**, que não existe no repo), busque
-   no Notion via `notion-fetch` por UUID — o manifesto está em `notion_cache/pages.json`.
+3. Os destilados verificados do Notion estão em `khalkaria-contexto/agentes/balanceamento/` (`01`–`08`).
+   **Os datasets verificados estão em `khalkaria-contexto/agentes/balanceamento/dados/`.** Foram extraídos por parser em
+   2026-11-26 (D187) e conferidos por uma segunda extração, nome a nome:
+   - Limiar: 168 cartas, com as 59 raras;
+   - magias: 100 (5 níveis × 4 escolas × 5);
+   - 29 condições, 7 classes, 8 raças e 19 origens;
+   - as tabelas do Sistema e a Criação.
+   Cada arquivo tem `_proveniencia` (com o `page_last_edited_at`) e `_checagens`. **Antes de usar, confira se a página
+   não mudou depois disso.** Quando precisar de mais detalhe, busque no Notion via `notion-fetch` por UUID. O mapa das
+   46 páginas está em `dados/paginas.json`; o `notion_cache/pages.json` do site é incompleto.
 4. Se o Notion contradisser o Notion, **sinalize antes de escrever**. Nunca escolha em silêncio.
 
 ## Memória (comece por aqui)
@@ -87,7 +94,11 @@ verbatim**, que é exatamente o que o Pedro opina antes de reinserir no CSV.
 - **3 ações + 1 reação** por turno.
 - **PMA:** −5 cumulativo a cada ataque consecutivo no mesmo turno. É o mecanismo de balanceamento
   mais carregado do sistema. **Todo texto de habilidade precisa declarar se o PMA se aplica.**
-- **Crítico:** só no 20 natural, **dobra os dados**. 1 natural é falha crítica.
+- **Crítico:** no 20 natural, **dobra os dados** (o Multiplicador de Crítico padrão é ×2). A **Margem de Ameaça** amplia
+  os resultados que critam: +1 quer dizer 19–20. 1 natural é falha crítica. Os dois termos estão definidos no Sistema.
+- **Inconsciente** (D184/D185): a criatura fica **Exposta** e todo ataque contra ela é **acerto garantido**. Cair quase
+  sempre mata: o primeiro acerto é crítico, e quem está *Morrendo* morre ao passar de metade da vida em negativo.
+- **Motivar usa Sabedoria ou Força** (D185), como as outras perícias com dois atributos (vale o maior por padrão).
 - Proficiência: **+0 Leigo → +2 Treinado → +4 Experiente → +6 Mestre → +8 Lendário.**
   Fontes **empilham**: dois "Treinado em X" viram Experiente.
 - Moeda: **Sins**. Raridade: Lixo → Ordinário → Incomum → Exótico → Luxária.
@@ -257,20 +268,22 @@ Detalhe e proveniência em `khalkaria-contexto/agentes/balanceamento/05-classes.
 | Efeito | Preço canônico no sistema |
 |---|---|
 | **Anular PMA no turno** | 2 Ações + 5 Stamina (*Vendaval de Aço*). Suavizar para −3: 5 Stamina, ação livre |
-| **+1 Ação** | Só 3 fontes em 259 habilidades, todas travadas. **Praticamente não é comprável.** |
-| **+1d6 de dano** | ~2 Stamina (*Destruir*, máx. = Nível) |
-| **+1 dado de dano da arma até o fim do combate** | 3 Ações + 3 Stamina + não pode Defender + descontrolado, **1×/descanso longo** (*Frenesi*) |
-| **+2 Ar** | 1 Ação + 3 Stamina + não se move + −2 Atacar (*Postura Defensiva*) |
+| **+1 Ação** | Cerca de 8 fontes no Notion (2026-11-26). Quase todas são ultimates (Monge, Batedor ×2, Teurgo). As outras: 2 itens alquímicos (*Extrato de Velocidade*, 3 turnos + Exaustão; *Última Rodada*, o dia inteiro Bêbado) e 2 cartas (Limiar, ao matar, 1×/turno; Abismo, +1 por rodada, custo 6). **Fora das ultimates, só item ou carta cara.** |
+| **+1d6 de dano** | **3 Stamina** (*Destruir*, máx. = Nível) |
+| **+1 dado de dano da arma até o fim do combate** | 3 Ações + 3 Stamina, com **Vantagem** em *Atacar* junto. Custo: não pode Defender (só Retaliar) e precisa atacar toda rodada. **1/1/2× por descanso longo** (*Frenesi*) |
+| **Vantagem em Defender + resistência a dano Ordinário até o próximo turno** | 3 Ações + 3 Stamina; não se move e tem **Desvantagem** em *Atacar* (*Postura Defensiva*) |
+| **Alvo sem Reações por 1 rodada** | 1 Ação + 3 Stamina + teste de *Fortitude*; se o alvo resistir, você não tenta de novo nesse combate (*Tônico Cruel*, T1 do Boticário) |
+| **Alvo *Desprevenido* até o seu próximo turno** (o 1º acerto é crítico; o resto vai contra a Evasão Passiva) | Passiva, 1×/turno, ao acertar corpo a corpo (*Abrir a Guarda*, T2 do General, mantida no D186). No modelo, 4 aliados vão de 3,9 → 6,1 acertos por rodada |
 | **Reduzir 5 de todo dano** | carta do Limiar travada em **CON 16+** (*Carne de Pedra*) |
 | **+5 de dano corpo a corpo permanente** | carta do Limiar travada em **FOR 16+** (*Músculos de Ogro*) |
 | **Crítico em 19–20** | carta do Limiar travada em **DES 16+** (*Lâmina Fantasma*) |
 | **+1 nível de proficiência (+2)** | **5 Stamina** (*Mente Tática*), ou 2–3 Stamina 1×/descanso longo (origens) |
-| **+10 de um recurso máximo permanente** | 1 carta universal do Limiar (de 16 pontos na campanha) |
+| **+≈15 de um recurso máximo permanente** | 1 carta universal do Limiar: +2d6+8 de Stamina ou Éter máximo, ou +2d10+5 de Saúde máxima |
 | **+1 Evasão · +3 m de movimento** | **Incomum** (tecnologias do Autômato) |
-| **A 0 de vida, fica com 1** | **Exótico** (e quebra), ou 1×/**campanha** no Limiar |
+| **A 0 de vida, fica com 1** | Reação + 5 Stamina: só para você (*Ignorar Dor*, T2 do Berserker) ou para um aliado a 9 m (*Liderança*, T2 do General). **Exótico** que quebra (Bazar). O Abismo revive 1× com −10 de máximo (*Dom da Ressureição*) |
 | **Modificador econômico** | teto de **10%** (Mercador, *Felizardo*) |
-| **+20 HP e +4 em testes físicos, permanente** | **magia de nível 4 em Transbordante** (*Apoteose Genética*) |
-| **Buff de +3 para a party inteira** | **ULTIMATE**, 3 Ações + 5 Stamina, 1×/dia |
+| **+20 HP, +4 em testes físicos e +1d6 corpo a corpo, permanente** | **magia de nível 5 em Transbordante** (*Apoteose Genética*). Custa 2 debuffs permanentes do Abismo |
+| **Buff de +3 para a party inteira** | **ULTIMATE** (*Campo de Batalha*), 3 Ações + 5 Stamina, 1×/descanso longo |
 | **1 Éter** | ≈ 2,5 de dano prevenido · **2 Saúde = 1 Stamina** |
 
 🔑 **Itens não cobram Stamina (D10).** O custo de um item é o preço de aquisição em Sins e
@@ -279,7 +292,8 @@ ingredientes. A alavanca de balanceamento de um item é **raridade + frequência
 (Dilacerar/Executar/…) custam Stamina porque são regra do sistema, não do item.
 
 **Gramática do sistema: todo poder alto tem contrapartida escrita.** Frenesi não defende. Golpe
-Torto expõe. Magias de nível 4 cobram atributo ou Éter máximo permanente. O único buff de dano puro
+Torto expõe. As magias de nível 5 (as antigas de nível 4, renumeradas no D68) têm Trade-Off escrito: atributo, Éter máximo, debuffs
+permanentes do Abismo ou dano no conjurador. O único buff de dano puro
 em raridade Luxária (Capacitores do Autômato) causa dano de retorno.
 **Item forte sem contrapartida é a assinatura de um item desbalanceado neste sistema.**
 
@@ -306,6 +320,8 @@ são valores de loot e de venda, não preços de loja para PJs de baixo nível.*
 - **Autômato: poções e elixires não funcionam** (usa Kit de Manutenção) e é **vulnerável 2× a
   Elemental**. **Anão, Gruto e Barata são imunes a Envenenamento**; Autômato é imune a todo
   efeito biológico — venenos e Sangramento falham contra boa parte da mesa.
+- Uma das opções de corrupção do **Corrompido** também não se beneficia de poções e elixires. O **Lobisomem** (8ª
+  página de raça, fora das 7 canônicas até o Pedro confirmar) é vulnerável 2× a Radiante.
 
 ## Eixos de avaliação de um item
 Para cada item que ameace a diversão do combate — forte demais ou fraco demais — diga **onde ele
