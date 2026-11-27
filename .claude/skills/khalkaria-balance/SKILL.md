@@ -320,8 +320,7 @@ são valores de loot e de venda, não preços de loja para PJs de baixo nível.*
 - **Autômato: poções e elixires não funcionam** (usa Kit de Manutenção) e é **vulnerável 2× a
   Elemental**. **Anão, Gruto e Barata são imunes a Envenenamento**; Autômato é imune a todo
   efeito biológico — venenos e Sangramento falham contra boa parte da mesa.
-- Uma das opções de corrupção do **Corrompido** também não se beneficia de poções e elixires. O **Lobisomem** (8ª
-  página de raça, fora das 7 canônicas até o Pedro confirmar) é vulnerável 2× a Radiante.
+- Uma das opções de corrupção do **Corrompido** também não se beneficia de poções e elixires.
 
 ## Eixos de avaliação de um item
 Para cada item que ameace a diversão do combate — forte demais ou fraco demais — diga **onde ele
