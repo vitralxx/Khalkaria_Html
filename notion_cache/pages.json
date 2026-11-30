@@ -1,6 +1,5 @@
 {
   "_doc": "Manifesto de páginas do Notion (árvore VERDADEIRA 2b76…, não o backup 5296 em 'Outros'). slug -> uuid. Usado por sync_notion.py e pela rotina de sincronização.",
-  "_ignorar": "racas/lobisomem = 3c66e3a401d980019c48edd3b1f44452 — raça OCULTA por decisão do Pedro. NÃO buscar, NÃO comparar, NÃO publicar no site. Mantido aqui só para que varreduras futuras saibam que a omissão é intencional, não um esquecimento.",
   "_nota_origens": "A página Origens tem 19 subpáginas de origem (17 antigas + Lenhador + Mineiro) e 1 bloco em branco espúrio (3dc6e3a401d980be8689c450b46e403f) que não é origem real.",
 
   "sistema":              "2b76e3a401d980c0ab7bc27a342f4ee1",
