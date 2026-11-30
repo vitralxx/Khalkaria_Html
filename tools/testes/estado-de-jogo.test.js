@@ -233,3 +233,39 @@ test('usos da variante (03 §18): guardados na referência da identidade, zerado
   assert.match(h, /aria-label="0 de 1 restantes"/);
   assert.match(h, /data-ed-acao="uso.devolver" data-ed-arg="identidade.variante"/);
 });
+
+test('itens do Bazar (03 §19): limite por descanso no item, cargas que só descem e o Esgotado', () => {
+  const UI = USOS.itens.porId;
+  assert.deepEqual([UI['item-conta-gotas-de-purificacao'].periodo, UI['item-conta-gotas-de-purificacao'].max.termos], ['longo', [{ const: 3 }]]);
+  assert.deepEqual(UI['item-pedaco-de-carvao'].cargas, { aproximado: true, n: 10, trecho: '~10 usos' });
+  const f = ficha();
+  f.inventario.bugigangas = [
+    { uid: 'i1', id: 'item-conta-gotas-de-purificacao', nome: 'Conta-gotas de Purificação', qtd: 2 },
+    { uid: 'i2', id: 'item-kit-de-medicina', nome: 'Kit de Medicina', qtd: 1 },
+    { uid: 'i3', nome: 'Kit de Manutenção', qtd: 1 }];
+  f.entradas = [{ uid: 'e1', tipo: 'tecnologia', id: 'automato-auto-reparador', cache: { nome: 'Auto-Reparador' }, estado: {} }];
+  const op = { usos: USOS.porId, usosItens: UI, aoDescansar: USOS.aoDescansar };
+  // o limite multiplica pela qtd: 3 × 2 = 6
+  assert.equal(ED.maxDoItem(UI['item-conta-gotas-de-purificacao'], f.inventario.bugigangas[0], f, {}).valor, 6);
+  let g = aplica(f, ED.acao(f, 'uso.gastar', 'i1', op));
+  assert.equal(g.inventario.bugigangas[0].estado.usos.gastos, 1);
+  // cargas: 3, depois esgotado (fica no inventário)
+  for (let i = 0; i < 3; i++) g = aplica(g, ED.acao(g, 'carga.gastar', 'i2', op));
+  assert.equal(g.inventario.bugigangas[1].estado.cargas.gastas, 3);
+  assert.match(ED.acao(g, 'carga.gastar', 'i2', op).erro, /Kit de Medicina: esgotado/);
+  assert.equal(g.inventario.bugigangas.length, 3, 'o esgotado fica');
+  // o descanso longo: o usos do item volta e o Kit de Manutenção soma, na MESMA coluna, sem um apagar o outro
+  const r = ED.acao(g, 'descanso.longo', 'completo', op);
+  const h = aplica(g, r);
+  assert.equal(r.mudancas.filter((x) => x.caminho === 'inventario.bugigangas').length, 1, 'uma mudança por coluna');
+  assert.equal(h.inventario.bugigangas[0].estado.usos.gastos, 0);
+  assert.equal(h.inventario.bugigangas[2].qtd, 2);
+  assert.equal(h.inventario.bugigangas[1].estado.cargas.gastas, 3, 'as cargas não voltam');
+  assert.match(r.aviso, /1 item com usos de volta/);
+  // o desenho: contador no item, cargas com o selo Esgotado
+  const res = { estado: 'ok', ficha: h, av: RG.avaliar(h, {}) };
+  const html = FA.criar({ prefixo: 'fp' }).paineis(res, { dados: { usos: USOS }, D, base: '../', editar: 'pagina' }).paineis.bazar;
+  assert.match(html, /aria-label="6 de 6 restantes"/);
+  assert.match(html, /fp-item-esgotado/);
+  assert.match(html, /data-ed-acao="carga.devolver" data-ed-arg="i2"/);
+});

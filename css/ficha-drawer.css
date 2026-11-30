@@ -756,3 +756,4 @@
 .fd-usos-n { font-variant-numeric: tabular-nums; color: var(--gold-light); }
 .fd-usos .kh-btn, .fd-item-consumir { padding: .05rem .5rem; font-size: .78rem; }
 .fd-item-consumir { margin-left: auto; }
+.fd-item-esgotado { border-style: dashed; background: none; }

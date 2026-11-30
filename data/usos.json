@@ -126,6 +126,1571 @@
    ]
   }
  ],
+ "itens": {
+  "contagem": {
+   "comCargas": 10,
+   "comContador": 42,
+   "consumivelDeUsoUnico": 106,
+   "naoParseados": 4,
+   "soMesa": 49
+  },
+  "naoParseados": [
+   {
+    "id": "item-facas-de-lancamento",
+    "motivo": "período fora do conjunto: \"alvo\"",
+    "nome": "Facas de Lançamento",
+    "trecho": "1x/alvo"
+   },
+   {
+    "id": "item-machado-da-furia",
+    "motivo": "período fora do conjunto: \"alvo\"",
+    "nome": "Machado da Fúria",
+    "trecho": "1x/alvo"
+   },
+   {
+    "id": "item-mapa",
+    "motivo": "período fora do conjunto: \"área\"",
+    "nome": "Mapa",
+    "trecho": "1x/área"
+   },
+   {
+    "id": "item-pena-auto-escrevente",
+    "motivo": "cita limite de uso em forma não lida",
+    "nome": "Pena Auto-Escrevente",
+    "trecho": "10 min por descanso longo."
+   }
+  ],
+  "porId": {
+   "item-agulha-do-vazio": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Agulha do Vazio",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-alabarda-de-hyven-danificada": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Alabarda de Hyven Danificada"
+   },
+   "item-amuleto-de-retorno": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Amuleto de Retorno",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-amuleto-do-vinculo": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Amuleto do Vínculo",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-anel-da-imortalidade": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Anel da Imortalidade",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-anel-do-deslize": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Anel do Deslize",
+    "periodo": "longo",
+    "trecho": "3x por descanso longo"
+   },
+   "item-anel-do-ultimo-suspiro": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Anel do Último Suspiro",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-arco-prismatico": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Arco Prismático",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-arma-marcial-longa": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Longa"
+   },
+   "item-arma-marcial-longa-1": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Longa +1"
+   },
+   "item-arma-marcial-longa-2": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Longa +2"
+   },
+   "item-arma-marcial-longa-3": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Longa +3"
+   },
+   "item-arma-marcial-pesada": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Pesada"
+   },
+   "item-arma-marcial-pesada-1": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Pesada +1"
+   },
+   "item-arma-marcial-pesada-2": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Pesada +2"
+   },
+   "item-arma-marcial-pesada-3": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Pesada +3"
+   },
+   "item-arma-marcial-precisa": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Precisa"
+   },
+   "item-arma-marcial-precisa-1": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Precisa +1"
+   },
+   "item-arma-marcial-precisa-2": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Precisa +2"
+   },
+   "item-arma-marcial-precisa-3": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Precisa +3"
+   },
+   "item-arma-marcial-versatil": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Versátil"
+   },
+   "item-arma-marcial-versatil-1": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Versátil +1"
+   },
+   "item-arma-marcial-versatil-2": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Versátil +2"
+   },
+   "item-arma-marcial-versatil-3": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Arma Marcial Versátil +3"
+   },
+   "item-armadura-do-imperador": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Armadura do Imperador",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-arpeu-mecanico": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x por combate"
+     }
+    ],
+    "nome": "Arpéu Mecânico"
+   },
+   "item-badalo-de-kharavel": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Badalo de Kharavel",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-balestra-de-kali": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x/combate"
+     }
+    ],
+    "nome": "Balestra de Kali"
+   },
+   "item-bastao-de-karmath": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Bastão de Karmath"
+   },
+   "item-bordao-contra-tempo": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Bordão Contra-Tempo"
+   },
+   "item-bordao-da-sentenca": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Bordão da Sentença"
+   },
+   "item-bordao-de-kali": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x/combate"
+     },
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Bordão de Kali"
+   },
+   "item-botas-aracnideas": {
+    "max": {
+     "termos": [
+      {
+       "const": 2
+      }
+     ],
+     "texto": "2"
+    },
+    "nome": "Botas Aracnídeas",
+    "periodo": "longo",
+    "trecho": "2x por descanso longo"
+   },
+   "item-botas-da-dimensao": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Botas da Dimensão",
+    "periodo": "longo",
+    "trecho": "3x por descanso longo"
+   },
+   "item-bracelete-do-escudo": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Bracelete do Escudo",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-caixa-harmonica": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Caixa Harmônica",
+    "periodo": "longo",
+    "trecho": "1 uso por descanso longo"
+   },
+   "item-cajado-do-vilao": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Cajado do Vilão",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-capa-de-deslocamento": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Capa de Deslocamento",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-capa-do-salto": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Capa do Salto",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-capa-do-vazio": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Capa do Vazio",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-capsula-de-reanimacao": {
+    "cargas": {
+     "n": 3,
+     "trecho": "3 usos"
+    },
+    "nome": "Cápsula de Reanimação"
+   },
+   "item-ceifadora": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Ceifadora",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-conjunto-ricochete": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x por turno"
+     }
+    ],
+    "nome": "Conjunto Ricochete"
+   },
+   "item-conta-gotas-de-purificacao": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Conta-gotas de Purificação",
+    "periodo": "longo",
+    "trecho": "3 usos por descanso longo"
+   },
+   "item-coroa-do-eco-mental": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Coroa do Eco Mental",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-cronometro-estagnante": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Cronômetro Estagnante",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-emplastro-de-regeneracao": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x/Combate"
+     }
+    ],
+    "nome": "Emplastro de Regeneração"
+   },
+   "item-escudo-espelhado": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x por combate"
+     }
+    ],
+    "nome": "Escudo Espelhado"
+   },
+   "item-escudo-primordial": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x por combate"
+     }
+    ],
+    "nome": "Escudo Primordial"
+   },
+   "item-escudo-runico": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x por combate"
+     }
+    ],
+    "nome": "Escudo Rúnico"
+   },
+   "item-expurgador-eterico-de-hyven": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Expurgador Etérico de Hyven",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-ferramentas-de-escoteiro": {
+    "cargas": {
+     "n": 1,
+     "trecho": "Gasto após o uso"
+    },
+    "nome": "Ferramentas de Escoteiro"
+   },
+   "item-fio-do-oblivio": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Fio do Oblívio",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-foco-da-mare": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x por combate"
+     }
+    ],
+    "nome": "Foco da Maré"
+   },
+   "item-foco-da-premonicao": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x por combate"
+     }
+    ],
+    "nome": "Foco da Premonição"
+   },
+   "item-foco-do-demiurgo": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Foco do Demiurgo",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-foco-do-inquebravel": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Foco do Inquebrável",
+    "periodo": "longo",
+    "trecho": "1x/Descanso Longo"
+   },
+   "item-foco-do-oraculo": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Foco do Oráculo",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-foices-abissais": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Foices Abissais"
+   },
+   "item-fragmento-do-oblivio": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Fragmento do Oblívio"
+   },
+   "item-gancho-do-carniceiro": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Gancho do Carniceiro"
+   },
+   "item-garra-serrilhada": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "Uma"
+      },
+      "periodo": "turno",
+      "trecho": "Uma vez por turno"
+     },
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Garra Serrilhada"
+   },
+   "item-glaive-do-artista-marcial": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Glaive do Artista Marcial"
+   },
+   "item-grilhoes-de-osh-kar": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Grilhões de Osh'Kar",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-guilhotina-do-ocaso": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Guilhotina do Ocaso",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-guisarma": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Guisarma"
+   },
+   "item-juizo-primordial": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Juízo Primordial",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-kit-de-crime": {
+    "cargas": {
+     "n": 3,
+     "trecho": "3 usos"
+    },
+    "nome": "Kit de Crime"
+   },
+   "item-kit-de-disfarce": {
+    "cargas": {
+     "n": 3,
+     "trecho": "3 usos"
+    },
+    "nome": "Kit de Disfarce"
+   },
+   "item-kit-de-ferramentas-basico": {
+    "cargas": {
+     "n": 3,
+     "trecho": "3 usos"
+    },
+    "nome": "Kit de Ferramentas Básico"
+   },
+   "item-kit-de-medicina": {
+    "cargas": {
+     "n": 3,
+     "trecho": "3 usos"
+    },
+    "nome": "Kit de Medicina"
+   },
+   "item-lamina-de-hyven": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Lâmina de Hyven"
+   },
+   "item-lamina-de-vytalia": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Lâmina de Vytália"
+   },
+   "item-lamina-eterea": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Lâmina Etérea",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-lanca-de-casca-seiva": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Lança de Casca-Seiva"
+   },
+   "item-lanca-do-horizonte-primordial": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Lança do Horizonte Primordial",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-lanca-tectonica": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Lança Tectônica"
+   },
+   "item-maca-de-karmath": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Maça de Karmath",
+    "periodo": "longo",
+    "trecho": "1x/Descanso Longo"
+   },
+   "item-malho-de-casca-raiz": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Malho de Casca-Raiz"
+   },
+   "item-malho-de-kali": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x/combate"
+     }
+    ],
+    "nome": "Malho de Kali"
+   },
+   "item-mangual-de-kali": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "combate",
+      "trecho": "1x/combate"
+     },
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Mangual de Kali"
+   },
+   "item-manopla-do-trovao": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Manopla do Trovão",
+    "periodo": "curto",
+    "trecho": "1x por descanso curto"
+   },
+   "item-manopla-trovejante": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Manopla Trovejante",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-marreta-violenta": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Marreta Violenta"
+   },
+   "item-martelo-grande-do-carcereiro": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Martelo Grande do Carcereiro"
+   },
+   "item-mascara-dos-mil-rostos": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Máscara dos Mil Rostos",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-nucleo-de-sobrecarga": {
+    "cargas": {
+     "n": 3,
+     "trecho": "3 usos"
+    },
+    "nome": "Núcleo de Sobrecarga"
+   },
+   "item-oculos-do-vidente": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "cena",
+      "trecho": "1x por cena"
+     }
+    ],
+    "nome": "Óculos do Vidente"
+   },
+   "item-olho-do-tirano": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Olho do Tirano",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-pedaco-de-carvao": {
+    "cargas": {
+     "aproximado": true,
+     "n": 10,
+     "trecho": "~10 usos"
+    },
+    "nome": "Pedaço de Carvão"
+   },
+   "item-pedra-de-amolar-gasta": {
+    "cargas": {
+     "n": 1,
+     "trecho": "Último uso restante"
+    },
+    "nome": "Pedra de Amolar Gasta"
+   },
+   "item-pedra-de-mensagem": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Pedra de Mensagem",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-punho-de-mundarak": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Punho de Mundarak",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-rapieira-de-kali": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Rapieira de Kali"
+   },
+   "item-regulador-temporal": {
+    "cargas": {
+     "n": 3,
+     "trecho": "3 usos"
+    },
+    "nome": "Regulador Temporal"
+   },
+   "item-sabre-de-kali": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Sabre de Kali"
+   },
+   "item-sabre-do-esgrimista": {
+    "mesa": [
+     {
+      "max": {
+       "termos": [
+        {
+         "const": 1
+        }
+       ],
+       "texto": "1"
+      },
+      "periodo": "turno",
+      "trecho": "1x/turno"
+     }
+    ],
+    "nome": "Sabre do Esgrimista"
+   },
+   "item-selo-de-veluria": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Selo de Velúria",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-sino-mistico-de-revavena": {
+    "max": {
+     "termos": [
+      {
+       "const": 3
+      }
+     ],
+     "texto": "3"
+    },
+    "nome": "Sino Místico de Revavena",
+    "periodo": "longo",
+    "trecho": "3x/Descanso Longo"
+   },
+   "item-tonico-anti-exaustao": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Tônico Anti-Exaustão",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   },
+   "item-veu-de-veluria": {
+    "max": {
+     "termos": [
+      {
+       "const": 1
+      }
+     ],
+     "texto": "1"
+    },
+    "nome": "Véu de Velúria",
+    "periodo": "longo",
+    "trecho": "1x por descanso longo"
+   }
+  }
+ },
  "naoParseados": [],
  "porId": {
   "abismo-guardiao-da-morte": {
