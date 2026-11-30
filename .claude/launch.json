@@ -1,0 +1,27 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-local",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8899",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 8899
+    },
+    {
+      "name": "estilo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "tools/estilo/servidor.py",
+        "--porta",
+        "8898"
+      ],
+      "port": 8898
+    }
+  ]
+}
