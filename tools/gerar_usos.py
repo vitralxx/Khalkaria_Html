@@ -238,6 +238,99 @@ def le_entrada(e):
     return [unicas[k] for k in ordem], nao
 
 
+# ---------------------------------------------------------------------------
+# Itens do Bazar (03 §19): o mesmo leitor no `efeito` (texto do CSV), mais duas formas:
+#   "3 usos por descanso longo"                      limite por período
+#   "3 usos." / "~10 usos" / "2 cargas"               cargas sem período (só descem;
+#   "Último uso restante" / "Gasto após o uso"        no 0 o item fica Esgotado)
+# O consumível de uso único ("1 uso: conjura…", "(1 uso)") não ganha carga: o
+# botão Consumir já o tira do inventário.
+R_USOS_POR = re.compile(r'(?<![\w.])(?P<n>\d+|uma?|duas|dois|tr[eê]s)\s+usos?\s+por\s+' + _PER, _FLAGS)
+R_CARGAS = re.compile(r'(?<![\w.])(?P<ap>~\s*)?(?P<n>\d+)\s+(?:usos|cargas)\b(?!\s+por)', _FLAGS)
+R_UMA_CARGA = re.compile(r'\(\s*1\s+uso\s*\)|(?<![\w.])1\s+uso\s*:|[ÚU]ltimo uso restante|Gasto ap[oó]s o uso', _FLAGS)
+PERIODOS_DA_FICHA = ('curto', 'longo', 'dia')     # os que um descanso devolve (KhEdicao.USOS_DA_FICHA)
+
+
+def carrega_bazar(root):
+    # o bazar.json não entra no round-trip (o gerador dele grava na raiz do repo):
+    # sem ele na raiz dada, o do repositório
+    for r in (root, REPO):
+        c = os.path.join(r, 'data', 'bazar.json')
+        if os.path.exists(c):
+            with open(c, encoding='utf-8') as fh:
+                d = json.load(fh)
+            return d['itens'] if isinstance(d, dict) else d
+    return []
+
+
+def le_item(x):
+    """Um item do Bazar -> (registro | None, naoLido | None)."""
+    t = str(x.get('efeito') or '')
+    if not t:
+        return None, None
+    consumivel = any(chave(c) in ('consumivel', 'municao') for c in str(x.get('categoria') or '').split(','))
+    leituras, nao = acha(t)
+    # consumível de uso único (o pergaminho "1 uso: conjura…"): o Consumir resolve, nada a contar
+    if consumivel and R_UMA_CARGA.search(t) and not leituras and not R_USOS_POR.search(t) and not R_CARGAS.search(t):
+        return 'usoUnico', None
+    for m in R_USOS_POR.finditer(t):
+        per, n = periodo_de(m.group('p')), m.group('n')
+        if per:
+            nao = [y for y in nao if y['trecho'] not in m.group(0) and m.group(0) not in y['trecho']]
+            leituras.append({'periodo': per, 'max': {'texto': n, 'termos': [{'const': int(n) if n.isdigit() else NUM_PALAVRA[chave(n)]}]},
+                             'trecho': m.group(0)})
+    reg = {}
+    da_ficha = [l for l in leituras if l['periodo'] in PERIODOS_DA_FICHA]
+    unicas = {chave_leitura(l): l for l in da_ficha}
+    if len(unicas) > 1:
+        return None, {'id': x['id'], 'nome': x['nome'], 'trecho': ' · '.join(l['trecho'] for l in unicas.values()),
+                      'motivo': 'mais de um limite por descanso no mesmo item; decide o Pedro'}
+    if unicas:
+        l = list(unicas.values())[0]
+        reg.update({'periodo': l['periodo'], 'max': l['max'], 'trecho': l['trecho']})
+    outros = [{'periodo': l['periodo'], 'max': l['max'], 'trecho': l['trecho']} for l in leituras if l['periodo'] not in PERIODOS_DA_FICHA]
+    if outros:
+        reg['mesa'] = outros          # turno, rodada, combate, cena: a Mesa conta
+    m = R_CARGAS.search(t)
+    if m:
+        reg['cargas'] = {'n': int(m.group('n')), 'trecho': m.group(0).strip()}
+        if m.group('ap'):
+            reg['cargas']['aproximado'] = True
+    elif not consumivel:
+        m = R_UMA_CARGA.search(t)
+        if m:
+            reg['cargas'] = {'n': 1, 'trecho': m.group(0)}
+    if reg:
+        reg['nome'] = x['nome']
+        if nao:                       # citação não lida no mesmo item: fica à vista na revisão
+            reg['naoLidos'] = [y['trecho'] for y in nao]
+        return reg, None
+    if nao:
+        return None, {'id': x['id'], 'nome': x['nome'], 'trecho': nao[0]['trecho'], 'motivo': nao[0]['motivo']}
+    return None, None
+
+
+def le_itens(root):
+    por_id, nao = {}, []
+    uso_unico = 0
+    for x in carrega_bazar(root):
+        if not x.get('id'):
+            continue
+        reg, n = le_item(x)
+        if reg == 'usoUnico':
+            uso_unico += 1
+        elif reg:
+            por_id[x['id']] = reg
+        elif n:
+            nao.append(n)
+    nao.sort(key=lambda y: y['id'])
+    c = {'comContador': sum(1 for r in por_id.values() if 'periodo' in r),
+         'soMesa': sum(1 for r in por_id.values() if 'mesa' in r and 'periodo' not in r),
+         'comCargas': sum(1 for r in por_id.values() if 'cargas' in r), 'naoParseados': len(nao),
+         'consumivelDeUsoUnico': uso_unico}
+    return {'porId': dict(sorted(por_id.items())), 'naoParseados': nao, 'contagem': c}
+
+
 def carrega_catalogo(root):
     cat = []
     for f in sorted(glob.glob(os.path.join(root, 'data', 'catalogo', '*.json'))):
@@ -362,6 +455,7 @@ def gerar(root=None):
         'decididos': decididos,
         'aoDescansar': ao_descansar,
         'foraDoCatalogo': fora,
+        'itens': le_itens(root),
         'contagem': {
             'lidos': len(por_id), 'naoParseados': len(nao_parseados), 'foraDoCatalogo': len(fora),
             'decididos': len(decididos), 'aoDescansar': len(ao_descansar),
@@ -435,6 +529,21 @@ def grava_md(doc, nomes, root):
           '| Id | Descanso curto | Descanso longo | Item |', '|---|---|---|---|']
     for i, x in doc['aoDescansar'].items():
         L.append(f'| {i} | {cel(x.get("curto", "—"))} | {cel(x.get("longo", "—"))} | {cel(x.get("item", "—"))} |')
+    it = doc['itens']
+    c = it['contagem']
+    L += ['', '## Itens do Bazar (03 §19)', '',
+          f'Com contador na ficha: **{c["comContador"]}** · só na Mesa (turno, rodada, combate, cena): **{c["soMesa"]}** · '
+          f'com cargas: **{c["comCargas"]}** · não lidos: **{c["naoParseados"]}**. O consumível de uso único fica com o botão '
+          'Consumir.', '', '| Item | Trecho | Contador na ficha | Cargas | Na Mesa |', '|---|---|---|---|---|']
+    for i, r in it['porId'].items():
+        cont = f'{r["periodo"]} / {formula_txt(r["max"])}' if 'periodo' in r else '—'
+        cg = ('~' if r.get('cargas', {}).get('aproximado') else '') + str(r['cargas']['n']) if 'cargas' in r else '—'
+        mesa = ', '.join(f'{m["periodo"]} / {formula_txt(m["max"])}' for m in r.get('mesa', [])) or '—'
+        tr = r.get('trecho') or r.get('cargas', {}).get('trecho') or (r.get('mesa') or [{}])[0].get('trecho', '')
+        L.append(f'| {cel(r["nome"])} | {cel(tr)} | {cel(cont)} | {cel(cg)} | {cel(mesa)} |')
+    L += ['', '### Itens não lidos', '', '| Item | Trecho | Motivo |', '|---|---|---|']
+    for y in it['naoParseados']:
+        L.append(f'| {cel(y["nome"])} | {cel(y["trecho"])} | {cel(y["motivo"])} |')
     L += ['', '## Recursos de classe (fora do catálogo)', '',
           '| Id | Trechos | Motivo |', '|---|---|---|']
     for x in doc['foraDoCatalogo']:
@@ -457,7 +566,9 @@ def main():
     grava_json(doc, root)
     grava_md(doc, nomes, root)
     c = doc['contagem']
+    ci = doc['itens']['contagem']
     print(f'usos: {c["lidos"]} lidos · {c["naoParseados"]} não lidos · {c["foraDoCatalogo"]} recursos de classe '
+          f'· itens: {ci["comContador"]} com contador, {ci["comCargas"]} com cargas, {ci["soMesa"]} só na Mesa, {ci["naoParseados"]} não lidos '
           f'· períodos {c["porPeriodo"]} -> data/usos.json + docs/ficha-digital/12-usos-revisao.md')
 
 

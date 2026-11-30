@@ -204,7 +204,8 @@
       // os limites de uso lidos do texto (data/usos.json, usos/1), por id do catálogo
       var usos = obj(dados.usos) && obj(dados.usos.porId) ? dados.usos.porId : null;
       var usosDescanso = obj(dados.usos) && obj(dados.usos.aoDescansar) ? dados.usos.aoDescansar : null;
-      return { porId: porId, porNome: porNome, classes: classes, ramos: ramos, racas: racas, usos: usos, usosDescanso: usosDescanso,
+      var usosItens = obj(dados.usos) && obj(dados.usos.itens) && obj(dados.usos.itens.porId) ? dados.usos.itens.porId : null;
+      return { porId: porId, porNome: porNome, classes: classes, ramos: ramos, racas: racas, usos: usos, usosDescanso: usosDescanso, usosItens: usosItens,
         D: D || (KhRegras ? KhRegras.dados() : {}), base: base == null ? '../' : str(base) };
     }
     // a entrada do catálogo de uma entrada da ficha: pelo id; sem id, pelo nome
@@ -727,22 +728,28 @@
       // o contador de usos (data/usos.json): só nos períodos que um descanso devolve
       // (KhEdicao.USOS_DA_FICHA) e só em entrada da ficha (o estado mora nela). O
       // máximo sai da fórmula lida do texto; a conta e o trecho vão na dica.
-      function usosHTML(e, ctx) {
-        var dono = obj(e) ? e.uid || e.ident : null;
-        var reg = ctx.usos && dono && e.id ? ctx.usos[e.id] : null;
+      // item: true = o item do inventário (data/usos.json itens; 03 §19)
+      function usosHTML(e, ctx, item) {
+        var dono = obj(e) ? e.uid || e.ident : null, tab = item ? ctx.usosItens : ctx.usos;
+        var reg = tab && dono && e.id ? tab[e.id] : null;
         if (!obj(reg) || !KhEdicao || !KhEdicao.USOS_DA_FICHA[reg.periodo]) return '';
         var volta = KhEdicao.USOS_DA_FICHA[reg.periodo], por = reg.periodo === 'dia' ? 'por dia' : 'por ' + volta;
-        var mx = KhEdicao.maxUsos(reg, ctx.ficha, ctx.nos), g = KhEdicao.gastosDe(e);
+        var mx = item ? KhEdicao.maxDoItem(reg, e, ctx.ficha, ctx.nos) : KhEdicao.maxUsos(reg, ctx.ficha, ctx.nos), g = KhEdicao.gastosDe(e);
         if (!mx || !ctx.C) {
           return '<div class="' + P + '-usos" data-campo="usos"><span class="' + P + '-rot">Usos</span><span class="' + P + '-sub">' +
             esc(reg.max.texto + ' ' + por) + ': falta um número na ficha</span></div>';
         }
         var resta = Math.max(0, mx.valor - g);
         // o máximo com a conta (o mesmo componente dos outros números): as parcelas e o trecho do texto
+        var parc = mx.partes.filter(function (x) { return typeof x.valor === 'number'; });
         var no = { rotulo: 'Usos máx.', valor: mx.valor,
-          formula: { simbolica: mx.partes.map(function (x) { return x.rotulo || fmt(x.valor); }).join(' + '),
-            numerica: '= ' + (mx.partes.length > 1 ? mx.partes.map(function (x) { return fmt(x.valor); }).join(' + ') + ' = ' : '') + fmt(mx.valor) },
-          termos: mx.partes.length > 1 ? mx.partes.map(function (x) { return { rotulo: x.rotulo || 'do texto', valor: x.valor, op: 'soma', ativo: true }; }) : [],
+          formula: { simbolica: parc.map(function (x) { return x.rotulo || fmt(x.valor); }).join(' + ') + (mx.qtd ? ' × ' + mx.qtd + ' unidades' : ''),
+            numerica: '= ' + (function () {
+              var b = parc.map(function (x) { return fmt(x.valor); }).join(' + ');
+              if (mx.qtd) return (parc.length > 1 ? '(' + b + ')' : b) + ' × ' + mx.qtd + ' = ';
+              return parc.length > 1 ? b + ' = ' : '';
+            })() + fmt(mx.valor) },
+          termos: parc.length > 1 ? parc.map(function (x) { return { rotulo: x.rotulo || 'do texto', valor: x.valor, op: 'soma', ativo: true }; }) : [],
           lembretes: [{ msg: '«' + reg.trecho + '», volta no ' + volta }] };
         var pips = '';
         for (var i = 0; i < Math.min(mx.valor, 12); i++) pips += '<span class="' + P + '-usos-pip' + (i < resta ? ' ' + P + '-usos-tem' : '') + '"></span>';
@@ -1023,15 +1030,32 @@
             '<span class="' + P + '-par"><span class="' + P + '-rot">Dano</span>' + C.conta('ataque.' + x.uid + '.dano') + '</span></div>';
         }
         var rar = rarDe(x.raridade);
+        // as cargas sem período (03 §19): só descem; no 0 o item fica Esgotado
+        var rgI = ctx.usosItens && x.id ? ctx.usosItens[x.id] : null, cargas = '', esgotado = false;
+        if (obj(rgI) && obj(rgI.cargas) && KhEdicao && ctx.C) {
+          var tot = KhEdicao.cargasDoItem(rgI, x), gs = Math.min(KhEdicao.cargasGastas(x), tot), resta = tot - gs;
+          esgotado = resta <= 0;
+          var noC = { rotulo: 'Cargas', valor: tot, formula: { simbolica: (rgI.cargas.aproximado ? '~' : '') + rgI.cargas.n + (qtd > 1 ? ' × ' + qtd + ' unidades' : ''),
+            numerica: '= ' + (qtd > 1 ? rgI.cargas.n + ' × ' + qtd + ' = ' : '') + tot }, termos: [], lembretes: [{ msg: '«' + rgI.cargas.trecho + '»; não voltam no descanso' }] };
+          var pipsC = '';
+          for (var ic = 0; ic < Math.min(tot, 12); ic++) pipsC += '<span class="' + P + '-usos-pip' + (ic < resta ? ' ' + P + '-usos-tem' : '') + '"></span>';
+          cargas = '<div class="' + P + '-usos ' + P + '-cargas" data-campo="cargas"><span class="' + P + '-rot">Cargas</span>' +
+            '<span class="' + P + '-usos-pips" role="img" aria-label="' + esc(resta + ' de ' + tot + ' restantes') + '">' + pipsC + '</span>' +
+            '<span class="' + P + '-sub">de</span>' + ctx.C.conta('cargas.' + x.id, { no: noC, semSelos: true }) +
+            (ctx.editar ? '<button type="button" class="kh-btn ' + P + '-usos-usar" data-ed-acao="carga.gastar" data-ed-arg="' + esc(x.uid) + '"' + (esgotado ? ' disabled' : '') + '>Usar</button>' +
+              '<button type="button" class="kh-btn ' + P + '-usos-volta" data-ed-acao="carga.devolver" data-ed-arg="' + esc(x.uid) + '"' + (gs <= 0 ? ' disabled' : '') +
+              ' title="Devolver uma carga" aria-label="Devolver uma carga">↺</button>' : '') + '</div>';
+        }
+        if (esgotado) marcas += selo('esgotado', 'Esgotado', 'As cargas acabaram; o item fica no inventário (03 §19)');
         // Consumir (03 §16): consumível e munição, um clique tira 1 (o último sai do inventário)
         var consome = ctx.editar && KhEdicao && x.uid && tokens(x.categoria).some(function (t) { var n = norm(t); return n === 'consumivel' || n === 'municao'; });
         if (consome) marcas += '<button type="button" class="kh-btn ' + P + '-item-consumir" data-ed-acao="consumir" data-ed-arg="' + esc(x.uid) + '">Consumir</button>';
-        return '<li class="' + P + '-item' + (rar ? ' ' + P + '-item-' + rar[1] : '') + '" data-moldura data-uid="' + esc(x.uid) + '">' +
+        return '<li class="' + P + '-item' + (rar ? ' ' + P + '-item-' + rar[1] : '') + (esgotado ? ' ' + P + '-item-esgotado' : '') + '" data-moldura data-uid="' + esc(x.uid) + '">' +
           '<div class="' + P + '-item-cab"><span class="' + P + '-item-nome" data-campo="nome">' + esc(semEmoji(x.nome) || '(sem nome)') + '</span>' +
           '<span data-campo="raridade">' + raridade(x.raridade) + '</span>' +
           '<span class="' + P + '-item-qtd" data-campo="qtd"><span class="' + P + '-rot">Qtd</span>' + nEstado('inventario.' + x.uid + '.qtd', qtd) + '</span>' + marcas + '</div>' +
           (x.categoria ? '<span class="' + P + '-item-cat">' + esc(x.categoria) + '</span>' : '') +
-          (x.efeito ? '<p class="' + P + '-item-ef">' + textoRico(x.efeito) + '</p>' : '') + efeitosItem(x, C, ctx) + atq + '</li>';
+          (x.efeito ? '<p class="' + P + '-item-ef">' + textoRico(x.efeito) + '</p>' : '') + usosHTML(x, ctx, true) + cargas + efeitosItem(x, C, ctx) + atq + '</li>';
       }
       function itens(lst, minimo, C, nos, ctx) {
         var h = lst.map(function (x) { return itemHTML(x, C, nos, ctx); }).join('');
