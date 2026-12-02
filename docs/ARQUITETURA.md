@@ -1253,7 +1253,7 @@ Ensaio, a ref, o item do Bazar (`{_bazar:true,item}`) e o card da v2.1
 por ele. "Exportar para o Bestiário" (página `#fp-kbe` e drawer
 `#fd-gaveta-kbe`) carrega o catálogo inteiro antes (`garantir`); se um arquivo
 falhar, cancela e não baixa nada; senão baixa `<nome>.bestiario.json` (type
-`npc`, o mapeamento do CLAUDE.md §5, prof_* em grau 0–4, os valores do motor com
+`npc`, o mapeamento do CLAUDE.md §5, prof_* pelo nome do treinamento, os valores do motor com
 os ajustes). Ao sair do Ensaio (e no `pageshow` do bfcache) tudo volta ao que o
 build deixou. Sem o Ensaio, nada muda (o "+ ficha" da v2.1 segue).
 `tools/testes/levar.test.js` (as puras e a interface, com o armazenamento espião).

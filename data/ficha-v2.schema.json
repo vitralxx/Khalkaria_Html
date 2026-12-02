@@ -16,7 +16,7 @@
     "recursos.saude.max": "health_max", "recursos.stamina.max": "stamina_max", "recursos.eter.max": "ether_max",
     "derivados.evasao": "evasion", "derivados.movimento": "movement", "derivados.armadura": "armor",
     "resistencias[R]": "resistances (CSV)", "resistencias[I]": "immunities (CSV)", "resistencias[ae]": "armor_specific (CSV 'Tipo N', só ae > 0)",
-    "pericias.*": "prof_* (x-prof de cada perícia) como GRAU 0-4 = floor(bônus / 2), limitado a 0..4: 0 Leigo, 2→1 Treinado, 4→2 Experiente, 6→3 Mestre, 8→4 Lendário (D5a, Pedro, 2026-09-26; KhInv.grauPericia). A ficha continua guardando o bônus.",
+    "pericias.*": "prof_* (x-prof de cada perícia) pelo NOME do treinamento (Pedro, 2026-12-02), a partir do GRAU 0-4 = floor(bônus / 2), limitado a 0..4: 0 Leigo, 2→1 Treinado, 4→2 Experiente, 6→3 Mestre, 8→4 Lendário (D5a, Pedro, 2026-09-26; KhInv.grauPericia). A ficha continua guardando o bônus.",
     "oficioAttr": "craft_attr",
     "grimorio+tecnicas": "abilities[]",
     "inventario.*[categoria ∋ 'Arma']": "weapons[]",
@@ -68,7 +68,7 @@
 
     "pericias": {
       "type": "object",
-      "description": "22 perícias canônicas. Valor = bônus de treinamento (0 Leigo / 2 Treinado / 4 Experiente / 6 Mestre / 8 Lendário). Chaves em slug PT; mapeiam 1:1 para prof_* do Bestiário, que recebe o GRAU 0-4 (bônus / 2; ver x-bestiary).",
+      "description": "22 perícias canônicas. Valor = bônus de treinamento (0 Leigo / 2 Treinado / 4 Experiente / 6 Mestre / 8 Lendário). Chaves em slug PT; mapeiam 1:1 para prof_* do Bestiário, que recebe o nome do treinamento a partir do GRAU 0-4 (bônus / 2; ver x-bestiary).",
       "additionalProperties": false,
       "properties": {
         "atacar":       { "type": "integer", "enum": [0, 2, 4, 6, 8], "default": 0, "x-prof": "prof_attack" },

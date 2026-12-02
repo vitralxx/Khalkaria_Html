@@ -1265,7 +1265,8 @@
     b.evasion = ficha.derivadosManuais.evasao; b.movement = ficha.derivadosManuais.movimento;
     b.armor = ficha.derivadosManuais.armadura;
     // prof_* sai como GRAU 0-4 (D5a): KhInv.grauPericia(bônus 0/2/4/6/8)
-    PERICIAS.forEach(function (p) { b[p[2]] = KhInv.grauPericia(ficha.pericias[p[0]]); });
+    // o Bestiário guarda o treinamento pelo nome (Pedro, 2026-12-02)
+    PERICIAS.forEach(function (p) { b[p[2]] = ['Leigo', 'Treinado', 'Experiente', 'Mestre', 'Lendário'][KhInv.grauPericia(ficha.pericias[p[0]])] || 'Leigo'; });
     b.craft_attr = ATTR_BEST[ficha.oficioAttr] || 'intelligence';
     var rs = [], im = [], ae = [];
     RESIST.forEach(function (r) {
