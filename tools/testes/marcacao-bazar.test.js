@@ -21,6 +21,7 @@ function carregaRender() {
   assert.ok(m, 'bloco seloHTML..linhasHTML não encontrado em js/bazar.js');
   const stubs = [
     'var BZ = { selecionado: null }, E = { mods: {}, ordem: "nome", dir: 1 };',
+    'var LOJA = null;',   // ?loja= (estoque de comerciante): fora do bloco de render
     'function tenho() { return 0; }',
     'function alcance() { return ""; }',
     'function arte() { return ""; }',

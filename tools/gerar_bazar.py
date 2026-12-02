@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Gerador do Bazar: data/Bazar_Khalkaria_v26.csv -> data/bazar.json + pages/bazar.html
+"""Gerador do Bazar: data/Bazar_Khalkaria_v27.csv -> data/bazar.json + pages/bazar.html
 
 O CSV é a fonte. Este script NÃO desenha a página: ele indexa o catálogo e escreve
 um JSON; a interface vive em arquivos de verdade —
@@ -37,7 +37,7 @@ Para publicar, use `python tools/build.py`: só ele aplica a navegação (fase 2
 import csv, json, sys, os, re, unicodedata, hashlib, glob
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSV = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, 'data', 'Bazar_Khalkaria_v26.csv')
+CSV = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, 'data', 'Bazar_Khalkaria_v27.csv')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RAIZ, 'pages', 'bazar.html')
 TPL = os.path.join(RAIZ, 'templates', 'bazar.template.html')
 BJSON = os.path.join(RAIZ, 'data', 'bazar.json')
@@ -484,6 +484,8 @@ def main():
             'valor': (r.get('Valor (Sins)') or '').strip(),
             'obtencao': (r.get('Obtenção') or '').strip(),
             'regiao': regiao, 'cr': cr, 'fontes': fontes, 'unico': unico,
+            # D174 (v27): 1 = o comerciante pode vender (o sorteio usa só estes; js/kh-comerciante.js)
+            'comerciante': (r.get('Comerciante') or '').strip() == '1',
             'craft': (r.get('Tipo de Craft') or '').strip(),
             'cd': int(cd) if cd.isdigit() else None,
             'ingredientes': (r.get('Ingredientes') or '').strip(), 'ing': ing,

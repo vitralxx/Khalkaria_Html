@@ -49,7 +49,7 @@ REPO = next((a for a in sys.argv[1:] if not a.startswith('--')), RAIZ) if __name
 DESTINO = os.path.join(TOOLS, 'alvos_destino.json')
 EXCECOES = os.path.join(TOOLS, 'efeitos_excecoes.json')
 BAL = os.path.join('data', 'balanceamento')
-CSV = os.path.join('data', 'Bazar_Khalkaria_v26.csv')
+CSV = os.path.join('data', 'Bazar_Khalkaria_v27.csv')
 
 ORDEM_STATUS = ['canonico', 'aprovado', 'decisao', 'pendente']      # do mais firme ao menos
 GRAUS = ['Leigo', 'Treinado', 'Experiente', 'Mestre', 'Lendário']   # data/pericias.json (graus)
