@@ -744,7 +744,11 @@
         var parc = mx.partes.filter(function (x) { return typeof x.valor === 'number'; });
         var no = { rotulo: 'Usos máx.', valor: mx.valor,
           formula: { simbolica: parc.map(function (x) { return x.rotulo || fmt(x.valor); }).join(' + ') + (mx.qtd ? ' × ' + mx.qtd + ' unidades' : ''),
-            numerica: '= ' + (parc.length > 1 || mx.qtd ? (function (s) { return mx.qtd ? (parc.length > 1 ? '(' + s + ')' : s) + ' × ' + mx.qtd : s; })(parc.map(function (x) { return fmt(x.valor); }).join(' + ')) + ' = ' : '') + fmt(mx.valor) },
+            numerica: '= ' + (function () {
+              var b = parc.map(function (x) { return fmt(x.valor); }).join(' + ');
+              if (mx.qtd) return (parc.length > 1 ? '(' + b + ')' : b) + ' × ' + mx.qtd + ' = ';
+              return parc.length > 1 ? b + ' = ' : '';
+            })() + fmt(mx.valor) },
           termos: parc.length > 1 ? parc.map(function (x) { return { rotulo: x.rotulo || 'do texto', valor: x.valor, op: 'soma', ativo: true }; }) : [],
           lembretes: [{ msg: '«' + reg.trecho + '», volta no ' + volta }] };
         var pips = '';

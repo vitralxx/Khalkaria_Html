@@ -881,10 +881,8 @@ python tools/estilo/pares.py tools/testes/estilo/regras-depois tools/testes/esti
 2. ~~**Manifesto do Notion incompleto**~~ — **resolvido em 2026-09-22.** O
    `notion_cache/pages.json` cobre as 42 páginas da árvore: índices de `racas`,
    `classes` e o template de ficha, mais as 19 origens. O diff automático
-   (`sync_notion.py report`) agora cobre tudo. A raça **Lobisomem** fica de
-   fora por decisão do Pedro (é oculta) e está registrada na chave `_ignorar`
-   do manifesto, para que a ausência não pareça esquecimento numa varredura
-   futura.
+   (`sync_notion.py report`) agora cobre tudo. Páginas que o Pedro mantém fora
+   do site ficam fora do manifesto; o registro delas é privado (memória do agente).
 3. ~~**`js/ficha.js` injeta o próprio CSS**~~ Resolvido na F2a: `injectCSS` e
    `injectCSSInventario` viraram `css/ficha.css` (mesmo texto; z-index na escala
    `--z-*`). Continua fora de camada e com cores em hex: tokens com a UI nova
