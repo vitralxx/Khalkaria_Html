@@ -188,7 +188,7 @@ test('export Bestiário: type npc, prof_* e weapons só com a arma (sem armadura
   assert.equal(b.sins, undefined);
 });
 
-test('export Bestiário: prof_* sai como GRAU 0-4 (bônus / 2, D5a), Ae em armor_specific, arma sem fonte com atributo vazio', () => {
+test('export Bestiário: prof_* sai pelo nome do treinamento (grau = bônus / 2, D5a), Ae em armor_specific, arma sem fonte com atributo vazio', () => {
   const p = pagina(armazenamento());
   p.importar({ schemaVersion: '2.0', meta: { nome: 'Grau' },
     pericias: { atacar: 8, defender: 2, religiao: 6, mistico: 4, oficio: 4 },
@@ -197,14 +197,15 @@ test('export Bestiário: prof_* sai como GRAU 0-4 (bônus / 2, D5a), Ae em armor
   p.KF.adicionar(CAT.find((x) => x.nome === 'Adaga de Kali'));
   p.botao('Exportar p/ Bestiário').click();
   const b = p.baixados.pop();
-  assert.equal(b.prof_attack, 4);
-  assert.equal(b.prof_defend, 1);
-  assert.equal(b.prof_religion, 3);
-  assert.equal(b.prof_mystic, 2);
-  assert.equal(b.prof_craft, 2);
-  assert.equal(b.prof_will, 0);
+  // o grau 0-4 vai pelo NOME do treinamento (Pedro, 2026-12-02)
+  assert.equal(b.prof_attack, 'Lendário');
+  assert.equal(b.prof_defend, 'Treinado');
+  assert.equal(b.prof_religion, 'Mestre');
+  assert.equal(b.prof_mystic, 'Experiente');
+  assert.equal(b.prof_craft, 'Experiente');
+  assert.equal(b.prof_will, 'Leigo');
   Object.keys(b).filter((k) => k.startsWith('prof_')).forEach((k) => {
-    assert.ok(Number.isInteger(b[k]) && b[k] >= 0 && b[k] <= 4, k + ' = ' + b[k]);
+    assert.ok(['Leigo', 'Treinado', 'Experiente', 'Mestre', 'Lendário'].includes(b[k]), k + ' = ' + b[k]);
   });
   assert.equal(b.resistances, 'Fogo');
   assert.equal(b.immunities, 'Frio');

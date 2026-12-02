@@ -303,7 +303,7 @@ function esperado(res) {
   };
 }
 
-test('Bestiário (puro): o mapeamento do CLAUDE.md §5, com os valores do motor (ajustes dentro), prof_* em grau 0–4, R/I em texto, abilities e weapons', () => {
+test('Bestiário (puro): o mapeamento do CLAUDE.md §5, com os valores do motor (ajustes dentro), prof_* pelo nome do treinamento, R/I em texto, abilities e weapons', () => {
   const ss = A.armazenamento();
   E.entrar(ss, A.soLeitura({ khalkaria_ficha: JSON.stringify(V2) }), { dados: DADOS });
   const arm = E.armazem(ss), id = arm.ativa();
@@ -324,12 +324,12 @@ test('Bestiário (puro): o mapeamento do CLAUDE.md §5, com os valores do motor 
   assert.equal(x.health_max, 22);
   assert.equal(x.stamina_max, 14);
   assert.equal(x.name, 'Lira Vento-Sul');
-  // prof_*: o GRAU (0–4), não o bônus; o Ofício manda o maior dos três
-  assert.equal(x.prof_attack, 1);
-  assert.equal(x.prof_perception, 2);
-  assert.equal(x.prof_craft, 3);
+  // prof_*: o NOME do treinamento (Pedro, 2026-12-02); o Ofício manda o maior dos três
+  assert.equal(x.prof_attack, 'Treinado');
+  assert.equal(x.prof_perception, 'Experiente');
+  assert.equal(x.prof_craft, 'Mestre');
   assert.equal(x.craft_attr, 'intelligence');
-  Object.keys(x).filter((k) => k.startsWith('prof_')).forEach((k) => assert.ok(Number.isInteger(x[k]) && x[k] >= 0 && x[k] <= 4, k));
+  Object.keys(x).filter((k) => k.startsWith('prof_')).forEach((k) => assert.ok(['Leigo', 'Treinado', 'Experiente', 'Mestre', 'Lendário'].includes(x[k]), k));
   assert.equal(x.resistances, 'Cortante, Contundente, Perfurante, Frio', 'em texto, na ordem dos 14 tipos');
   assert.equal(x.immunities, 'Fogo');
   // abilities: técnicas e magias (cartas ficam só na ficha); weapons: as armas do inventário

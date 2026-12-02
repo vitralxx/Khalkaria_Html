@@ -33,7 +33,7 @@
  * botão do criarExport): antes, o catálogo inteiro (garantir: data/catalogo,
  * classes, raças, efeitos e data/bazar.json); se um arquivo falhar, aborta com
  * o aviso e NÃO baixa nada. O mapeamento é o do exportBestiario da v2.1
- * (CLAUDE.md §5): type 'npc', atributos strength…, prof_* em GRAU 0–4,
+ * (CLAUDE.md §5): type 'npc', atributos strength…, prof_* pelo NOME do treinamento (Leigo…Lendário),
  * health_max/stamina_max/ether_max, evasion/movement/armor, resistances,
  * immunities e armor_specific em texto, abilities[] (técnicas e magias) e
  * weapons[] (KhInv.armasBestiario), com os valores do motor (ajustes dentro).
@@ -101,6 +101,7 @@
       corrupcao: ['corrupcao'], adversidade: ['corrupcao'] };
     // Bestiário (o exportBestiario da v2.1, ficha-v2.js; CLAUDE.md §5)
     var ATRIB_BEST = [['FOR', 'strength'], ['DES', 'dexterity'], ['CON', 'constitution'], ['INT', 'intelligence'], ['SAB', 'wisdom']];
+    var TREINOS = ['Leigo', 'Treinado', 'Experiente', 'Mestre', 'Lendário'];   // grau 0–4 -> nome
     var PROF = [['atacar', 'prof_attack'], ['defender', 'prof_defend'], ['movimento', 'prof_movement'], ['fortitude', 'prof_fortitude'],
       ['vontade', 'prof_will'], ['reflexos', 'prof_reflexes'], ['percepcao', 'prof_perception'], ['sobrevivencia', 'prof_survival'],
       ['furtividade', 'prof_stealth'], ['crime', 'prof_crime'], ['iniciativa', 'prof_initiative'], ['conhecimento', 'prof_knowledge'],
@@ -456,8 +457,9 @@
       b.armor = v('ar');
       var pe = obj(f.pericias) ? f.pericias : {};
       function grau(p) { var n = parseInt(pe[p], 10); return isFinite(n) ? Math.max(0, Math.min(4, n)) : 0; }
-      PROF.forEach(function (p) { b[p[1]] = grau(p[0]); });
-      b.prof_craft = Math.max.apply(null, OFICIOS.map(grau));
+      // o Bestiário guarda o treinamento pelo nome (Pedro, 2026-12-02)
+      PROF.forEach(function (p) { b[p[1]] = TREINOS[grau(p[0])]; });
+      b.prof_craft = TREINOS[Math.max.apply(null, OFICIOS.map(grau))];
       b.craft_attr = 'intelligence';   // os três Ofícios são INT (CLAUDE.md §2)
       var rs = [], im = [], ae = [];
       DANO.forEach(function (t) {
