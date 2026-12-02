@@ -1997,6 +1997,18 @@ svg.bz-rc-uso-ico { width: 16px; height: 16px; margin: 0 3px; }
 .item-falta span { color: var(--text-secondary); font-size: .76rem; }
 .item-falta .bz-ico-aviso { width: 13px; height: 13px; align-self: center; color: var(--amber); }
 
+/* ---------------------------------------------------------- loja (?loja=): o estoque de um comerciante
+   Vem do Bestiário (js/kh-comerciante.js): só os itens dele, com o preço que o mestre rolou. */
+.bz-loja { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin: 0 0 1rem; padding: .7rem .9rem;
+    background: var(--bg-tertiary); border: 1px solid var(--gold); border-radius: 8px; }
+.bz-loja-ico { width: 22px; height: 22px; color: var(--gold-light); flex-shrink: 0; }
+.bz-loja-tx { margin: 0; flex: 1 1 16rem; color: var(--text-primary); font-size: .92rem; }
+.bz-loja-tx b { color: var(--gold-light); font-family: var(--font-heading); font-weight: 600; }
+.bz-loja-sair { color: var(--gold-light); font-size: .88rem; white-space: nowrap; }
+.bz-preco-loja { color: var(--gold-light); font-weight: 700; }
+.bz-preco-formula { margin-left: .4rem; color: var(--text-secondary); font-family: var(--bz-mono); font-size: .76rem; }
+.bz-tool-toggle[hidden] { display: none; }   /* na loja: a Bancada e o "Fecha com o inventário" saem */
+
 /* ---------------------------------------------------------- acessibilidade: movimento reduzido
    Opção do visitante (html[data-movimento="reduzido"], botão na nav; sem
    escolha salva, o head-boot segue o prefers-reduced-motion do sistema). O

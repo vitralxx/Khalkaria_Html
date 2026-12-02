@@ -105,6 +105,9 @@
   var LS = 'khalkaria_bazar_estado';
   // Os objetos abaixo nunca são reatribuídos: o BZ.dados aponta para eles.
   var ITENS = [];
+  // ?loja=: o estoque de um comerciante, vindo do Bestiário (js/kh-comerciante.js). Com ele, o registro
+  // mostra só esses itens, com o preço que o mestre rolou; os filtros guardados ficam de lado.
+  var LOJA = null;
   var porNome = {};      // nome -> item
   var porId = {};        // id -> item
   var idAtual = {};      // id antigo (data/bazar-renomeados.json) -> id atual
@@ -329,13 +332,8 @@
 
   // ------------------------------------------------------------ filtro
   function passa(it) {
-    if (E.q) {
-      var termos = E.q.toLowerCase().split(/\s+/).filter(Boolean);
-      for (var i = 0; i < termos.length; i++) {
-        if (it.busca.indexOf(termos[i]) < 0 &&
-            semAcento(it.busca).indexOf(semAcento(termos[i])) < 0) return false;
-      }
-    }
+    if (LOJA) return (it.id in LOJA.precos) && passaBusca(it);
+    if (!passaBusca(it)) return false;
     if (E.cat.length && !it.cats.some(function (c) { return E.cat.indexOf(c) >= 0; })) return false;
     if (E.rar.length && E.rar.indexOf(it.raridade) < 0) return false;
     if (E.reg.length) {
@@ -346,6 +344,16 @@
     if (E.arq.length && E.arq.indexOf(it.arquetipo) < 0) return false;
     if (E.bancada && alcance(it) === 'fora') return false;
     if (E.fecho && kf() && !fecha(it) && !ignorarFecho) return false;
+    return true;
+  }
+  function passaBusca(it) {
+    if (E.q) {
+      var termos = E.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for (var i = 0; i < termos.length; i++) {
+        if (it.busca.indexOf(termos[i]) < 0 &&
+            semAcento(it.busca).indexOf(semAcento(termos[i])) < 0) return false;
+      }
+    }
     return true;
   }
   var ignorarFecho = false;   // o "Quase fecha" respeita os OUTROS filtros ativos
@@ -612,6 +620,14 @@
     return '<button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="' +
       esc('Levar para a ficha: ' + it.nome) + '"></button><span class="ent-alca" hidden aria-hidden="true"></span>';
   }
+  // o valor do item: na loja, o preço rolado pelo mestre (com a fórmula ao lado); fora dela, a fórmula
+  function valorHTML(it) {
+    if (LOJA && it.id in LOJA.precos) {
+      return '<span class="v item-valor bz-preco-loja">' + LOJA.precos[it.id] + ' Sins</span>' +
+        '<span class="bz-preco-formula" title="Fórmula do Bazar">' + esc(it.valor) + '</span>';
+    }
+    return '<span class="v item-valor">' + esc(it.valor) + '</span>';
+  }
   function cardHTML(it, i) {
     var al = alcance(it);
     return '<article class="item-card ' + classeRar(it.raridade) +
@@ -632,7 +648,7 @@
         ? '<p class="item-aviso">' + svg('ico-aviso', 'bz-ico-aviso') + 'CD ' + it.cd +
           ' — acima da sua régua confortável (' + (10 + (+E.mods[it.craft] || 0)) + '), ainda alcançável.</p>' : '') +
       '<div class="item-meta">' +
-        '<span><b>Valor</b><span class="v item-valor">' + esc(it.valor) + '</span></span>' +
+        '<span><b>Valor</b>' + valorHTML(it) + '</span>' +
         (it.cr ? '<span><b>CR</b><span class="v">' + esc(it.cr) + '</span></span>' : '') +
         espacoHTML(it) +
       '</div></article>';
@@ -665,7 +681,7 @@
         '<td class="c-raridade">' + rarHTML(it) + (it.unico ? unicoHTML() : '') + '</td>' +
         '<td class="c-categoria">' + catHTML(it, true) + '</td>' +
         '<td class="c-efeito"><span>' + esc(it.efeito) + '</span></td>' +
-        '<td class="c-valor">' + esc(it.valor) + '</td>' +
+        '<td class="c-valor">' + (LOJA && it.id in LOJA.precos ? valorHTML(it) : esc(it.valor)) + '</td>' +
         '<td class="c-obtencao">' + esc(it.obtencao) + '</td>' +
         '<td class="c-regiao">' + (regHTML(it) || '—') + '</td>' +
         '<td class="c-craft">' + (craftavel(it) ? ofHTML(it, false) : '<span class="of-fora">' + esc(it.craft || '—') + '</span>') + '</td>' +
@@ -685,6 +701,7 @@
   }
   function ativos() {
     var box = $('#bz-ativos'), h = '';
+    if (LOJA) { box.hidden = true; box.innerHTML = ''; return; }   // na loja os filtros guardados não valem
     FILTROS.forEach(function (k) {
       E[k].forEach(function (v) {
         h += '<button type="button" class="bz-ativo" data-f="' + k + '" data-v="' + esc(v) + '" aria-label="Remover filtro ' + esc(v) + '">' + esc(v) + '</button>';
@@ -1119,11 +1136,37 @@
     if (k && typeof k.catalogo === 'function') { try { k.catalogo(ITENS); } catch (e) {} }
     releQtd(); recalcFecho();
     document.addEventListener('kf:mudou', aoKfMudou);
+    LOJA = lerLoja();
+    if (LOJA) mostrarLoja();
     render();
     BZ.pronto = true;
     BZ.aoIniciar.splice(0).forEach(function (fn) {
       try { fn(BZ); } catch (err) { if (window.console) console.error(err); }
     });
+  }
+
+  // ------------------------------------------------------------ loja (?loja=)
+  function lerLoja() {
+    var m = /[?&]loja=([^&#]+)/.exec(location.search);
+    if (!m || !window.KhComerciante) return null;
+    var l = window.KhComerciante.decodificar(decodeURIComponent(m[1]));
+    return l && l.ordem.length ? l : null;
+  }
+  function mostrarLoja() {
+    var faltam = LOJA.ordem.filter(function (id) { return !porId[id]; }).length;
+    var div = document.createElement('div');
+    div.className = 'bz-loja'; div.id = 'bz-loja'; div.setAttribute('role', 'status');
+    div.innerHTML = svg('ico-material', 'bz-loja-ico') +
+      '<p class="bz-loja-tx">Estoque de <b>' + esc(LOJA.nome || 'um comerciante') + '</b>' +
+      (LOJA.tipo ? ' · ' + esc(LOJA.tipo) + ', nível ' + LOJA.nivel : '') + ' · ' + LOJA.ordem.length + ' itens. ' +
+      'Os preços já foram rolados pelo mestre.' +
+      (faltam ? ' (' + faltam + ' item(ns) não existem mais no Bazar.)' : '') + '</p>' +
+      '<a class="bz-loja-sair" href="' + esc(location.pathname) + '">Ver o Bazar inteiro</a>';
+    var alvo = $('#bz-resultados');
+    alvo.parentNode.insertBefore(div, alvo);
+    // na loja só a busca vale: os filtros, a Bancada e o "Fecha com o inventário" saem de cena
+    ['#bz-filtros-btn', '#bz-filtros-caixa'].forEach(function (s) { var e = $(s); if (e) e.hidden = true; });
+    document.querySelectorAll('.bz-tool-toggle').forEach(function (b) { b.hidden = true; });
   }
 
   // ------------------------------------------------------------ window.BZ (síncrono)

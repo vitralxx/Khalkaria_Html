@@ -422,7 +422,7 @@ data/efeitos.json              ARTEFATO (gerar_efeitos.py, F1d): {porId: item ->
                                acumulaCopia, usos, mods[] no formato Mod do site, arma?,
                                consumo?, requisito, lembretes, lembretesNoAlvo, texto, status}
                                para os 611 itens com efeito (o KhEfeitos lê na ficha nova)
-data/Bazar_Khalkaria_v26.csv   fonte do Bazar: conteúdo do Pedro, só muda com
+data/Bazar_Khalkaria_v27.csv   fonte do Bazar: conteúdo do Pedro, só muda com
                                aprovação dele (gerador, CSS, JS e template do
                                Bazar são do agente desde 2026-09-24)
 data/bazar-renomeados.json     {id antigo: {novo, nomeAntigo, data, motivo}}: nome

@@ -48,7 +48,7 @@ js/main.js  js/utils.js
 js/ficha/*.js + js/ficha/ORDEM   FONTE da Ficha (tools/ficha_js.py concatena)
 js/ficha.js                 ARTEFATO gerado — não editar
 css/ficha.css               CSS da Ficha (shell injeta, sem camada)
-data/*.json                 conteúdo + data/Bazar_Khalkaria_v26.csv
+data/*.json                 conteúdo + data/Bazar_Khalkaria_v27.csv
 templates/*.template.html   scaffold com {{CAT_x}} / {{CARD_n}} / <!--SIDEBAR-->
 tools/build.py              fase 1 geradores + fase 2 shell + validação
 tools/validar.py            integridade estrutural (§6 automatizado)
@@ -74,7 +74,7 @@ não num `keydown` solto.
 
 **O Bazar entrou em escopo em 2026-09-24.** `tools/gerar_bazar.py`, `css/bazar.css`,
 `js/bazar.js` e `templates/bazar.template.html` são do agente de HTML. O CSV
-(`data/Bazar_Khalkaria_v26.csv`) é conteúdo do Pedro: só se mexe nele com aprovação
+(`data/Bazar_Khalkaria_v27.csv`) é conteúdo do Pedro: só se mexe nele com aprovação
 explícita, e a página nunca é editada à mão — é artefato.
 *Exceção:* a seção "O Bazar" dentro da página **Sistema** do Notion **é** escopo
 e vai em `data/sistema.json`.
