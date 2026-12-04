@@ -204,7 +204,7 @@
     }
 
     // completa uma v3 lida (import, storage) com o que faltar, sem apagar nada
-    function completaV3(f) {
+    function completaV3(f, opcoes) {
       var base = novaFicha({ id: f.id || 'x' }, { agora: function () { return str(f.criadoEm); } });
       var out = mescla(base, f);
       out.schemaVersion = SCHEMA_VERSION;
@@ -215,7 +215,37 @@
       if (!obj(out.ajustes)) out.ajustes = {};
       if (!obj(out.inventario)) out.inventario = base.inventario;
       KhInv.COLUNAS.forEach(function (col) { if (!Array.isArray(out.inventario[col])) out.inventario[col] = []; });
+      completaEntradas(out, ctx(opcoes));
       return out;
+    }
+    // Ficha feita fora do site (contratos/ficha-jogador.md, 2026-12-04): a entrada pode vir só com {tipo, id} (e o
+    // nome) e o item só com {id, nome, qtd}. Aqui ganham o que falta (uid, estado, cache, mods; o item passa pelo
+    // KhInv); o reconciliar com o catálogo preenche nome e Mods. Ficha já completa não muda.
+    function completaEntradas(out, c) {
+      var usados = {};
+      out.entradas.forEach(function (e) { if (obj(e) && typeof e.uid === 'string' && e.uid) usados[e.uid] = true; });
+      out.entradas = out.entradas.filter(obj).map(function (e) {
+        if (typeof e.uid === 'string' && e.uid && obj(e.estado) && obj(e.cache) && typeof e.cache.nome === 'string' &&
+            typeof e.cache.versaoCatalogo === 'string' && Array.isArray(e.mods) && !temPropria(e, 'nome')) return e;
+        var o = Object.assign({}, e);
+        if (typeof o.uid !== 'string' || !o.uid) o.uid = novoUid(usados, c);
+        o.tipo = str(o.tipo);
+        o.id = o.id == null || o.id === '' ? null : str(o.id);
+        if (!obj(o.estado)) o.estado = estadoPadrao(o.tipo);
+        o.cache = obj(o.cache) ? Object.assign({}, o.cache) : {};
+        if (typeof o.cache.nome !== 'string') o.cache.nome = str(o.nome);
+        if (typeof o.cache.versaoCatalogo !== 'string') o.cache.versaoCatalogo = '';
+        delete o.nome;
+        if (!Array.isArray(o.mods)) o.mods = [];
+        return o;
+      });
+      var usadosInv = {};
+      KhInv.COLUNAS.forEach(function (col) {
+        out.inventario[col] = out.inventario[col].filter(obj).map(function (e) {
+          return typeof e.uid === 'string' && e.uid && !usadosInv[e.uid] && typeof e.qtd === 'number'
+            ? (usadosInv[e.uid] = true, e) : KhInv.normalizaEntrada(e, usadosInv);
+        });
+      });
     }
     function mescla(base, over) {
       if (!obj(base)) return over === undefined ? base : over;
@@ -623,7 +653,7 @@
       if (maior > 3) return { erro: 'versao-futura', versao: str(v) };
       if (v == null && !obj(f.meta)) return { erro: 'invalida' };
       if (maior === 3) {
-        var f3 = completaV3(clone(f));
+        var f3 = completaV3(clone(f), opcoes);
         // id fora do padrão vira sufixo de chave do storage: gera um novo
         if (typeof f.id !== 'string' || !PADRAO_ID.test(f.id)) f3.id = novoId(null, opcoes);
         return { ficha: f3, de: str(v), avisos: [] };
@@ -662,6 +692,10 @@
     function reconciliar(ficha, idx) {
       var orfas = [];
       if (!idx) return orfas;
+      ['raca', 'variante', 'subespecie', 'classe', 'ramo', 'origem'].forEach(function (k) {
+        var r = ficha.identidade && ficha.identidade[k], cat = obj(r) && r.id ? idx.porId[k + ':' + r.id] : null;
+        if (cat && !str(r.nome).trim()) r.nome = str(cat.nome);
+      });
       ficha.entradas.forEach(function (e) {
         if (!e.id) { if (e.orfao) orfas.push(e.uid); return; }
         var cat = idx.porId[e.tipo + ':' + e.id];
