@@ -303,8 +303,8 @@ em raridade Luxária (Capacitores do Autômato) causa dano de retorno.
 | Lixo | 1d8+2 | 6,5 | — | — |
 | Ordinário | 2d10+10 | 21 | 10 | 1 |
 | Incomum | 4d10+45 | 67 | 13 | 2 |
-| Exótico | 5d12+180 | 212,5 | 16 | 3 |
-| Luxária | 6d20+620 | 683 | 20 | 4 |
+| Exótico | 5d12+180 | 212,5 | 17 | 3 |
+| Luxária | 6d20+620 | 683 | 21 | 4 |
 
 Escala geométrica de razão ≈ 3,2. **Sins iniciais de origem: mediana 12, faixa 2,5–29.**
 → Um PJ de nível 1 não compra **um** item Ordinário com o dinheiro inicial. **As faixas de raridade
