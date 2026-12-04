@@ -99,9 +99,11 @@
         '<span class="bz-ct-med avulso">' + U.svg('ico-bugiganga') + '</span>' +
         '<div class="bz-ct-titulo">' +
           '<p class="bz-ct-nome">' + esc(e.nome || '—') + '</p>' +
+          (e.raridade ? '<div class="item-chips"><span class="tag-rar">' + U.icoRar(e.raridade) + esc(e.raridade) + '</span></div>' : '') +
           '<p class="bz-ct-sem">item sem registro</p>' +
         '</div>' +
       '</header>' +
+      (e.efeito ? '<p class="bz-ct-efeito">' + esc(e.efeito) + '</p>' : '') +   // item próprio de comerciante
       '<p class="bz-ct-peso">' + esc(ROTULO[coluna] || '') + '</p>';
   }
   // rodapé dinâmico: recalculado a cada abertura e a cada mudança da ficha

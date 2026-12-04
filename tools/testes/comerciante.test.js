@@ -78,3 +78,18 @@ test('busca: sem acento, quem começa com o texto vem primeiro', () => {
   const alvo = ITENS.find((x) => /[áéíóúãõç]/i.test(x.nome));
   assert.ok(K.buscar(ITENS, alvo.nome.normalize('NFD').replace(/[̀-ͯ]/g, ''), 200).some((x) => x.id === alvo.id));
 });
+
+test('link: itens personalizados vão inteiros; o resto segue por id', () => {
+  const bazar = K.estoque(ITENS, ['Arma'], 2, Math.random);
+  const pers = [{ personalizado: true, id: 'p:1', nome: 'Lâmina de Âmbar', raridade: 'Exótico', preco: 250,
+                  descricao: 'Forjada no Ermo.', efeitos: '+1 dado contra Corrompidos' },
+                { personalizado: true, id: 'p:2', nome: '   ', preco: 9 }];   // sem nome: não vai
+  const d = K.decodificar(K.link('https://x/bazar.html', { nome: 'Velha Ysa', tipo: 'Personalizado', nivel: 1, itens: [...bazar, ...pers] }).split('loja=')[1]);
+  assert.deepEqual(d.ordem, bazar.map((x) => x.id));
+  assert.deepEqual(d.personalizados, [{ id: 'p0', nome: 'Lâmina de Âmbar', raridade: 'Exótico', preco: 250,
+                                        descricao: 'Forjada no Ermo.', efeitos: '+1 dado contra Corrompidos' }]);
+  const so = K.decodificar(K.codificar({ nome: 'Só dela', itens: [pers[0]] }));
+  assert.equal(so.ordem.length, 0); assert.equal(so.personalizados.length, 1);
+  const velho = K.decodificar(K.codificar({ nome: 'Antigo', itens: bazar }));   // link de antes: sem p
+  assert.deepEqual(velho.personalizados, []);
+});

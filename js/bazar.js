@@ -1150,7 +1150,8 @@
     var m = /[?&]loja=([^&#]+)/.exec(location.search);
     if (!m || !window.KhComerciante) return null;
     var l = window.KhComerciante.decodificar(decodeURIComponent(m[1]));
-    return l && l.ordem.length ? l : null;
+    if (l && !l.personalizados) l.personalizados = [];
+    return l && (l.ordem.length || l.personalizados.length) ? l : null;
   }
   function mostrarLoja() {
     var faltam = LOJA.ordem.filter(function (id) { return !porId[id]; }).length;
@@ -1158,18 +1159,71 @@
     div.className = 'bz-loja'; div.id = 'bz-loja'; div.setAttribute('role', 'status');
     div.innerHTML = svg('ico-material', 'bz-loja-ico') +
       '<p class="bz-loja-tx">Estoque de <b>' + esc(LOJA.nome || 'um comerciante') + '</b>' +
-      (LOJA.tipo ? ' · ' + esc(LOJA.tipo) + ', nível ' + LOJA.nivel : '') + ' · ' + LOJA.ordem.length + ' itens. ' +
+      (LOJA.tipo ? ' · ' + esc(LOJA.tipo) + ', nível ' + LOJA.nivel : '') + ' · ' + (LOJA.ordem.length + LOJA.personalizados.length) + ' itens. ' +
       'Os preços já foram rolados pelo mestre. Para comprar, use o + inventário (ou o Levar, ou arraste): ' +
       'o preço sai dos Sins da sua ficha.' +
       (faltam ? ' (' + faltam + ' item(ns) não existem mais no Bazar.)' : '') + '</p>' +
       '<a class="bz-loja-sair" href="' + esc(location.pathname) + '">Ver o Bazar inteiro</a>';
     var alvo = $('#bz-resultados');
     alvo.parentNode.insertBefore(div, alvo);
+    if (LOJA.personalizados.length) alvo.parentNode.insertBefore(secaoPersonalizados(), alvo);
     // na loja só a busca vale: os filtros, a Bancada e o "Fecha com o inventário" saem de cena
     ['#bz-filtros-btn', '#bz-filtros-caixa'].forEach(function (s) { var e = $(s); if (e) e.hidden = true; });
     document.querySelectorAll('.bz-tool-toggle').forEach(function (b) { b.hidden = true; });
     // a compra: o KhLevar da ficha pergunta aqui antes de levar um item do estoque (botão, tecla A e arrasto)
     window.KhLoja = { preco: precoNaLoja, comprar: comprarNaLoja, interceptar: interceptarV2 };
+  }
+  // Itens próprios do comerciante (o Personalizado do Bestiário): fora do Bazar, chegam inteiros pelo link.
+  function secaoPersonalizados() {
+    var sec = document.createElement('section');
+    sec.className = 'bz-pers'; sec.id = 'bz-pers';
+    sec.setAttribute('aria-labelledby', 'bz-pers-tit');
+    sec.innerHTML = '<h2 class="bz-pers-tit" id="bz-pers-tit">Itens próprios de ' + esc(LOJA.nome || 'um comerciante') + '</h2>' +
+      '<ul class="bz-pers-lista">' + LOJA.personalizados.map(function (x, i) {
+        return '<li class="bz-pers-item ' + classeRar(x.raridade) + '">' +
+          '<div class="bz-pers-topo"><b class="bz-pers-nome">' + esc(x.nome) + '</b>' +
+            (x.raridade ? '<span class="tag-rar">' + icoRar(x.raridade) + esc(x.raridade) + '</span>' : '') +
+            '<span class="bz-pers-preco">' + x.preco + ' Sins</span></div>' +
+          (x.descricao ? '<p class="bz-pers-tx">' + esc(x.descricao) + '</p>' : '') +
+          (x.efeitos ? '<p class="bz-pers-tx"><b>Efeitos:</b> ' + esc(x.efeitos) + '</p>' : '') +
+          '<button type="button" class="bz-pers-comprar" data-pers="' + i + '">Comprar</button></li>';
+      }).join('') + '</ul>';
+    sec.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-pers]');
+      if (b) comprarPersonalizado(+b.getAttribute('data-pers'));
+    });
+    return sec;
+  }
+  // Compra de item próprio: vai para o inventário da ficha (KF) como item sem registro, com a raridade, a
+  // descrição e os efeitos; o preço sai dos Sins no mesmo passo de desfazer.
+  function comprarPersonalizado(i) {
+    var x = LOJA && LOJA.personalizados[i], k = window.KF, inv = BZ.inventario || {};
+    function avisar(msg, uid) {
+      BZ.anunciar(msg);
+      if (typeof inv.toast === 'function') inv.toast(msg, !!uid, uid);
+    }
+    if (!x || comprando) return;
+    if (!k || typeof k.lote !== 'function' || (typeof k.somenteLeitura === 'function' && k.somenteLeitura())) {
+      avisar('Para comprar, abra a sua ficha: o preço sai dos Sins dela.');
+      return;
+    }
+    dialogoCompra(x.nome, x.preco, '', k.nome(), inteiro(k.inventario().sins)).then(function (r) {
+      if (!r.sim) { avisar(avisoRecusa(r)); return; }
+      var tem = inteiro(k.inventario().sins), uid = null;
+      if (tem < x.preco) { avisar('Sins insuficientes: nada foi comprado.'); return; }
+      var efeito = [x.descricao, x.efeitos ? 'Efeitos: ' + x.efeitos : ''].filter(Boolean).join(' ');
+      comprando = true;
+      try {
+        k.lote(function () {
+          uid = k.adicionar({ avulso: true, nome: x.nome, raridade: x.raridade, efeito: efeito, valor: String(x.preco) }, { qtd: 1 });
+          if (uid) k.definirSins(tem - x.preco);
+          return { uid: uid };
+        });
+      } finally { comprando = false; }
+      if (!uid) { avisar('Não deu para comprar: nada mudou.'); return; }
+      avisar('Comprou ' + x.nome + ' por ' + x.preco + ' Sins (sobram ' + (tem - x.preco) + ').', uid);
+      if (typeof inv.piscar === 'function') inv.piscar(uid);
+    });
   }
   // Comprar na loja (Pedro, 2026-12-04): só com ?loja=. Mostra o preço e os Sins da ficha; se der, o item vai para
   // o inventário e o preço sai dos Sins na mesma gravação. O Bazar sem ?loja= continua sem trava de dinheiro.

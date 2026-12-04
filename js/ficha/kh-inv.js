@@ -109,7 +109,11 @@
     // snapshot de um item do bazar.json (ou {avulso:true, nome})
     function entradaDeItem(item) {
       item = item || {};
-      if (item.avulso) return { avulso: true, nome: str(item.nome).trim() };
+      if (item.avulso) {   // item à mão; o próprio de comerciante traz raridade, efeito e valor (2026-12-04)
+        var a = { avulso: true, nome: str(item.nome).trim() };
+        CAMPOS_SNAPSHOT.forEach(function (k) { if (k !== 'nome' && item[k] != null && item[k] !== '') a[k] = str(item[k]); });
+        return a;
+      }
       var o = { id: str(item.id), inv: (item.inv && typeof item.inv === 'object') ? clone(item.inv) : null };
       CAMPOS_SNAPSHOT.forEach(function (k) { o[k] = str(item[k]); });
       return o;

@@ -95,7 +95,7 @@
              formula: it.valor || '', preco: p.total, dados: p.dados };
   }
 
-  // ---- o link: { v, n: nome, t: tipo, l: nível, i: [[id, preço], ...] } em base64url (UTF-8)
+  // ---- o link: { v, n: nome, t: tipo, l: nível, i: [[id, preço], ...], p: [...] } em base64url (UTF-8)
   function b64(txt) {
     var bin = '';
     if (typeof TextEncoder !== 'undefined') new TextEncoder().encode(txt).forEach(function (b) { bin += String.fromCharCode(b); });
@@ -114,11 +114,22 @@
     }
     return decodeURIComponent(escape(bin));
   }
+  // Item personalizado (comerciante Personalizado do Bestiário, Pedro 2026-12-04): não existe no Bazar, então
+  // vai inteiro no link, em p: [{ n: nome, r: raridade, p: preço, d: descrição, e: efeitos }].
+  var MAX_TX = 600, MAX_PERS = 40;
   function codificar(loja) {
-    return b64(JSON.stringify({ v: 1, n: loja.nome || '', t: loja.tipo || '', l: loja.nivel || 1,
-      i: (loja.itens || []).map(function (x) { return [x.id, x.preco]; }) }));
+    var itens = loja.itens || [];
+    var o = { v: 1, n: loja.nome || '', t: loja.tipo || '', l: loja.nivel || 1,
+      i: itens.filter(function (x) { return !x.personalizado; }).map(function (x) { return [x.id, x.preco]; }) };
+    var pers = itens.filter(function (x) { return x.personalizado && String(x.nome || '').trim(); });
+    if (pers.length) o.p = pers.slice(0, MAX_PERS).map(function (x) {
+      return { n: String(x.nome).trim(), r: x.raridade || '', p: Math.max(0, Math.floor(+x.preco) || 0),
+               d: String(x.descricao || '').slice(0, MAX_TX), e: String(x.efeitos || '').slice(0, MAX_TX) };
+    });
+    return b64(JSON.stringify(o));
   }
-  // Devolve { nome, tipo, nivel, precos: { id: preço }, ordem: [ids] } ou null se o código não serve.
+  // Devolve { nome, tipo, nivel, precos: { id: preço }, ordem: [ids], personalizados: [{ id, nome, raridade,
+  // preco, descricao, efeitos }] } ou null se o código não serve.
   function decodificar(codigo) {
     try {
       var d = JSON.parse(deB64(codigo));
@@ -127,7 +138,15 @@
       d.i.forEach(function (x) {
         if (Array.isArray(x) && typeof x[0] === 'string' && isFinite(x[1])) { precos[x[0]] = +x[1]; ordem.push(x[0]); }
       });
-      return { nome: String(d.n || '').slice(0, 80), tipo: String(d.t || '').slice(0, 40), nivel: +d.l || 1, precos: precos, ordem: ordem };
+      var pers = (Array.isArray(d.p) ? d.p : []).filter(function (x) {
+        return x && typeof x === 'object' && String(x.n || '').trim();
+      }).slice(0, MAX_PERS).map(function (x, k) {
+        return { id: 'p' + k, nome: String(x.n).trim().slice(0, 80), raridade: String(x.r || '').slice(0, 20),
+                 preco: Math.max(0, Math.floor(+x.p) || 0), descricao: String(x.d || '').slice(0, MAX_TX),
+                 efeitos: String(x.e || '').slice(0, MAX_TX) };
+      });
+      return { nome: String(d.n || '').slice(0, 80), tipo: String(d.t || '').slice(0, 40), nivel: +d.l || 1,
+               precos: precos, ordem: ordem, personalizados: pers };
     } catch (e) { return null; }
   }
   function link(base, loja) { return String(base).replace(/[?#].*$/, '') + '?loja=' + codificar(loja); }

@@ -2049,3 +2049,20 @@ svg.bz-rc-uso-ico { width: 16px; height: 16px; margin: 0 3px; }
 .bz-compra-sim { border: 0; background: var(--gold); color: #1a1408; }
 .bz-compra-nao { border: 1px solid var(--border-color); background: transparent; color: var(--text-primary); }
 .bz-compra-acoes button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+/* Itens próprios do comerciante (?loja= do Personalizado do Bestiário, 2026-12-04) */
+.bz-pers { margin: 0 0 1.2rem; }
+.bz-pers-tit { margin: 0 0 .6rem; font-family: var(--font-heading); font-size: 1.05rem; color: var(--gold-light); }
+.bz-pers-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: .7rem;
+  margin: 0; padding: 0; list-style: none; }
+.bz-pers-item { display: flex; flex-direction: column; gap: .45rem; min-width: 0; padding: .75rem .9rem;
+  background: var(--bg-card); border: 1px solid var(--rbd, var(--border-color)); border-left: 3px solid var(--rc, var(--gold));
+  border-radius: 8px; }
+.bz-pers-topo { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .6rem; }
+.bz-pers-nome { flex: 1 1 8rem; min-width: 0; font-family: var(--font-heading); color: var(--rtx, var(--text-primary));
+  overflow-wrap: anywhere; }
+.bz-pers-preco { color: var(--gold-light); font-weight: 600; white-space: nowrap; }
+.bz-pers-tx { margin: 0; color: var(--text-secondary); font-size: .9rem; overflow-wrap: anywhere; }
+.bz-pers-tx b { color: var(--text-primary); }
+.bz-pers-comprar { align-self: flex-start; min-height: 44px; margin-top: auto; padding: 0 1.1rem; border: 0; border-radius: 6px;
+  background: var(--gold); color: #1a1408; font: inherit; font-weight: 600; cursor: pointer; }
+.bz-pers-comprar:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
