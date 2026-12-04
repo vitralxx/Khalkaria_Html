@@ -2032,3 +2032,20 @@ svg.bz-rc-uso-ico { width: 16px; height: 16px; margin: 0 3px; }
    não tem camada e venceria o cursor destes cards, que ganhavam pela especificidade.
    Sai quando o CSS da Ficha for para css/ficha.css numa camada (F2). */
 .cards .item-card.kf-draggable, .bz-tabela tbody tr.kf-draggable { cursor: pointer; }
+
+/* a compra na loja do comerciante (?loja=): a confirmação com o preço e os Sins da ficha */
+.bz-compra { margin: auto; width: min(26rem, calc(100vw - 2rem)); padding: 1.1rem 1.2rem; border: 1px solid var(--gold-dark); border-radius: 10px;
+  background: var(--bg-card); color: var(--text-primary); box-shadow: 0 18px 50px rgba(0, 0, 0, .8); }
+.bz-compra::backdrop { background: rgba(0, 0, 0, .65); }
+.bz-compra-tit { margin: 0 0 .7rem; font-family: var(--font-heading); color: var(--gold-light); font-size: 1.1rem; line-height: 1.3; }
+.bz-compra-preco { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: 0 0 .5rem; }
+.bz-compra-preco b { font-family: var(--font-heading); font-size: 1.6rem; color: var(--gold-light); }
+.bz-compra-preco span { color: var(--text-secondary); font-size: .88rem; }
+.bz-compra-conta { margin: 0 0 .5rem; }
+.bz-compra-conta b { color: var(--gold-light); }
+.bz-compra-nota { margin: 0; color: var(--text-secondary); font-size: .85rem; }
+.bz-compra-acoes { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
+.bz-compra-acoes button { min-height: 44px; padding: 0 1.1rem; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+.bz-compra-sim { border: 0; background: var(--gold); color: #1a1408; }
+.bz-compra-nao { border: 1px solid var(--border-color); background: transparent; color: var(--text-primary); }
+.bz-compra-acoes button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }

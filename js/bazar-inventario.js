@@ -1229,6 +1229,7 @@
   BZ.inventario = {
     mostrar: mostrar,
     piscar: piscar,
+    toast: toast,         // (msg, desfazer, uid): a compra na loja (js/bazar.js) avisa com Desfazer
     render: render,
     estado: estado
   };

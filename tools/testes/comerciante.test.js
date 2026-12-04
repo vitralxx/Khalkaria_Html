@@ -44,3 +44,37 @@ test('link: ida e volta com acento; código inválido não quebra', () => {
   loja.itens.forEach((x) => assert.equal(d.precos[x.id], x.preco));
   assert.equal(K.decodificar('não-é-base64!'), null);
 });
+
+const RAR = [{ nome: 'Lixo', nivel: null }, { nome: 'Ordinário', nivel: 1 }, { nome: 'Incomum', nivel: 2 },
+  { nome: 'Exótico', nivel: 3 }, { nome: 'Luxária', nivel: 4 }];
+
+test('nível dos jogadores: raridades liberadas pela tabela; sem nível = sem limite', () => {
+  assert.deepEqual(K.raridadesAte(RAR, 2), ['Lixo', 'Ordinário', 'Incomum']);
+  assert.deepEqual(K.raridadesAte(RAR, '5'), RAR.map((r) => r.nome));
+  assert.equal(K.raridadesAte(RAR, 0), null);
+  assert.equal(K.raridadesAte(RAR, ''), null);
+});
+
+test('filtro: só a região do comerciante e as raridades liberadas', () => {
+  const cats = ['Arma', 'Armadura', 'Consumível', 'Material', 'Bugiganga', 'Item Mágico', 'Escudo', 'Munição'];
+  const reg = K.elegiveis(ITENS, cats, { regiao: 'Costas Rochosas' });
+  assert.ok(reg.length > 0);
+  reg.forEach((it) => assert.equal(it.regiao, 'Costas Rochosas'));
+  const est = K.estoque(ITENS, cats, 6, seq(0.1, 0.5, 0.9), { regiao: 'costas rochosas', raridades: K.raridadesAte(RAR, 2) });
+  assert.ok(est.length > 0);
+  est.forEach((l) => { const it = ITENS.find((x) => x.id === l.id); assert.equal(it.regiao, 'Costas Rochosas'); });
+  // Região de Luxária com jogadores de nível 1: nada passa (a tela avisa).
+  assert.deepEqual(K.estoque(ITENS, cats, 6, Math.random, { regiao: 'Ermo das Cinzas', raridades: K.raridadesAte(RAR, 1) }), []);
+  // Sem filtro, nada muda.
+  assert.equal(K.elegiveis(ITENS, ['Arma']).length, K.elegiveis(ITENS, ['Arma'], {}).length);
+});
+
+test('busca: sem acento, quem começa com o texto vem primeiro', () => {
+  const r = K.buscar(ITENS, 'po', 50);
+  assert.ok(r.length > 0);
+  const i = r.findIndex((it) => !/^po/i.test(it.nome.normalize('NFD').replace(/[̀-ͯ]/g, '')));
+  if (i >= 0) r.slice(i).forEach((it) => assert.ok(!/^po/i.test(it.nome.normalize('NFD').replace(/[̀-ͯ]/g, ''))));
+  assert.deepEqual(K.buscar(ITENS, '   '), []);
+  const alvo = ITENS.find((x) => /[áéíóúãõç]/i.test(x.nome));
+  assert.ok(K.buscar(ITENS, alvo.nome.normalize('NFD').replace(/[̀-ͯ]/g, ''), 200).some((x) => x.id === alvo.id));
+});

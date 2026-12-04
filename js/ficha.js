@@ -5590,6 +5590,10 @@
     if (!item || typeof item !== 'object') return null;
     if (item.avulso ? !String(item.nome || '').trim() : !(item.id || item.nome)) return null;
     var it = doCatalogo(item);
+    // Bazar com ?loja= (Pedro, 2026-12-04): item do estoque do comerciante é comprado. A loja (js/bazar.js)
+    // pergunta e, se a compra passar, chama KF.adicionar de novo num lote (item e Sins num passo de desfazer).
+    var loja = raiz.KhLoja;
+    if (!item.avulso && loja && typeof loja.interceptar === 'function' && loja.interceptar(it, opts || {})) return null;
     var r = muta('adicionar', origem, function () { return KhInv.mesclar(ficha.inventario, it, opts || {}); });
     return r && r.uid ? r.uid : null;
   }
@@ -11741,8 +11745,19 @@
       var aviso = r.fundiu ? nome + ' já estava no inventário da ficha do ensaio: agora são ' + qtd + ' (a mesma linha, em ' + col + ').'
         : nome + ' foi para o inventário da ficha do ensaio (' + col + ')' +
           (orfa && bz ? ': o id não está no catálogo do Bazar, e o item fica órfão (com o nome do card), sem ser apagado.' : '.');
+      var rotulo = 'Levar: ' + nome + ' (inventário)';
+      // a compra na loja de um comerciante (Bazar ?loja=, Pedro 2026-12-04): o preço sai dos Sins na mesma
+      // gravação (um desfazer volta os dois). Fora da loja não há custo: o Bazar não trava item por dinheiro.
+      var custo = ref.custo == null ? null : Math.max(0, Math.floor(Number(ref.custo)) || 0);
+      if (custo !== null) {
+        var tem = Math.max(0, Math.floor(Number(inv.sins)) || 0);
+        if (tem < custo) return { ok: false, erro: 'Sins insuficientes: ' + nome + ' custa ' + custo + ' Sins e a ficha do ensaio tem ' + tem + '. Nada foi comprado.' };
+        mudancas.push({ caminho: 'inventario.sins', valor: tem - custo });
+        rotulo = 'Comprar: ' + nome + ' por ' + custo + ' Sins';
+        aviso = 'Comprou ' + nome + ' por ' + custo + ' Sins (sobram ' + (tem - custo) + '). ' + aviso;
+      }
       return resultado({ tipo: 'item', id: str(item.id || ref.id) }, 'inventario', nome, mudancas,
-        'Levar: ' + nome + ' (inventário)', aviso, { orfa: orfa, fundiu: !!r.fundiu, qtd: qtd, coluna: r.coluna, uid: r.uid });
+        rotulo, aviso, { orfa: orfa, fundiu: !!r.fundiu, qtd: qtd, coluna: r.coluna, uid: r.uid, custo: custo });
     }
 
     // raça, classe, origem, variante e subespécie: a identidade (as regras do
@@ -12300,6 +12315,12 @@
           var ctx = contexto(d);
           var ref = obj(entrada.v2) ? refDoV2(entrada.v2, ctx) : entrada;
           if (!ref || !ref.tipo) return { ok: false, aviso: 'Não deu para saber que card é este: nada foi levado.' };
+          // na loja de um comerciante (o Bazar com ?loja=), o item do estoque é comprado: o botão, a tecla A e
+          // o arrasto passam pela confirmação do Bazar (window.KhLoja), que volta aqui com o custo
+          var loja = win.KhLoja;
+          if (ref.tipo === 'item' && entrada.custo == null && loja && typeof loja.preco === 'function' && loja.preco(ref.id) != null) {
+            return loja.comprar(ref);
+          }
           var x = fichaAtiva();
           if (!x) return { ok: false, aviso: SEM_FICHA };
           if (!x.f) return { ok: false, aviso: textoErro({ erro: 'ilegivel' }) };
@@ -12371,7 +12392,16 @@
         win.addEventListener('pageshow', function (e) { if (e && e.persisted) sincroniza(); });
       }
       sincroniza();
-      return { win: win, sincroniza: sincroniza, levar: levarRef, recado: recado, itens: itens, mostrando: function () { return mostrando; } };
+      // a ficha ativa, para a confirmação da compra na loja: {id, nome, sins} | null
+      function fichaInfo() {
+        if (!ligado()) return null;
+        var x = fichaAtiva();
+        if (!x || !x.f) return null;
+        var f = x.f;
+        return { id: x.id, nome: str(obj(f.meta) ? f.meta.nome : ''), sins: Math.max(0, Math.floor(Number(obj(f.inventario) ? f.inventario.sins : 0)) || 0) };
+      }
+      return { win: win, sincroniza: sincroniza, levar: levarRef, recado: recado, itens: itens, ficha: fichaInfo,
+               mostrando: function () { return mostrando; } };
     }
 
     // ---------------- a interface: o export do Bestiário ----------------

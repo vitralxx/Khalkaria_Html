@@ -991,3 +991,19 @@ test('selo "novo" no Ensaio: a aba de destino ganha "novo" com contador no drawe
   assert.equal(aba('tecnicas').getAttribute('aria-label'), rotTec);
   assert.equal(ss.getItem('khalkaria_ensaio:ke_novos'), null);
 });
+
+// a compra na loja do comerciante (Bazar ?loja=, Pedro 2026-12-04): o preço sai dos Sins na mesma gravação
+test('levar: item com custo (loja) desconta os Sins; sem Sins bastantes, nada muda', () => {
+  const b = branca();
+  assert.equal(b.arm.editar(b.id, [{ caminho: 'inventario.sins', valor: 50 }], 'Sins').ok, true);
+  let r = L.levar(b.f(), { tipo: 'item', id: 'item-corda-5m', custo: 80 }, CAT, {});
+  assert.equal(r.ok, false);
+  assert.match(r.erro, /Sins insuficientes: .* custa 80 Sins e a ficha do ensaio tem 50/);
+  r = leva(b, { tipo: 'item', id: 'item-corda-5m', custo: 30 });
+  assert.equal(r.ok, true);
+  assert.match(r.rotulo, /^Comprar: .* por 30 Sins$/);
+  assert.equal(b.f().inventario.sins, 20);
+  assert.equal(b.f().inventario.bugigangas.length, 1);
+  r = leva(b, { tipo: 'item', id: 'item-corda-5m' });   // fora da loja: sem custo, o Bazar não trava por dinheiro
+  assert.equal(b.f().inventario.sins, 20);
+});

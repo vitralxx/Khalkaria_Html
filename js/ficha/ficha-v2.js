@@ -326,6 +326,10 @@
     if (!item || typeof item !== 'object') return null;
     if (item.avulso ? !String(item.nome || '').trim() : !(item.id || item.nome)) return null;
     var it = doCatalogo(item);
+    // Bazar com ?loja= (Pedro, 2026-12-04): item do estoque do comerciante é comprado. A loja (js/bazar.js)
+    // pergunta e, se a compra passar, chama KF.adicionar de novo num lote (item e Sins num passo de desfazer).
+    var loja = raiz.KhLoja;
+    if (!item.avulso && loja && typeof loja.interceptar === 'function' && loja.interceptar(it, opts || {})) return null;
     var r = muta('adicionar', origem, function () { return KhInv.mesclar(ficha.inventario, it, opts || {}); });
     return r && r.uid ? r.uid : null;
   }

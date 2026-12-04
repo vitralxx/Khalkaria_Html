@@ -1159,7 +1159,8 @@
     div.innerHTML = svg('ico-material', 'bz-loja-ico') +
       '<p class="bz-loja-tx">Estoque de <b>' + esc(LOJA.nome || 'um comerciante') + '</b>' +
       (LOJA.tipo ? ' · ' + esc(LOJA.tipo) + ', nível ' + LOJA.nivel : '') + ' · ' + LOJA.ordem.length + ' itens. ' +
-      'Os preços já foram rolados pelo mestre.' +
+      'Os preços já foram rolados pelo mestre. Para comprar, use o + inventário (ou o Levar, ou arraste): ' +
+      'o preço sai dos Sins da sua ficha.' +
       (faltam ? ' (' + faltam + ' item(ns) não existem mais no Bazar.)' : '') + '</p>' +
       '<a class="bz-loja-sair" href="' + esc(location.pathname) + '">Ver o Bazar inteiro</a>';
     var alvo = $('#bz-resultados');
@@ -1167,6 +1168,80 @@
     // na loja só a busca vale: os filtros, a Bancada e o "Fecha com o inventário" saem de cena
     ['#bz-filtros-btn', '#bz-filtros-caixa'].forEach(function (s) { var e = $(s); if (e) e.hidden = true; });
     document.querySelectorAll('.bz-tool-toggle').forEach(function (b) { b.hidden = true; });
+    // a compra: o KhLevar da ficha pergunta aqui antes de levar um item do estoque (botão, tecla A e arrasto)
+    window.KhLoja = { preco: precoNaLoja, comprar: comprarNaLoja, interceptar: interceptarV2 };
+  }
+  // Comprar na loja (Pedro, 2026-12-04): só com ?loja=. Mostra o preço e os Sins da ficha; se der, o item vai para
+  // o inventário e o preço sai dos Sins na mesma gravação. O Bazar sem ?loja= continua sem trava de dinheiro.
+  function precoNaLoja(id) { return LOJA && Object.prototype.hasOwnProperty.call(LOJA.precos, id) ? LOJA.precos[id] : null; }
+  // O diálogo da compra: preço, Sins da ficha e o que sobra ou falta. -> Promise<{sim, falta}>
+  function dialogoCompra(nome, preco, valor, quem, sins) {
+    return new Promise(function (fim) {
+      var falta = preco - sins;
+      var d = document.createElement('dialog');
+      d.className = 'bz-compra';
+      d.setAttribute('data-kf-ignorar', '');
+      d.setAttribute('aria-labelledby', 'bz-compra-tit');
+      d.innerHTML = '<form method="dialog">' +
+        '<h3 class="bz-compra-tit" id="bz-compra-tit">Comprar ' + esc(nome) + '</h3>' +
+        '<p class="bz-compra-preco"><b>' + preco + ' Sins</b><span>preço rolado pelo mestre' + (valor ? ' (' + esc(valor) + ')' : '') + '</span></p>' +
+        '<p class="bz-compra-conta">' + (quem ? esc(quem) + ' tem ' : 'A sua ficha tem ') + '<b>' + sins + ' Sins</b>' +
+        (falta > 0 ? '. Faltam <b>' + falta + ' Sins</b>: não dá para comprar.' : '; depois da compra, sobram <b>' + (sins - preco) + ' Sins</b>.') + '</p>' +
+        '<p class="bz-compra-nota">O item vai para o inventário da ficha e os Sins saem dela. Dá para desfazer.</p>' +
+        '<div class="bz-compra-acoes">' + (falta > 0 ? '' : '<button value="sim" class="bz-compra-sim">Comprar</button>') +
+        '<button value="nao" class="bz-compra-nao">' + (falta > 0 ? 'Fechar' : 'Cancelar') + '</button></div></form>';
+      document.body.appendChild(d);
+      d.addEventListener('close', function () {
+        var sim = d.returnValue === 'sim' && falta <= 0;
+        d.remove();
+        fim({ sim: sim, falta: falta });
+      });
+      d.showModal();
+      var b = d.querySelector('.bz-compra-sim') || d.querySelector('.bz-compra-nao');
+      if (b) b.focus();
+    });
+  }
+  function avisoRecusa(r) { return r.falta > 0 ? 'Sins insuficientes: nada foi comprado.' : 'Compra cancelada: nada mudou.'; }
+  function inteiro(n) { return Math.max(0, Math.floor(Number(n)) || 0); }
+  // "+ Levar" (ficha do ensaio): o KhLevar pergunta aqui e leva com o custo (js/ficha/kh-levar.js)
+  function comprarNaLoja(ref) {
+    var lev = window.KhLevar && typeof window.KhLevar.atual === 'function' ? window.KhLevar.atual() : null;
+    var info = lev && typeof lev.ficha === 'function' ? lev.ficha() : null;
+    var preco = precoNaLoja(ref.id), it = porId[ref.id] || {}, nome = it.nome || ref.nome || ref.id;
+    if (!info) return Promise.resolve({ ok: false, aviso: 'Para comprar, abra a sua ficha: o preço sai dos Sins dela.' });
+    return dialogoCompra(nome, preco, it.valor, info.nome, inteiro(info.sins)).then(function (r) {
+      if (!r.sim) return { ok: false, aviso: avisoRecusa(r) };
+      return lev.levar(Object.assign({}, ref, { custo: preco })).then(null, function () { return { ok: false, aviso: 'Não deu para comprar: nada mudou.' }; });
+    });
+  }
+  // "+ inventário", arrasto para o inventário, "Guardar item…" e a receita (a ficha v2, KF): o KF.adicionar
+  // chama aqui; true = a loja cuidou (o diálogo abriu e o KF não guarda nada agora). Compra 1 por vez.
+  var comprando = false;
+  function interceptarV2(it, opts) {
+    var k = window.KF, preco = it ? precoNaLoja(it.id) : null;
+    if (comprando || !k || preco == null || (typeof k.somenteLeitura === 'function' && k.somenteLeitura())) return false;
+    var inv = BZ.inventario || {};
+    function avisar(msg, uid) {
+      BZ.anunciar(msg);
+      if (typeof inv.toast === 'function') inv.toast(msg, !!uid, uid);
+    }
+    dialogoCompra(it.nome, preco, it.valor, k.nome(), inteiro(k.inventario().sins)).then(function (r) {
+      if (!r.sim) { avisar(avisoRecusa(r)); return; }
+      var tem = inteiro(k.inventario().sins), uid = null;   // relido: outra aba pode ter mexido
+      if (tem < preco) { avisar('Sins insuficientes: nada foi comprado.'); return; }
+      comprando = true;
+      try {
+        k.lote(function () {
+          uid = k.adicionar(it, { qtd: 1, coluna: opts && opts.coluna });
+          if (uid) k.definirSins(tem - preco);
+          return { uid: uid };
+        });
+      } finally { comprando = false; }
+      if (!uid) { avisar('Não deu para comprar: nada mudou.'); return; }
+      avisar('Comprou ' + it.nome + ' por ' + preco + ' Sins (sobram ' + (tem - preco) + ').', uid);
+      if (typeof inv.piscar === 'function') inv.piscar(uid);
+    });
+    return true;
   }
 
   // ------------------------------------------------------------ window.BZ (síncrono)

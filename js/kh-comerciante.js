@@ -14,13 +14,43 @@
   function semAcento(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function catsDe(it) { return it.cats || String(it.categoria || '').split(/\s*,\s*/).filter(Boolean); }
 
-  // Itens que o comerciante pode vender: Comerciante = 1 e uma das categorias pedidas.
-  function elegiveis(itens, categorias) {
+  // filtro (opcional): { regiao: só os itens dessa região do Bazar ('' = todas),
+  //                      raridades: só essas raridades (null = todas; ver raridadesAte) }
+  function chave(s) { return semAcento(s).toLowerCase().trim(); }
+  function passaFiltro(it, filtro) {
+    if (!filtro) return true;
+    if (filtro.regiao && chave(it.regiao) !== chave(filtro.regiao)) return false;
+    if (filtro.raridades && filtro.raridades.map(chave).indexOf(chave(it.raridade)) < 0) return false;
+    return true;
+  }
+
+  // Itens que o comerciante pode vender: Comerciante = 1, uma das categorias pedidas e o filtro.
+  function elegiveis(itens, categorias, filtro) {
     var alvo = (categorias || []).map(semAcento);
     return (itens || []).filter(function (it) {
-      if (!it.comerciante) return false;
+      if (!it.comerciante || !passaFiltro(it, filtro)) return false;
       return catsDe(it).some(function (c) { return alvo.indexOf(semAcento(c)) >= 0; });
     });
+  }
+
+  // As raridades que o nível dos jogadores libera: a coluna "Nvl." da tabela de raridades do Sistema (tabela:
+  // [{nome, nivel}]). A raridade sem nível (Lixo) fica sempre. Nível vazio ou 0 = sem limite (null).
+  function raridadesAte(tabela, nivel) {
+    nivel = parseInt(nivel, 10);
+    if (!nivel) return null;
+    return (tabela || []).filter(function (r) { return r.nivel == null || r.nivel <= nivel; }).map(function (r) { return r.nome; });
+  }
+
+  // Busca pelo nome, sem acento: primeiro os que começam com o texto, depois os que o contêm.
+  function buscar(itens, texto, limite) {
+    var q = chave(texto);
+    if (!q) return [];
+    var ini = [], meio = [];
+    (itens || []).forEach(function (it) {
+      var i = chave(it.nome).indexOf(q);
+      if (i === 0) ini.push(it); else if (i > 0) meio.push(it);
+    });
+    return ini.concat(meio).slice(0, limite || 12);
   }
 
   // Rola NdF+K (ou NdF-K, ou só um número). Devolve { total, dados, formula }.
@@ -36,11 +66,11 @@
 
   // Sorteia `quantidade` itens diferentes, revezando as categorias (Ferreiro: Arma, Armadura, Escudo,
   // Arma...), sem repetir. Categoria sem item sobrando sai da roda.
-  function sortear(itens, categorias, quantidade, rng, excluir) {
+  function sortear(itens, categorias, quantidade, rng, excluir, filtro) {
     rng = rng || Math.random;
     var fora = {}; (excluir || []).forEach(function (id) { fora[id] = true; });
     var porCat = (categorias || []).map(function (c) {
-      return elegiveis(itens, [c]).filter(function (it) { return !fora[it.id]; });
+      return elegiveis(itens, [c], filtro).filter(function (it) { return !fora[it.id]; });
     });
     var out = [], vistos = {}, i = 0, n = Math.max(0, parseInt(quantidade, 10) || 0);
     while (out.length < n && porCat.some(function (l) { return l.length; })) {
@@ -56,8 +86,8 @@
   }
 
   // Estoque pronto: [{ id, nome, categoria, raridade, formula, preco, dados }]
-  function estoque(itens, categorias, quantidade, rng) {
-    return sortear(itens, categorias, quantidade, rng).map(function (it) { return linha(it, rng); });
+  function estoque(itens, categorias, quantidade, rng, filtro) {
+    return sortear(itens, categorias, quantidade, rng, null, filtro).map(function (it) { return linha(it, rng); });
   }
   function linha(it, rng) {
     var p = rolarPreco(it.valor, rng);
@@ -102,7 +132,8 @@
   }
   function link(base, loja) { return String(base).replace(/[?#].*$/, '') + '?loja=' + codificar(loja); }
 
-  var KhComerciante = { elegiveis: elegiveis, rolarPreco: rolarPreco, sortear: sortear, estoque: estoque, linha: linha,
+  var KhComerciante = { elegiveis: elegiveis, passaFiltro: passaFiltro, raridadesAte: raridadesAte, buscar: buscar,
+                        rolarPreco: rolarPreco, sortear: sortear, estoque: estoque, linha: linha,
                         codificar: codificar, decodificar: decodificar, link: link };
   raiz.KhComerciante = KhComerciante;
   if (typeof module !== 'undefined' && module.exports) module.exports = KhComerciante;

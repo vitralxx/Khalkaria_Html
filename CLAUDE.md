@@ -198,7 +198,7 @@ Sistema → Magias → Condições → Limiar → 7 Classes → 7 Raças → Ori
 - Não editar `js/ficha.js` (artefato de `js/ficha/*.js`; o `[artefato-js]` do validar derruba).
 - Não usar IDs de âncora gerados por índice, nem escrever id em h2/h3 à mão (é do build).
 - Não editar a `<nav class="sidebar">` dentro das páginas — só `partials/sidebar.html`.
-- Não travar aquisição de item do Bazar por dinheiro.
+- Não travar aquisição de item do Bazar por dinheiro. **Exceção (Pedro, 2026-12-04):** só na loja do comerciante (`bazar.html?loja=`), o item do estoque é comprado: diálogo com o preço, exige os Sins na ficha e desconta (v2 pelo `KF`, ensaio pelo `KhLevar`; `window.KhLoja` em `js/bazar.js`).
 - Não implementar sorteio de cartas do Limiar.
 - Não reescrever texto narrativo do Pedro em bloco — edições narrativas são cirúrgicas e preservam vocabulário e imagens originais.
 - Não usar `localStorage` como único meio de persistência sem oferecer Export/Import.
