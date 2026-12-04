@@ -1,7 +1,7 @@
 {
   "regras": {
     "empilhamento": "Condições diferentes somam seus efeitos. A mesma condição aplicada de novo renova a duração; se ela tiver X, os X se somam.",
-    "mentais": "<strong>Condições mentais:</strong> <a href=\"#enfeiticado\" class=\"keyword-link\">Enfeitiçado</a>, <a href=\"#amedrontado\" class=\"keyword-link\">Amedrontado</a>, <a href=\"#confuso\" class=\"keyword-link\">Confuso</a> e <a href=\"#atordoado\" class=\"keyword-link\">Atordoado</a>."
+    "mentais": "<strong>Condições mentais:</strong> <a href=\"#enfeiticado\" class=\"keyword-link\">Enfeitiçado</a>, <a href=\"#amedrontado\" class=\"keyword-link\">Amedrontado</a>, <a href=\"#confuso\" class=\"keyword-link\">Confuso</a>, <a href=\"#adormecido\" class=\"keyword-link\">Adormecido</a>, <a href=\"#bebado\" class=\"keyword-link\">Bêbado</a>, <a href=\"#descontrolado\" class=\"keyword-link\">Descontrolado</a>, <a href=\"#desorientado\" class=\"keyword-link\">Desorientado</a> e <a href=\"#oco\" class=\"keyword-link\">Oco</a>."
   },
   "categorias": [
     {
@@ -10,22 +10,17 @@
         {
           "id": "morrendo",
           "nome": "Morrendo",
-          "corpo": "<ul>\n                            <li>Você está <a href=\"#inconsciente\" class=\"keyword-link\">Inconsciente</a>.</li>\n                            <li>Você recebe 10% da sua vida máxima de dano biológico no início de cada turno seu. Esse dano não pode ser reduzido por Armadura, Armadura Específica ou Resistência. Ao ultrapassar metade da sua vida máxima em negativos, você morre.</li>\n                        </ul>\n                        <div class=\"formula\">Dano/Turno = Vida Máxima × 0.1</div>\n                        <p>Um aliado pode gastar 2 ações para rolar um teste de <em>Medicina</em> (CD 20) para estabilizar você, negando o dano por turno até você remover essa condição, ou ser atacado novamente.</p>\n                        <p><strong>Para remover:</strong> Você deve ser curado de modo que sua vida fique positiva.</p>"
+          "corpo": "<ul>\n                            <li>Você está <a href=\"#inconsciente\" class=\"keyword-link\">Inconsciente</a>.</li>\n                            <li>Você recebe 10% da sua vida máxima de dano biológico no início de cada turno seu. Esse dano não pode ser reduzido por Armadura, Armadura Específica ou Resistência. Ao ultrapassar metade da sua vida máxima em negativos, você morre.</li>\n                        </ul>\n                        <div class=\"formula\">Dano/Turno = Vida Máxima × 0.1</div>\n                        <p>Um aliado pode gastar 2 ações para rolar um teste de <em>Medicina</em> (CD 20) para estabilizar você, negando o dano por turno até você remover essa condição, ou ser atacado novamente.</p>\n                        <p><strong>Para remover essa condição:</strong> Você deve ser curado de modo que sua vida fique positiva.</p>"
         },
         {
           "id": "inconsciente",
           "nome": "Inconsciente",
-          "corpo": "<ul>\n                            <li>Você perde o controle do seu corpo e está desmaiado.</li>\n                            <li>Qualquer teste de resistência é instantaneamente fracassado.</li>\n                        </ul>"
+          "corpo": "<ul>\n                            <li>Você está <a href=\"#exposto\" class=\"keyword-link\">Exposto</a>, até o fim dessa condição.</li>\n                            <li>Você perde o controle do seu corpo e está desmaiado.</li>\n                            <li>Qualquer teste de resistência é instantaneamente fracassado.</li>\n                            <li>Qualquer ataque contra você é um <u>acerto garantido</u>.</li>\n                        </ul>"
         },
         {
           "id": "exaurido",
           "nome": "Exaurido",
           "corpo": "<p>Você está com 0 de Stamina, completamente exausto.</p>\n                        <ul>\n                            <li>Você não pode rolar perícias.</li>\n                            <li>Encerra quando sua Stamina volta a ficar acima de 0.</li>\n                        </ul>"
-        },
-        {
-          "id": "oco",
-          "nome": "Oco",
-          "corpo": "<p>Você está vazio por dentro, se manter motivado é um desafio e seus pensamentos estão desconexos da realidade.</p>\n                        <ul>\n                            <li>A cada perícia falha, você reduz 5 de Éter. Ao ultrapassar metade do seu éter máximo nos negativos, você perde seu personagem, que se torna do mestre.</li>\n                            <li>Você não consegue canalizar magias.</li>\n                            <li>Encerra quando seu Éter volta a ficar acima de 0.</li>\n                        </ul>"
         },
         {
           "id": "exaustao",
@@ -53,11 +48,6 @@
           "corpo": "<ul>\n                            <li>Se o alvo puder sangrar, qualquer ataque contra ele causa +Xd4 de dano Biológico, sendo X o seu Sangramento atual.</li>\n                            <li>Ao acertar um ataque em um alvo com essa condição, ela reduz em 1. Por exemplo: um alvo com Sangramento 3 recebe +3d4 no próximo acerto e fica com Sangramento 2.</li>\n                            <li>Se o acerto também aplicar Sangramento, o dano e a redução acontecem antes da nova aplicação.</li>\n                        </ul>"
         },
         {
-          "id": "desorientado",
-          "nome": "Desorientado",
-          "corpo": "<ul>\n                            <li>Você recebe -2 ao Atacar e -2 ao Defender até o fim do seu turno.</li>\n                        </ul>"
-        },
-        {
           "id": "caido",
           "nome": "Caído",
           "corpo": "<ul>\n                            <li>Você está prostrado e seu movimento se torna 1,5 m.</li>\n                            <li>Ao ser atacado, não pode retaliar e defende com -2.</li>\n                            <li>Encerra ao gastar 1 ação para se levantar.</li>\n                        </ul>"
@@ -65,12 +55,12 @@
         {
           "id": "desprevenido",
           "nome": "Desprevenido",
-          "corpo": "<ul>\n                            <li>Você foi pego de surpresa e não pode reagir a ataques com a reação defender ou retaliar, porém ainda tem sua reação.</li>\n                            <li>Além disso, você também está <a href=\"#exposto\" class=\"keyword-link\">Exposto</a>.</li>\n                            <li>Essa condição expira em 1 turno.</li>\n                        </ul>"
+          "corpo": "<ul>\n                            <li>Você foi pego de surpresa e não pode reagir a ataques com a reação defender ou retaliar, porém ainda tem sua reação.</li>\n                            <li>Além disso, você também está <a href=\"#exposto\" class=\"keyword-link\">Exposto</a>.</li>\n                            <li>Essa condição acaba no início do seu próximo turno. Numa emboscada, você fica <a href=\"#desprevenido\" class=\"keyword-link\">Desprevenido</a> a primeira rodada inteira e a condição acaba no início do seu turno na 2ª rodada.</li>\n                        </ul>"
         },
         {
-          "id": "descontrolado",
-          "nome": "Descontrolado X",
-          "corpo": "<p>Você está sedento por sangue e ataca o aliado mais próximo por X rodadas.</p>\n                        <ul>\n                            <li>Você deve gastar o seu turno atacando a criatura mais próxima.</li>\n                        </ul>"
+          "id": "atordoado",
+          "nome": "Atordoado",
+          "corpo": "<ul>\n                            <li>−2 Ações e −2 de Evasão até o início do seu próximo turno.</li>\n                        </ul>"
         }
       ]
     },
@@ -90,12 +80,12 @@
         {
           "id": "lento",
           "nome": "Lento X",
-          "corpo": "<p>Você está lento.</p>\n                        <ul>\n                            <li>−3 m de Movimento e −1 Ação para cada ponto de X.</li>\n                        </ul>"
+          "corpo": "<p>Você está lento.</p>\n                        <ul>\n                            <li>−3 m de Movimento e −1 Ação para cada ponto de X.</li>\n                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>\n                        </ul>"
         },
         {
           "id": "enraizado",
           "nome": "Enraizado",
-          "corpo": "<ul>\n                            <li>Movimento reduzido a 0 metros.</li>\n                        </ul>"
+          "corpo": "<ul>\n                            <li>Movimento reduzido a 0 metros.</li>\n                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>\n                        </ul>"
         },
         {
           "id": "agarrado",
@@ -108,49 +98,19 @@
       "id": "mentais",
       "cards": [
         {
-          "id": "confuso",
-          "nome": "Confuso",
-          "corpo": "<p>Você perde algumas memórias recentes e tem dificuldade pra assimilar a situação. Você pode gastar 1 ação para se livrar dessa condição.</p>\n                        <ul>\n                            <li>-1 Ação</li>\n                        </ul>"
-        },
-        {
-          "id": "amedrontado",
-          "nome": "Amedrontado",
-          "corpo": "<p>Você está completamente aterrorizado. E tenta escapar o mais rápido possível.</p>\n                        <ul>\n                            <li>Gaste seu turno correndo da criatura/objeto que te colocou nessa condição da forma mais eficiente possível.</li>\n                        </ul>"
-        },
-        {
           "id": "enfeiticado",
           "nome": "Enfeitiçado",
           "corpo": "<p>Você está enfeitiçado em algo ou alguém.</p>\n                        <ul>\n                            <li>Você não pode atacar quem te enfeitiçou até se livrar dessa condição.</li>\n                            <li>Tem -5 em testes de interação social (Qualquer) contra a criatura que te enfeitiçou.</li>\n                        </ul>"
         },
         {
-          "id": "atordoado",
-          "nome": "Atordoado",
-          "corpo": "<ul>\n                            <li>−2 Ações e −2 de Evasão até o início do seu próximo turno.</li>\n                        </ul>"
-        }
-      ]
-    },
-    {
-      "id": "fisicas",
-      "cards": [
-        {
-          "id": "envenenamento",
-          "nome": "Envenenamento",
-          "corpo": "<ul>\n                            <li>-2 em todos os testes que utilizam: Força, Constituição ou Destreza como atributo base.</li>\n                            <li>1d6 de dano Biológico no início de cada turno seu, até o fim do efeito.</li>\n                            <li>Acaba ao suceder em um teste de Fortitude CD(20) ou utilizar um <em>Antídoto</em>.</li>\n                        </ul>"
+          "id": "amedrontado",
+          "nome": "Amedrontado",
+          "corpo": "<p>Você está completamente aterrorizado. E tenta escapar o mais rápido possível.</p>\n                        <ul>\n                            <li>Gaste seu turno correndo da criatura/objeto que te colocou nessa condição da forma mais eficiente possível.</li>\n                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>\n                        </ul>"
         },
         {
-          "id": "em-chamas",
-          "nome": "Em Chamas",
-          "corpo": "<p>Você está em chamas!</p>\n                        <ul>\n                            <li>1d6 de dano elemental (fogo) no início de cada turno seu, até apagar o fogo com 1 ação.</li>\n                        </ul>"
-        },
-        {
-          "id": "enjoado",
-          "nome": "Enjoado",
-          "corpo": "<ul>\n                            <li>-5 em Fortitude.</li>\n                            <li>-2 Evasão</li>\n                        </ul>"
-        },
-        {
-          "id": "paralisado",
-          "nome": "Paralisado",
-          "corpo": "<p>Você está imóvel e não consegue controlar seu corpo.</p>\n                        <ul>\n                            <li>Você fica <a href=\"#exposto\" class=\"keyword-link\">Exposto</a> e não pode realizar nenhuma ação nem reação.</li>\n                            <li>Qualquer teste de resistência é instantaneamente fracassado.</li>\n                        </ul>"
+          "id": "confuso",
+          "nome": "Confuso",
+          "corpo": "<p>Você perde algumas memórias recentes e tem dificuldade pra assimilar a situação. Você pode gastar 1 ação para se livrar dessa condição.</p>\n                        <ul>\n                            <li>-1 Ação</li>\n                        </ul>"
         },
         {
           "id": "adormecido",
@@ -160,7 +120,47 @@
         {
           "id": "bebado",
           "nome": "Bêbado",
-          "corpo": "<p>Você está bêbado.</p>\n                        <ul>\n                            <li>Ao rolar um 2 natural em qualquer teste, considere como uma falha crítica.</li><li>Você tem -2 em Atacar, Defender, Movimento, Reflexos, Fortitude e Vontade.</li>\n                        </ul>"
+          "corpo": "<p>Você está bêbado.</p>\n                        <ul>\n                            <li>Ao rolar um 2 natural em qualquer teste, considere como uma falha crítica.</li><li>Você tem Desvantagem em Atacar, Defender, Movimento, Reflexos, Fortitude e Vontade.</li>\n                        </ul>"
+        },
+        {
+          "id": "descontrolado",
+          "nome": "Descontrolado X",
+          "corpo": "<p>Você está sedento por sangue e ataca a criatura mais próxima por X rodadas.</p>\n                        <ul>\n                            <li>Você deve gastar o seu turno atacando a criatura mais próxima.</li>\n                            <li>No final do seu turno, X reduz em 1.</li>\n                        </ul>"
+        },
+        {
+          "id": "desorientado",
+          "nome": "Desorientado",
+          "corpo": "<ul>\n                            <li>Você recebe -2 ao Atacar e -2 ao Defender até o fim do seu turno.</li>\n                        </ul>"
+        },
+        {
+          "id": "oco",
+          "nome": "Oco",
+          "corpo": "<p>Você está vazio por dentro, se manter motivado é um desafio e seus pensamentos estão desconexos da realidade.</p>\n                        <ul>\n                            <li>A cada perícia falha, você reduz 5 de Éter. Ao ultrapassar metade do seu éter máximo nos negativos, você perde seu personagem, que se torna do mestre.</li>\n                            <li>Você não consegue canalizar magias.</li>\n                            <li>Encerra quando seu Éter volta a ficar acima de 0.</li>\n                        </ul>"
+        }
+      ]
+    },
+    {
+      "id": "fisicas",
+      "cards": [
+        {
+          "id": "envenenamento",
+          "nome": "Envenenamento",
+          "corpo": "<ul>\n                            <li>Desvantagem em todos os testes que utilizam: Força, Constituição ou Destreza como atributo base.</li>\n                            <li>Você recebe 1d6 dano de Veneno no início de cada turno seu, até o fim do efeito.</li>\n                            <li>No início de cada um dos seus turnos, a criatura faz Fortitude CD(20) ou utiliza um <em>Antídoto</em> para remover a condição.</li>\n                        </ul>"
+        },
+        {
+          "id": "em-chamas",
+          "nome": "Em Chamas",
+          "corpo": "<p>Você está em chamas!</p>\n                        <ul>\n                            <li>1d6 de dano elemental (fogo) no início de cada turno seu, até apagar o fogo com 1 ação.</li>\n                        </ul>"
+        },
+        {
+          "id": "enjoado",
+          "nome": "Enjoado",
+          "corpo": "<ul>\n                            <li>-5 em Fortitude.</li>\n                            <li>-2 Evasão</li>\n                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>\n                        </ul>"
+        },
+        {
+          "id": "paralisado",
+          "nome": "Paralisado",
+          "corpo": "<p>Você está imóvel e não consegue controlar seu corpo.</p>\n                        <ul>\n                            <li>Você fica <a href=\"#exposto\" class=\"keyword-link\">Exposto</a> e não pode realizar nenhuma ação nem reação.</li>\n                            <li>Qualquer teste de resistência é instantaneamente fracassado.</li>\n                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>\n                        </ul>"
         }
       ]
     },
@@ -183,6 +183,182 @@
           "corpo": "<p>Você está invisível.</p>\n                        <ul>\n                            <li>Passa instantaneamente em testes de Furtividade, caso a criatura não veja invisibilidade.</li>\n                            <li>+5 Defender e Atacar contra criaturas que não te veem.</li>\n                            <li>Atacar ou receber dano remove essa condição.</li>\n                        </ul>"
         }
       ]
+    }
+  ],
+  "visao_rapida": [
+    {
+      "id": "adormecido",
+      "nome": "Adormecido",
+      "efeito": "Exposto e Inconsciente; não pode fazer nada.",
+      "acaba": "Ao acordar."
+    },
+    {
+      "id": "agarrado",
+      "nome": "Agarrado",
+      "efeito": "Ataques contra você têm +2 em Atacar; −2 ao Atacar; Enraizado.",
+      "acaba": "Ao se livrar do agarrão."
+    },
+    {
+      "id": "amedrontado",
+      "nome": "Amedrontado",
+      "efeito": "Gasta o turno fugindo de quem o amedrontou.",
+      "acaba": "No fim do seu próximo turno, se a fonte não disser outra duração."
+    },
+    {
+      "id": "atordoado",
+      "nome": "Atordoado",
+      "efeito": "−2 Ações e −2 de Evasão.",
+      "acaba": "No início do seu próximo turno."
+    },
+    {
+      "id": "bebado",
+      "nome": "Bêbado",
+      "efeito": "2 natural vira falha crítica; Desvantagem em Atacar, Defender, Movimento, Reflexos, Fortitude e Vontade.",
+      "acaba": "A fonte define."
+    },
+    {
+      "id": "caido",
+      "nome": "Caído",
+      "efeito": "Movimento 1,5 m; não pode retaliar; defende com −2.",
+      "acaba": "1 ação para se levantar."
+    },
+    {
+      "id": "cego",
+      "nome": "Cego",
+      "efeito": "−5 em Percepção; desvantagem em ataques; falha nos testes que dependem da visão.",
+      "acaba": "A fonte define."
+    },
+    {
+      "id": "confuso",
+      "nome": "Confuso",
+      "efeito": "−1 Ação.",
+      "acaba": "1 ação para se livrar."
+    },
+    {
+      "id": "descontrolado",
+      "nome": "Descontrolado X",
+      "efeito": "Gasta o turno atacando a criatura mais próxima.",
+      "acaba": "Após X rodadas."
+    },
+    {
+      "id": "desnutrido",
+      "nome": "Desnutrido X",
+      "efeito": "Desvantagem em testes físicos; gasta o dobro de Stamina; −10 × X de Saúde máxima.",
+      "acaba": "Comer ao descansar tira 1."
+    },
+    {
+      "id": "desorientado",
+      "nome": "Desorientado",
+      "efeito": "−2 ao Atacar e −2 ao Defender.",
+      "acaba": "No fim do seu turno."
+    },
+    {
+      "id": "desprevenido",
+      "nome": "Desprevenido",
+      "efeito": "Não reage a ataques com Defender ou Retaliar (a reação continua); Exposto.",
+      "acaba": "No início do seu próximo turno; numa emboscada, no início do seu turno na 2ª rodada."
+    },
+    {
+      "id": "em-chamas",
+      "nome": "Em Chamas",
+      "efeito": "1d6 de Fogo no início de cada turno seu.",
+      "acaba": "1 ação para apagar."
+    },
+    {
+      "id": "enfeiticado",
+      "nome": "Enfeitiçado",
+      "efeito": "Não pode atacar quem o enfeitiçou; −5 em interação social contra ele.",
+      "acaba": "A fonte define."
+    },
+    {
+      "id": "enjoado",
+      "nome": "Enjoado",
+      "efeito": "−5 em Fortitude; −2 de Evasão.",
+      "acaba": "No fim do seu próximo turno, se a fonte não disser outra duração."
+    },
+    {
+      "id": "enraizado",
+      "nome": "Enraizado",
+      "efeito": "Movimento 0.",
+      "acaba": "No fim do seu próximo turno, se a fonte não disser outra duração."
+    },
+    {
+      "id": "envenenamento",
+      "nome": "Envenenamento",
+      "efeito": "Desvantagem em testes de Força, Constituição e Destreza; 1d6 de Veneno no início de cada turno seu.",
+      "acaba": "Fortitude CD 20 no início do turno, ou Antídoto."
+    },
+    {
+      "id": "exaurido",
+      "nome": "Exaurido",
+      "efeito": "0 de Stamina: não rola perícias.",
+      "acaba": "Stamina acima de 0."
+    },
+    {
+      "id": "exaustao",
+      "nome": "Exaustão 1–5",
+      "efeito": "1: desvantagem física · 2: metade do dano · 3: desvantagem em tudo e metade do movimento · 4: atributos pela metade e movimento 0 · 5: morte.",
+      "acaba": "Descanso longo tira 1."
+    },
+    {
+      "id": "exposto",
+      "nome": "Exposto",
+      "efeito": "O primeiro ataque que acertar é crítico.",
+      "acaba": "Ao ser acertado."
+    },
+    {
+      "id": "inconsciente",
+      "nome": "Inconsciente",
+      "efeito": "Sem controle do corpo; falha em toda resistência; Exposto; todo ataque é acerto garantido.",
+      "acaba": "A fonte define."
+    },
+    {
+      "id": "invisivel",
+      "nome": "Invisível",
+      "efeito": "Passa em Furtividade; +5 em Defender e Atacar contra quem não te vê.",
+      "acaba": "Ao atacar ou receber dano."
+    },
+    {
+      "id": "lento",
+      "nome": "Lento X",
+      "efeito": "−3 m de Movimento e −1 Ação por ponto.",
+      "acaba": "No fim do seu próximo turno, se a fonte não disser outra duração."
+    },
+    {
+      "id": "morrendo",
+      "nome": "Morrendo",
+      "efeito": "Inconsciente; perde 10% da vida máxima por turno; morre além de metade da vida em negativo.",
+      "acaba": "Cura que deixe a vida positiva (Medicina CD 20 estabiliza)."
+    },
+    {
+      "id": "oco",
+      "nome": "Oco",
+      "efeito": "0 de Éter: perde 5 de Éter por perícia falha; não canaliza.",
+      "acaba": "Éter acima de 0."
+    },
+    {
+      "id": "paralisado",
+      "nome": "Paralisado",
+      "efeito": "Exposto; sem ações nem reações; falha em toda resistência.",
+      "acaba": "No fim do seu próximo turno, se a fonte não disser outra duração."
+    },
+    {
+      "id": "sangramento",
+      "nome": "Sangramento X",
+      "efeito": "+Xd4 Biológico a cada acerto; reduz 1 por acerto.",
+      "acaba": "Ao chegar a 0."
+    },
+    {
+      "id": "sobrepeso-leve",
+      "nome": "Sobrepeso",
+      "efeito": "Leve: metade do movimento e −2 em perícias físicas · Extremo: 1,5 m e desvantagem em perícias físicas.",
+      "acaba": "Ao voltar ao limite de carga."
+    },
+    {
+      "id": "surdo",
+      "nome": "Surdo",
+      "efeito": "−2 em Percepção; falha nos testes que dependem da audição.",
+      "acaba": "A fonte define."
     }
   ]
 }

@@ -7,7 +7,7 @@
 # nova no JSON aparece no índice sem edição à mão) e {{REGRA_<chave>}} para o texto
 # de `regras` no JSON (tools/regras_pagina.py).
 # Uso: python gerar_condicoes.py [repo_root]
-import json, re, sys, os
+import html, json, re, sys, os
 from kf_marca import atributos, controles
 import regras_pagina
 
@@ -30,6 +30,15 @@ def gen_idx(cat):
         f'<a href="#{cd["id"]}">{re.sub(r"<[^>]+>", "", cd["nome"])}</a>'
         for cd in cat['cards'])
 
+def gen_visao(vr):
+    # a tabela "Visão rápida" do topo da página do Notion; o nome leva ao card
+    e = lambda t: html.escape(t, quote=False)
+    pad = ' ' * 28
+    linhas = ''.join(f'\n{pad}<tr><td><a href="#{x["id"]}" class="keyword-link">{e(x["nome"])}</a></td>'
+                     f'<td>{e(x["efeito"])}</td><td>{e(x["acaba"])}</td></tr>' for x in vr)
+    return (f'<table class="sistema-table cond-visao">\n{pad[:-4]}<thead><tr><th>Condição</th><th>Efeito</th>'
+            f'<th>Como acaba</th></tr></thead>\n{pad[:-4]}<tbody>{linhas}\n{pad[:-4]}</tbody>\n{pad[:-8]}</table>')
+
 def gen_cat(cat):
     return '\n                    \n                    '.join(gen_card(cd) for cd in cat['cards'])
 
@@ -37,6 +46,9 @@ def main():
     template = open(TPL, encoding='utf-8').read()
     data = json.load(open(JSON_SRC, encoding='utf-8'))
     page = regras_pagina.preenche(template, data['regras'], 'gerar_condicoes')
+    if '{{VISAO_RAPIDA}}' not in page:
+        raise SystemExit('placeholder {{VISAO_RAPIDA}} ausente no template')
+    page = page.replace('{{VISAO_RAPIDA}}', gen_visao(data['visao_rapida']))
     total = 0
     for cat in data['categorias']:
         ph = f'{{{{CAT_{cat["id"]}}}}}'

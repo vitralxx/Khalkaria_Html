@@ -136,8 +136,49 @@
             <h1>⚡ Condições<span class="ornament">◆ ◆ ◆</span></h1>
             <div class="rule-box">
                 <p>Condições diferentes somam seus efeitos. A mesma condição aplicada de novo renova a duração; se ela tiver X, os X se somam.</p>
-                <p><strong>Condições mentais:</strong> <a href="#enfeiticado" class="keyword-link">Enfeitiçado</a>, <a href="#amedrontado" class="keyword-link">Amedrontado</a>, <a href="#confuso" class="keyword-link">Confuso</a> e <a href="#atordoado" class="keyword-link">Atordoado</a>.</p>
+                <p><strong>Condições mentais:</strong> <a href="#enfeiticado" class="keyword-link">Enfeitiçado</a>, <a href="#amedrontado" class="keyword-link">Amedrontado</a>, <a href="#confuso" class="keyword-link">Confuso</a>, <a href="#adormecido" class="keyword-link">Adormecido</a>, <a href="#bebado" class="keyword-link">Bêbado</a>, <a href="#descontrolado" class="keyword-link">Descontrolado</a>, <a href="#desorientado" class="keyword-link">Desorientado</a> e <a href="#oco" class="keyword-link">Oco</a>.</p>
             </div>
+
+            <!-- VISÃO RÁPIDA (tabela do topo da página do Notion) -->
+            <section class="cond-visao-secao">
+                <h2 id="visao-rapida">Visão rápida</h2>
+                <div style="overflow-x: auto;">
+                    <table class="sistema-table cond-visao">
+                        <thead><tr><th>Condição</th><th>Efeito</th><th>Como acaba</th></tr></thead>
+                        <tbody>
+                            <tr><td><a href="#adormecido" class="keyword-link">Adormecido</a></td><td>Exposto e Inconsciente; não pode fazer nada.</td><td>Ao acordar.</td></tr>
+                            <tr><td><a href="#agarrado" class="keyword-link">Agarrado</a></td><td>Ataques contra você têm +2 em Atacar; −2 ao Atacar; Enraizado.</td><td>Ao se livrar do agarrão.</td></tr>
+                            <tr><td><a href="#amedrontado" class="keyword-link">Amedrontado</a></td><td>Gasta o turno fugindo de quem o amedrontou.</td><td>No fim do seu próximo turno, se a fonte não disser outra duração.</td></tr>
+                            <tr><td><a href="#atordoado" class="keyword-link">Atordoado</a></td><td>−2 Ações e −2 de Evasão.</td><td>No início do seu próximo turno.</td></tr>
+                            <tr><td><a href="#bebado" class="keyword-link">Bêbado</a></td><td>2 natural vira falha crítica; Desvantagem em Atacar, Defender, Movimento, Reflexos, Fortitude e Vontade.</td><td>A fonte define.</td></tr>
+                            <tr><td><a href="#caido" class="keyword-link">Caído</a></td><td>Movimento 1,5 m; não pode retaliar; defende com −2.</td><td>1 ação para se levantar.</td></tr>
+                            <tr><td><a href="#cego" class="keyword-link">Cego</a></td><td>−5 em Percepção; desvantagem em ataques; falha nos testes que dependem da visão.</td><td>A fonte define.</td></tr>
+                            <tr><td><a href="#confuso" class="keyword-link">Confuso</a></td><td>−1 Ação.</td><td>1 ação para se livrar.</td></tr>
+                            <tr><td><a href="#descontrolado" class="keyword-link">Descontrolado X</a></td><td>Gasta o turno atacando a criatura mais próxima.</td><td>Após X rodadas.</td></tr>
+                            <tr><td><a href="#desnutrido" class="keyword-link">Desnutrido X</a></td><td>Desvantagem em testes físicos; gasta o dobro de Stamina; −10 × X de Saúde máxima.</td><td>Comer ao descansar tira 1.</td></tr>
+                            <tr><td><a href="#desorientado" class="keyword-link">Desorientado</a></td><td>−2 ao Atacar e −2 ao Defender.</td><td>No fim do seu turno.</td></tr>
+                            <tr><td><a href="#desprevenido" class="keyword-link">Desprevenido</a></td><td>Não reage a ataques com Defender ou Retaliar (a reação continua); Exposto.</td><td>No início do seu próximo turno; numa emboscada, no início do seu turno na 2ª rodada.</td></tr>
+                            <tr><td><a href="#em-chamas" class="keyword-link">Em Chamas</a></td><td>1d6 de Fogo no início de cada turno seu.</td><td>1 ação para apagar.</td></tr>
+                            <tr><td><a href="#enfeiticado" class="keyword-link">Enfeitiçado</a></td><td>Não pode atacar quem o enfeitiçou; −5 em interação social contra ele.</td><td>A fonte define.</td></tr>
+                            <tr><td><a href="#enjoado" class="keyword-link">Enjoado</a></td><td>−5 em Fortitude; −2 de Evasão.</td><td>No fim do seu próximo turno, se a fonte não disser outra duração.</td></tr>
+                            <tr><td><a href="#enraizado" class="keyword-link">Enraizado</a></td><td>Movimento 0.</td><td>No fim do seu próximo turno, se a fonte não disser outra duração.</td></tr>
+                            <tr><td><a href="#envenenamento" class="keyword-link">Envenenamento</a></td><td>Desvantagem em testes de Força, Constituição e Destreza; 1d6 de Veneno no início de cada turno seu.</td><td>Fortitude CD 20 no início do turno, ou Antídoto.</td></tr>
+                            <tr><td><a href="#exaurido" class="keyword-link">Exaurido</a></td><td>0 de Stamina: não rola perícias.</td><td>Stamina acima de 0.</td></tr>
+                            <tr><td><a href="#exaustao" class="keyword-link">Exaustão 1–5</a></td><td>1: desvantagem física · 2: metade do dano · 3: desvantagem em tudo e metade do movimento · 4: atributos pela metade e movimento 0 · 5: morte.</td><td>Descanso longo tira 1.</td></tr>
+                            <tr><td><a href="#exposto" class="keyword-link">Exposto</a></td><td>O primeiro ataque que acertar é crítico.</td><td>Ao ser acertado.</td></tr>
+                            <tr><td><a href="#inconsciente" class="keyword-link">Inconsciente</a></td><td>Sem controle do corpo; falha em toda resistência; Exposto; todo ataque é acerto garantido.</td><td>A fonte define.</td></tr>
+                            <tr><td><a href="#invisivel" class="keyword-link">Invisível</a></td><td>Passa em Furtividade; +5 em Defender e Atacar contra quem não te vê.</td><td>Ao atacar ou receber dano.</td></tr>
+                            <tr><td><a href="#lento" class="keyword-link">Lento X</a></td><td>−3 m de Movimento e −1 Ação por ponto.</td><td>No fim do seu próximo turno, se a fonte não disser outra duração.</td></tr>
+                            <tr><td><a href="#morrendo" class="keyword-link">Morrendo</a></td><td>Inconsciente; perde 10% da vida máxima por turno; morre além de metade da vida em negativo.</td><td>Cura que deixe a vida positiva (Medicina CD 20 estabiliza).</td></tr>
+                            <tr><td><a href="#oco" class="keyword-link">Oco</a></td><td>0 de Éter: perde 5 de Éter por perícia falha; não canaliza.</td><td>Éter acima de 0.</td></tr>
+                            <tr><td><a href="#paralisado" class="keyword-link">Paralisado</a></td><td>Exposto; sem ações nem reações; falha em toda resistência.</td><td>No fim do seu próximo turno, se a fonte não disser outra duração.</td></tr>
+                            <tr><td><a href="#sangramento" class="keyword-link">Sangramento X</a></td><td>+Xd4 Biológico a cada acerto; reduz 1 por acerto.</td><td>Ao chegar a 0.</td></tr>
+                            <tr><td><a href="#sobrepeso-leve" class="keyword-link">Sobrepeso</a></td><td>Leve: metade do movimento e −2 em perícias físicas · Extremo: 1,5 m e desvantagem em perícias físicas.</td><td>Ao voltar ao limite de carga.</td></tr>
+                            <tr><td><a href="#surdo" class="keyword-link">Surdo</a></td><td>−2 em Percepção; falha nos testes que dependem da audição.</td><td>A fonte define.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
             
             <!-- ÍNDICE -->
             <div class="sistema-index" id="indice">
@@ -149,7 +190,6 @@
                             <a href="#morrendo">Morrendo</a>
                             <a href="#inconsciente">Inconsciente</a>
                             <a href="#exaurido">Exaurido</a>
-                            <a href="#oco">Oco</a>
                             <a href="#exaustao">Exaustão 1-5</a>
                             <a href="#desnutrido">Desnutrido X</a>
                         </div>
@@ -159,10 +199,9 @@
                         <div class="index-links">
                             <a href="#exposto">Exposto</a>
                             <a href="#sangramento">Sangramento X</a>
-                            <a href="#desorientado">Desorientado</a>
                             <a href="#caido">Caído</a>
                             <a href="#desprevenido">Desprevenido</a>
-                            <a href="#descontrolado">Descontrolado X</a>
+                            <a href="#atordoado">Atordoado</a>
                         </div>
                     </div>
                     <div class="index-category">
@@ -178,10 +217,14 @@
                     <div class="index-category">
                         <div class="index-category-title"><span class="cat-icon">🧠</span> Mentais</div>
                         <div class="index-links">
-                            <a href="#confuso">Confuso</a>
-                            <a href="#amedrontado">Amedrontado</a>
                             <a href="#enfeiticado">Enfeitiçado</a>
-                            <a href="#atordoado">Atordoado</a>
+                            <a href="#amedrontado">Amedrontado</a>
+                            <a href="#confuso">Confuso</a>
+                            <a href="#adormecido">Adormecido</a>
+                            <a href="#bebado">Bêbado</a>
+                            <a href="#descontrolado">Descontrolado X</a>
+                            <a href="#desorientado">Desorientado</a>
+                            <a href="#oco">Oco</a>
                         </div>
                     </div>
                     <div class="index-category">
@@ -191,8 +234,6 @@
                             <a href="#em-chamas">Em Chamas</a>
                             <a href="#enjoado">Enjoado</a>
                             <a href="#paralisado">Paralisado</a>
-                            <a href="#adormecido">Adormecido</a>
-                            <a href="#bebado">Bêbado</a>
                         </div>
                     </div>
                     <div class="index-category">
@@ -222,14 +263,16 @@
                         </ul>
                         <div class="formula">Dano/Turno = Vida Máxima × 0.1</div>
                         <p>Um aliado pode gastar 2 ações para rolar um teste de <em>Medicina</em> (CD 20) para estabilizar você, negando o dano por turno até você remover essa condição, ou ser atacado novamente.</p>
-                        <p><strong>Para remover:</strong> Você deve ser curado de modo que sua vida fique positiva.</p>
+                        <p><strong>Para remover essa condição:</strong> Você deve ser curado de modo que sua vida fique positiva.</p>
                     </div>
                     
                     <div class="condicao-card" id="inconsciente" data-kf-tipo="condicao" data-kf-id="inconsciente" data-prever="condicao:inconsciente"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Inconsciente"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                         <h4>Inconsciente</h4>
                         <ul>
+                            <li>Você está <a href="#exposto" class="keyword-link">Exposto</a>, até o fim dessa condição.</li>
                             <li>Você perde o controle do seu corpo e está desmaiado.</li>
                             <li>Qualquer teste de resistência é instantaneamente fracassado.</li>
+                            <li>Qualquer ataque contra você é um <u>acerto garantido</u>.</li>
                         </ul>
                     </div>
                     
@@ -239,16 +282,6 @@
                         <ul>
                             <li>Você não pode rolar perícias.</li>
                             <li>Encerra quando sua Stamina volta a ficar acima de 0.</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="condicao-card" id="oco" data-kf-tipo="condicao" data-kf-id="oco" data-prever="condicao:oco"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Oco"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Oco</h4>
-                        <p>Você está vazio por dentro, se manter motivado é um desafio e seus pensamentos estão desconexos da realidade.</p>
-                        <ul>
-                            <li>A cada perícia falha, você reduz 5 de Éter. Ao ultrapassar metade do seu éter máximo nos negativos, você perde seu personagem, que se torna do mestre.</li>
-                            <li>Você não consegue canalizar magias.</li>
-                            <li>Encerra quando seu Éter volta a ficar acima de 0.</li>
                         </ul>
                     </div>
                     
@@ -303,13 +336,6 @@
                         </ul>
                     </div>
                     
-                    <div class="condicao-card" id="desorientado" data-kf-tipo="condicao" data-kf-id="desorientado" data-prever="condicao:desorientado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Desorientado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Desorientado</h4>
-                        <ul>
-                            <li>Você recebe -2 ao Atacar e -2 ao Defender até o fim do seu turno.</li>
-                        </ul>
-                    </div>
-                    
                     <div class="condicao-card" id="caido" data-kf-tipo="condicao" data-kf-id="caido" data-prever="condicao:caido"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Caído"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                         <h4>Caído</h4>
                         <ul>
@@ -324,15 +350,14 @@
                         <ul>
                             <li>Você foi pego de surpresa e não pode reagir a ataques com a reação defender ou retaliar, porém ainda tem sua reação.</li>
                             <li>Além disso, você também está <a href="#exposto" class="keyword-link">Exposto</a>.</li>
-                            <li>Essa condição expira em 1 turno.</li>
+                            <li>Essa condição acaba no início do seu próximo turno. Numa emboscada, você fica <a href="#desprevenido" class="keyword-link">Desprevenido</a> a primeira rodada inteira e a condição acaba no início do seu turno na 2ª rodada.</li>
                         </ul>
                     </div>
                     
-                    <div class="condicao-card" id="descontrolado" data-kf-tipo="condicao" data-kf-id="descontrolado" data-prever="condicao:descontrolado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Descontrolado X"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Descontrolado X</h4>
-                        <p>Você está sedento por sangue e ataca o aliado mais próximo por X rodadas.</p>
+                    <div class="condicao-card" id="atordoado" data-kf-tipo="condicao" data-kf-id="atordoado" data-prever="condicao:atordoado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Atordoado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Atordoado</h4>
                         <ul>
-                            <li>Você deve gastar o seu turno atacando a criatura mais próxima.</li>
+                            <li>−2 Ações e −2 de Evasão até o início do seu próximo turno.</li>
                         </ul>
                     </div>
                 </div>
@@ -367,6 +392,7 @@
                         <p>Você está lento.</p>
                         <ul>
                             <li>−3 m de Movimento e −1 Ação para cada ponto de X.</li>
+                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>
                         </ul>
                     </div>
                     
@@ -374,6 +400,7 @@
                         <h4>Enraizado</h4>
                         <ul>
                             <li>Movimento reduzido a 0 metros.</li>
+                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>
                         </ul>
                     </div>
                     
@@ -397,22 +424,6 @@
                 </div>
                 
                 <div class="condicoes-grid">
-                    <div class="condicao-card" id="confuso" data-kf-tipo="condicao" data-kf-id="confuso" data-prever="condicao:confuso"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Confuso"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Confuso</h4>
-                        <p>Você perde algumas memórias recentes e tem dificuldade pra assimilar a situação. Você pode gastar 1 ação para se livrar dessa condição.</p>
-                        <ul>
-                            <li>-1 Ação</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="condicao-card" id="amedrontado" data-kf-tipo="condicao" data-kf-id="amedrontado" data-prever="condicao:amedrontado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Amedrontado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Amedrontado</h4>
-                        <p>Você está completamente aterrorizado. E tenta escapar o mais rápido possível.</p>
-                        <ul>
-                            <li>Gaste seu turno correndo da criatura/objeto que te colocou nessa condição da forma mais eficiente possível.</li>
-                        </ul>
-                    </div>
-                    
                     <div class="condicao-card" id="enfeiticado" data-kf-tipo="condicao" data-kf-id="enfeiticado" data-prever="condicao:enfeiticado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Enfeitiçado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                         <h4>Enfeitiçado</h4>
                         <p>Você está enfeitiçado em algo ou alguém.</p>
@@ -422,54 +433,20 @@
                         </ul>
                     </div>
                     
-                    <div class="condicao-card" id="atordoado" data-kf-tipo="condicao" data-kf-id="atordoado" data-prever="condicao:atordoado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Atordoado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Atordoado</h4>
+                    <div class="condicao-card" id="amedrontado" data-kf-tipo="condicao" data-kf-id="amedrontado" data-prever="condicao:amedrontado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Amedrontado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Amedrontado</h4>
+                        <p>Você está completamente aterrorizado. E tenta escapar o mais rápido possível.</p>
                         <ul>
-                            <li>−2 Ações e −2 de Evasão até o início do seu próximo turno.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-            
-            <!-- ===================== CONDIÇÕES FÍSICAS ===================== -->
-            <section class="category-section cat-fisico" id="fisicas">
-                <div class="category-header">
-                    <div class="category-icon" style="background: linear-gradient(135deg, #1a3a1a, #0d1f0d); color: #4ade80;">🩸</div>
-                    <h2 id="condicoes-fisicas">Condições Físicas</h2>
-                </div>
-                
-                <div class="condicoes-grid">
-                    <div class="condicao-card" id="envenenamento" data-kf-tipo="condicao" data-kf-id="envenenamento" data-prever="condicao:envenenamento"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Envenenamento"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Envenenamento</h4>
-                        <ul>
-                            <li>-2 em todos os testes que utilizam: Força, Constituição ou Destreza como atributo base.</li>
-                            <li>1d6 de dano Biológico no início de cada turno seu, até o fim do efeito.</li>
-                            <li>Acaba ao suceder em um teste de Fortitude CD(20) ou utilizar um <em>Antídoto</em>.</li>
+                            <li>Gaste seu turno correndo da criatura/objeto que te colocou nessa condição da forma mais eficiente possível.</li>
+                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>
                         </ul>
                     </div>
                     
-                    <div class="condicao-card" id="em-chamas" data-kf-tipo="condicao" data-kf-id="em-chamas" data-prever="condicao:em-chamas"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Em Chamas"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Em Chamas</h4>
-                        <p>Você está em chamas!</p>
+                    <div class="condicao-card" id="confuso" data-kf-tipo="condicao" data-kf-id="confuso" data-prever="condicao:confuso"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Confuso"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Confuso</h4>
+                        <p>Você perde algumas memórias recentes e tem dificuldade pra assimilar a situação. Você pode gastar 1 ação para se livrar dessa condição.</p>
                         <ul>
-                            <li>1d6 de dano elemental (fogo) no início de cada turno seu, até apagar o fogo com 1 ação.</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="condicao-card" id="enjoado" data-kf-tipo="condicao" data-kf-id="enjoado" data-prever="condicao:enjoado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Enjoado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Enjoado</h4>
-                        <ul>
-                            <li>-5 em Fortitude.</li>
-                            <li>-2 Evasão</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="condicao-card" id="paralisado" data-kf-tipo="condicao" data-kf-id="paralisado" data-prever="condicao:paralisado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Paralisado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <h4>Paralisado</h4>
-                        <p>Você está imóvel e não consegue controlar seu corpo.</p>
-                        <ul>
-                            <li>Você fica <a href="#exposto" class="keyword-link">Exposto</a> e não pode realizar nenhuma ação nem reação.</li>
-                            <li>Qualquer teste de resistência é instantaneamente fracassado.</li>
+                            <li>-1 Ação</li>
                         </ul>
                     </div>
                     
@@ -486,7 +463,79 @@
                         <h4>Bêbado</h4>
                         <p>Você está bêbado.</p>
                         <ul>
-                            <li>Ao rolar um 2 natural em qualquer teste, considere como uma falha crítica.</li><li>Você tem -2 em Atacar, Defender, Movimento, Reflexos, Fortitude e Vontade.</li>
+                            <li>Ao rolar um 2 natural em qualquer teste, considere como uma falha crítica.</li><li>Você tem Desvantagem em Atacar, Defender, Movimento, Reflexos, Fortitude e Vontade.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="condicao-card" id="descontrolado" data-kf-tipo="condicao" data-kf-id="descontrolado" data-prever="condicao:descontrolado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Descontrolado X"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Descontrolado X</h4>
+                        <p>Você está sedento por sangue e ataca a criatura mais próxima por X rodadas.</p>
+                        <ul>
+                            <li>Você deve gastar o seu turno atacando a criatura mais próxima.</li>
+                            <li>No final do seu turno, X reduz em 1.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="condicao-card" id="desorientado" data-kf-tipo="condicao" data-kf-id="desorientado" data-prever="condicao:desorientado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Desorientado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Desorientado</h4>
+                        <ul>
+                            <li>Você recebe -2 ao Atacar e -2 ao Defender até o fim do seu turno.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="condicao-card" id="oco" data-kf-tipo="condicao" data-kf-id="oco" data-prever="condicao:oco"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Oco"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Oco</h4>
+                        <p>Você está vazio por dentro, se manter motivado é um desafio e seus pensamentos estão desconexos da realidade.</p>
+                        <ul>
+                            <li>A cada perícia falha, você reduz 5 de Éter. Ao ultrapassar metade do seu éter máximo nos negativos, você perde seu personagem, que se torna do mestre.</li>
+                            <li>Você não consegue canalizar magias.</li>
+                            <li>Encerra quando seu Éter volta a ficar acima de 0.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- ===================== CONDIÇÕES FÍSICAS ===================== -->
+            <section class="category-section cat-fisico" id="fisicas">
+                <div class="category-header">
+                    <div class="category-icon" style="background: linear-gradient(135deg, #1a3a1a, #0d1f0d); color: #4ade80;">🩸</div>
+                    <h2 id="condicoes-fisicas">Condições Físicas</h2>
+                </div>
+                
+                <div class="condicoes-grid">
+                    <div class="condicao-card" id="envenenamento" data-kf-tipo="condicao" data-kf-id="envenenamento" data-prever="condicao:envenenamento"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Envenenamento"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Envenenamento</h4>
+                        <ul>
+                            <li>Desvantagem em todos os testes que utilizam: Força, Constituição ou Destreza como atributo base.</li>
+                            <li>Você recebe 1d6 dano de Veneno no início de cada turno seu, até o fim do efeito.</li>
+                            <li>No início de cada um dos seus turnos, a criatura faz Fortitude CD(20) ou utiliza um <em>Antídoto</em> para remover a condição.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="condicao-card" id="em-chamas" data-kf-tipo="condicao" data-kf-id="em-chamas" data-prever="condicao:em-chamas"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Em Chamas"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Em Chamas</h4>
+                        <p>Você está em chamas!</p>
+                        <ul>
+                            <li>1d6 de dano elemental (fogo) no início de cada turno seu, até apagar o fogo com 1 ação.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="condicao-card" id="enjoado" data-kf-tipo="condicao" data-kf-id="enjoado" data-prever="condicao:enjoado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Enjoado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Enjoado</h4>
+                        <ul>
+                            <li>-5 em Fortitude.</li>
+                            <li>-2 Evasão</li>
+                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="condicao-card" id="paralisado" data-kf-tipo="condicao" data-kf-id="paralisado" data-prever="condicao:paralisado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Paralisado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <h4>Paralisado</h4>
+                        <p>Você está imóvel e não consegue controlar seu corpo.</p>
+                        <ul>
+                            <li>Você fica <a href="#exposto" class="keyword-link">Exposto</a> e não pode realizar nenhuma ação nem reação.</li>
+                            <li>Qualquer teste de resistência é instantaneamente fracassado.</li>
+                            <li>Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.</li>
                         </ul>
                     </div>
                 </div>

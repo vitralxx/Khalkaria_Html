@@ -11,7 +11,7 @@
    "tipo": "condicao",
    "nome": "Morrendo",
    "icone": null,
-   "resumo": "Você está Inconsciente. Você recebe 10% da sua vida máxima de dano biológico no início de cada turno seu. Esse dano não pode ser reduzido por Armadura, Armadura Específica ou Resistência. Ao ultrapassar metade da sua vida máxima em negativos, você morre. Dano/Turno = Vida Máxima × 0.1 Um aliado pode gastar 2 ações para rolar um teste de Medicina (CD 20) para estabilizar você, negando o dano por turno até você remover essa condição, ou ser atacado novamente. Para remover: Você deve ser curado de modo que sua vida fique positiva.",
+   "resumo": "Você está Inconsciente. Você recebe 10% da sua vida máxima de dano biológico no início de cada turno seu. Esse dano não pode ser reduzido por Armadura, Armadura Específica ou Resistência. Ao ultrapassar metade da sua vida máxima em negativos, você morre. Dano/Turno = Vida Máxima × 0.1 Um aliado pode gastar 2 ações para rolar um teste de Medicina (CD 20) para estabilizar você, negando o dano por turno até você remover essa condição, ou ser atacado novamente. Para remover essa condição: Você deve ser curado de modo que sua vida fique positiva.",
    "categoria": "criticas"
   },
   {
@@ -19,7 +19,7 @@
    "tipo": "condicao",
    "nome": "Inconsciente",
    "icone": null,
-   "resumo": "Você perde o controle do seu corpo e está desmaiado. Qualquer teste de resistência é instantaneamente fracassado.",
+   "resumo": "Você está Exposto, até o fim dessa condição. Você perde o controle do seu corpo e está desmaiado. Qualquer teste de resistência é instantaneamente fracassado. Qualquer ataque contra você é um acerto garantido.",
    "categoria": "criticas"
   },
   {
@@ -28,14 +28,6 @@
    "nome": "Exaurido",
    "icone": null,
    "resumo": "Você está com 0 de Stamina, completamente exausto. Você não pode rolar perícias. Encerra quando sua Stamina volta a ficar acima de 0.",
-   "categoria": "criticas"
-  },
-  {
-   "id": "oco",
-   "tipo": "condicao",
-   "nome": "Oco",
-   "icone": null,
-   "resumo": "Você está vazio por dentro, se manter motivado é um desafio e seus pensamentos estão desconexos da realidade. A cada perícia falha, você reduz 5 de Éter. Ao ultrapassar metade do seu éter máximo nos negativos, você perde seu personagem, que se torna do mestre. Você não consegue canalizar magias. Encerra quando seu Éter volta a ficar acima de 0.",
    "categoria": "criticas"
   },
   {
@@ -71,14 +63,6 @@
    "categoria": "combate"
   },
   {
-   "id": "desorientado",
-   "tipo": "condicao",
-   "nome": "Desorientado",
-   "icone": null,
-   "resumo": "Você recebe -2 ao Atacar e -2 ao Defender até o fim do seu turno.",
-   "categoria": "combate"
-  },
-  {
    "id": "caido",
    "tipo": "condicao",
    "nome": "Caído",
@@ -91,15 +75,15 @@
    "tipo": "condicao",
    "nome": "Desprevenido",
    "icone": null,
-   "resumo": "Você foi pego de surpresa e não pode reagir a ataques com a reação defender ou retaliar, porém ainda tem sua reação. Além disso, você também está Exposto. Essa condição expira em 1 turno.",
+   "resumo": "Você foi pego de surpresa e não pode reagir a ataques com a reação defender ou retaliar, porém ainda tem sua reação. Além disso, você também está Exposto. Essa condição acaba no início do seu próximo turno. Numa emboscada, você fica Desprevenido a primeira rodada inteira e a condição acaba no início do seu turno na 2ª rodada.",
    "categoria": "combate"
   },
   {
-   "id": "descontrolado",
+   "id": "atordoado",
    "tipo": "condicao",
-   "nome": "Descontrolado X",
+   "nome": "Atordoado",
    "icone": null,
-   "resumo": "Você está sedento por sangue e ataca o aliado mais próximo por X rodadas. Você deve gastar o seu turno atacando a criatura mais próxima.",
+   "resumo": "−2 Ações e −2 de Evasão até o início do seu próximo turno.",
    "categoria": "combate"
   },
   {
@@ -123,7 +107,7 @@
    "tipo": "condicao",
    "nome": "Lento X",
    "icone": null,
-   "resumo": "Você está lento. −3 m de Movimento e −1 Ação para cada ponto de X.",
+   "resumo": "Você está lento. −3 m de Movimento e −1 Ação para cada ponto de X. Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.",
    "categoria": "movimento"
   },
   {
@@ -131,7 +115,7 @@
    "tipo": "condicao",
    "nome": "Enraizado",
    "icone": null,
-   "resumo": "Movimento reduzido a 0 metros.",
+   "resumo": "Movimento reduzido a 0 metros. Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.",
    "categoria": "movimento"
   },
   {
@@ -143,22 +127,6 @@
    "categoria": "movimento"
   },
   {
-   "id": "confuso",
-   "tipo": "condicao",
-   "nome": "Confuso",
-   "icone": null,
-   "resumo": "Você perde algumas memórias recentes e tem dificuldade pra assimilar a situação. Você pode gastar 1 ação para se livrar dessa condição. -1 Ação",
-   "categoria": "mentais"
-  },
-  {
-   "id": "amedrontado",
-   "tipo": "condicao",
-   "nome": "Amedrontado",
-   "icone": null,
-   "resumo": "Você está completamente aterrorizado. E tenta escapar o mais rápido possível. Gaste seu turno correndo da criatura/objeto que te colocou nessa condição da forma mais eficiente possível.",
-   "categoria": "mentais"
-  },
-  {
    "id": "enfeiticado",
    "tipo": "condicao",
    "nome": "Enfeitiçado",
@@ -167,11 +135,59 @@
    "categoria": "mentais"
   },
   {
-   "id": "atordoado",
+   "id": "amedrontado",
    "tipo": "condicao",
-   "nome": "Atordoado",
+   "nome": "Amedrontado",
    "icone": null,
-   "resumo": "−2 Ações e −2 de Evasão até o início do seu próximo turno.",
+   "resumo": "Você está completamente aterrorizado. E tenta escapar o mais rápido possível. Gaste seu turno correndo da criatura/objeto que te colocou nessa condição da forma mais eficiente possível. Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.",
+   "categoria": "mentais"
+  },
+  {
+   "id": "confuso",
+   "tipo": "condicao",
+   "nome": "Confuso",
+   "icone": null,
+   "resumo": "Você perde algumas memórias recentes e tem dificuldade pra assimilar a situação. Você pode gastar 1 ação para se livrar dessa condição. -1 Ação",
+   "categoria": "mentais"
+  },
+  {
+   "id": "adormecido",
+   "tipo": "condicao",
+   "nome": "Adormecido",
+   "icone": null,
+   "resumo": "Você está em sono profundo. Você fica Exposto e Inconsciente até acordar. Você não pode fazer nada até acordar.",
+   "categoria": "mentais"
+  },
+  {
+   "id": "bebado",
+   "tipo": "condicao",
+   "nome": "Bêbado",
+   "icone": null,
+   "resumo": "Você está bêbado. Ao rolar um 2 natural em qualquer teste, considere como uma falha crítica. Você tem Desvantagem em Atacar, Defender, Movimento, Reflexos, Fortitude e Vontade.",
+   "categoria": "mentais"
+  },
+  {
+   "id": "descontrolado",
+   "tipo": "condicao",
+   "nome": "Descontrolado X",
+   "icone": null,
+   "resumo": "Você está sedento por sangue e ataca a criatura mais próxima por X rodadas. Você deve gastar o seu turno atacando a criatura mais próxima. No final do seu turno, X reduz em 1.",
+   "categoria": "mentais"
+  },
+  {
+   "id": "desorientado",
+   "tipo": "condicao",
+   "nome": "Desorientado",
+   "icone": null,
+   "resumo": "Você recebe -2 ao Atacar e -2 ao Defender até o fim do seu turno.",
+   "categoria": "mentais"
+  },
+  {
+   "id": "oco",
+   "tipo": "condicao",
+   "nome": "Oco",
+   "icone": null,
+   "resumo": "Você está vazio por dentro, se manter motivado é um desafio e seus pensamentos estão desconexos da realidade. A cada perícia falha, você reduz 5 de Éter. Ao ultrapassar metade do seu éter máximo nos negativos, você perde seu personagem, que se torna do mestre. Você não consegue canalizar magias. Encerra quando seu Éter volta a ficar acima de 0.",
    "categoria": "mentais"
   },
   {
@@ -179,7 +195,7 @@
    "tipo": "condicao",
    "nome": "Envenenamento",
    "icone": null,
-   "resumo": "-2 em todos os testes que utilizam: Força, Constituição ou Destreza como atributo base. 1d6 de dano Biológico no início de cada turno seu, até o fim do efeito. Acaba ao suceder em um teste de Fortitude CD(20) ou utilizar um Antídoto.",
+   "resumo": "Desvantagem em todos os testes que utilizam: Força, Constituição ou Destreza como atributo base. Você recebe 1d6 dano de Veneno no início de cada turno seu, até o fim do efeito. No início de cada um dos seus turnos, a criatura faz Fortitude CD(20) ou utiliza um Antídoto para remover a condição.",
    "categoria": "fisicas"
   },
   {
@@ -195,7 +211,7 @@
    "tipo": "condicao",
    "nome": "Enjoado",
    "icone": null,
-   "resumo": "-5 em Fortitude. -2 Evasão",
+   "resumo": "-5 em Fortitude. -2 Evasão Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.",
    "categoria": "fisicas"
   },
   {
@@ -203,23 +219,7 @@
    "tipo": "condicao",
    "nome": "Paralisado",
    "icone": null,
-   "resumo": "Você está imóvel e não consegue controlar seu corpo. Você fica Exposto e não pode realizar nenhuma ação nem reação. Qualquer teste de resistência é instantaneamente fracassado.",
-   "categoria": "fisicas"
-  },
-  {
-   "id": "adormecido",
-   "tipo": "condicao",
-   "nome": "Adormecido",
-   "icone": null,
-   "resumo": "Você está em sono profundo. Você fica Exposto e Inconsciente até acordar. Você não pode fazer nada até acordar.",
-   "categoria": "fisicas"
-  },
-  {
-   "id": "bebado",
-   "tipo": "condicao",
-   "nome": "Bêbado",
-   "icone": null,
-   "resumo": "Você está bêbado. Ao rolar um 2 natural em qualquer teste, considere como uma falha crítica. Você tem -2 em Atacar, Defender, Movimento, Reflexos, Fortitude e Vontade.",
+   "resumo": "Você está imóvel e não consegue controlar seu corpo. Você fica Exposto e não pode realizar nenhuma ação nem reação. Qualquer teste de resistência é instantaneamente fracassado. Essa condição dura até o fim do seu próximo turno, a não ser que a fonte diga outra duração.",
    "categoria": "fisicas"
   },
   {
