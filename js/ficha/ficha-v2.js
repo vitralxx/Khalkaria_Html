@@ -28,6 +28,102 @@
   var SCHEMA_VERSION = '2.0';   // a string gravada nunca muda: a v3 usa outra chave
   var DESFAZER_MAX = 20;
 
+  // ---------------- a VIRADA (F4.7, Pedro 2026-12-04) ----------------
+  // A ficha nova (v3) é a dos jogadores. Com a virada, esta v2.1 não monta drawer nem decora as páginas: vira
+  // a PONTE do Bazar (o window.KF, versao '3') para a ficha ATIVA do armazém v3 (KhEnsaio.armazem, as chaves
+  // reais). A vista tem o inventário, os Sins, o nome e a Força total da ficha v3; cada mutação do KF grava o
+  // inventário de volta nela (o motor de mutação, o desfazer e o lote são os de sempre), e a mudança da ficha
+  // v3 (drawer, página, Levar, outra aba) recarrega a vista e avisa o Bazar (kf:mudou). A chave da v2.1
+  // (khalkaria_ficha) não é mais lida nem escrita aqui. Liga com a mesma condição do KhEnsaio: localStorage.
+  var V3 = (function () { try { return raiz.KH_VIRADA !== false && !!raiz.localStorage; } catch (e) { return false; } })();
+  var v3Visto = null;      // {id, raw}: a ficha v3 que a vista reflete (o eco da própria escrita não recarrega)
+  var emitindoV3 = false;  // o kh:ensaio que esta ponte emite não volta para ela
+  function ssV3() { try { return raiz.sessionStorage || null; } catch (e) { return null; } }
+  function armV3() { var E = raiz.KhEnsaio; return E && typeof E.armazem === 'function' ? E.armazem(ssV3()) : null; }
+  function forcaV3(f) {
+    try {
+      var n = raiz.KhRegras.avaliar(f, {}).nos['atributo.FOR.total'];
+      if (n && isFinite(n.valor)) return n.valor;
+    } catch (e) { /* sem motor: a base */ }
+    var b = f && f.atributos && f.atributos.base;
+    return b && isFinite(b.FOR) ? b.FOR : 10;
+  }
+  function vistaV3(f, id) {
+    var v = novaFicha();
+    v.v3id = id || null;
+    if (!f) return v;
+    v.rev = parseInt(f.rev, 10) || 0;
+    v.meta.nome = String((f.meta && f.meta.nome) || '');
+    v.atributos.for = forcaV3(f);
+    v.exportadoEm = String(f.exportadoEm || '');
+    var inv = f.inventario && typeof f.inventario === 'object' ? JSON.parse(JSON.stringify(f.inventario)) : {};
+    KhInv.COLUNAS.forEach(function (c) { if (!Array.isArray(inv[c])) inv[c] = []; });
+    inv.sins = parseInt(inv.sins, 10) || 0;
+    v.inventario = inv;
+    return v;
+  }
+  function rawV3(id) { return id ? lsGet(KhEstado.CHAVES.ficha + id) : null; }
+  // relê a ficha ativa do armazém; true se a vista mudou (aí o desfazer, que era de outro estado, zera)
+  function sincronizaV3() {
+    var a = armV3();
+    if (!a) return false;
+    var id = null;
+    try { id = a.ativa(); } catch (e) { id = null; }
+    var raw = rawV3(id);
+    if (v3Visto && v3Visto.id === id && v3Visto.raw === raw) return false;
+    v3Visto = { id: id, raw: raw };
+    var f = null;
+    try { f = id ? a.ler(id) : null; } catch (e) { f = null; }
+    ficha = vistaV3(f, id);
+    desfazerPilha = [];
+    emite(['tudo'], 'v3', 'sincroniza');
+    return true;
+  }
+  function emiteV3() {
+    var E = raiz.KhEnsaio;
+    if (!E || typeof E.emitir !== 'function') return;
+    emitindoV3 = true;
+    try { E.emitir(raiz, ['ficha']); } finally { emitindoV3 = false; }
+  }
+  // grava o inventário da vista na ficha v3 ativa; sem ficha, nasce a primeira (a do KhEnsaio.entrar)
+  function gravaV3(f) {
+    var a = armV3(), E = raiz.KhEnsaio;
+    if (!a || !E) { toast('A ficha nova não carregou: recarregue a página'); return false; }
+    var id = null;
+    try { id = a.ativa(); } catch (e) { id = null; }
+    if (!id) {
+      var r = E.entrar(ssV3(), raiz.localStorage, {});
+      id = r && r.ok ? (r.id || a.ativa()) : null;
+      if (!id) { toast('Não foi possível criar a ficha'); return false; }
+      emitindoV3 = true;
+      try { E.emitir(raiz, ['indice']); } finally { emitindoV3 = false; }
+    }
+    var atual = null;
+    try { atual = a.ler(id); } catch (e) { atual = null; }
+    if (!atual) { toast('A ficha ativa não pôde ser lida: nada foi salvo'); return false; }
+    atual.inventario = JSON.parse(JSON.stringify(f.inventario));
+    var g = a.gravar(atual);
+    if (!g || !g.ok) {
+      toast(g && g.erro === 'quota' ? 'Sem espaço no navegador: exporte as fichas' : 'Não foi possível salvar na ficha');
+      v3Visto = null;   // a vista volta a ser a do armazém na próxima leitura
+      return false;
+    }
+    f.v3id = id;
+    f.rev = atual.rev;
+    v3Visto = { id: id, raw: rawV3(id) };
+    emiteV3();
+    return true;
+  }
+  function abrirV3(secao) {
+    var D = raiz.KhFichaDrawer, d = D && typeof D.atual === 'function' ? D.atual() : null;
+    if (d && typeof d.abrir === 'function') {
+      d.abrir();
+      if (d.abas && typeof d.abas.seleciona === 'function' && (!secao || /invent|bazar|sins/.test(String(secao)))) d.abas.seleciona('bazar');
+      return;
+    }
+    location.href = ROOT + 'pages/ficha.html';
+  }
+
   // base do site relativo ao próprio ficha.js (…/js/ficha.js -> raiz).
   // currentScript é nulo em script inserido dinamicamente -> fallback por querySelector / global.
   var selfScript = document.currentScript || document.querySelector('script[src*="js/ficha.js"]');
@@ -76,7 +172,7 @@
     return x === undefined ? undefined : JSON.parse(JSON.stringify(x));
   }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function donoV3() { return lsGet(DONO_KEY) === 'v3'; }
+  function donoV3() { return !V3 && lsGet(DONO_KEY) === 'v3'; }
   function temPropria(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
 
   // ---------------- estado (ficha v2, spec §5.2) ----------------
@@ -123,6 +219,7 @@
   // Só aqui grava o backup (spec §5.6.1). A ficha migrada vai para o storage na
   // hora, com rev++, para que as outras abas adotem a v2. Em só-leitura, só lê.
   function load() {
+    if (V3) return vistaV3(null, null);   // a vista da ficha v3 vem do sincroniza (o KhEnsaio carrega depois)
     var raw = lsGet(LS_KEY);
     if (!raw) return novaFicha();
     var f;
@@ -160,6 +257,7 @@
 
   // ---------------- gravação e sincronia (spec §5.5) ----------------
   function grava(f) {
+    if (V3) return gravaV3(f);
     if (confereDono()) return false;   // a v3 é dona: esta aba não grava mais
     var s = JSON.stringify(f);
     try { localStorage.setItem(LS_KEY, s); ultimoGravado = s; return true; }
@@ -200,6 +298,7 @@
   // velhas que um ficha.js antigo recria). Digitar a mesma ficha em duas abas
   // dentro dos mesmos 200ms: vale a última escrita (aceito).
   function sincroniza() {
+    if (V3) return sincronizaV3();
     confereDono();
     var raw = lsGet(LS_KEY);
     if (!raw || raw === ultimoGravado) return false;
@@ -1184,6 +1283,12 @@
   }
   // KF.exportar(): grava exportadoEm (o rodapé do inventário lê) e baixa
   function exportJSON() {
+    if (V3) {   // a ficha v3 ativa, no export nativo (.khalkaria.json)
+      var a = armV3(), id = null, p = null;
+      try { id = a && a.ativa(); p = id ? a.exportar(id) : null; } catch (e) { p = null; }
+      if (p) baixar(p.nomeArquivo, p.dados); else toast('Não há ficha para exportar');
+      return;
+    }
     sincroniza();
     // só-leitura: baixa a v2 como está, sem carimbar exportadoEm (nada é gravado)
     if (somenteLeitura) { baixar((ficha.meta.nome || 'ficha').replace(/\s+/g,'_') + '.khalkaria.json', ficha); return; }
@@ -1289,6 +1394,7 @@
 
   // abre o drawer e expande a seção (antes do init, fica para o init)
   function abrir(secao) {
+    if (V3) { abrirV3(secao); return; }
     if (!body) { abrirPendente = secao || ''; return; }
     setOpen(true);
     var s = secao ? body.querySelector('.kf-sec[data-sec="' + secao + '"]') : null;
@@ -1300,6 +1406,14 @@
 
   // ---------------- init ----------------
   function init() {
+    if (V3) {   // a ponte: sem drawer nem decoração (a ficha nova cuida das páginas)
+      document.addEventListener((raiz.KhEnsaio && raiz.KhEnsaio.EVENTO) || 'kh:ensaio', function () {
+        if (!emitindoV3) sincronizaV3();
+      });
+      sincronizaV3();
+      verificaPendentes();
+      return;
+    }
     buildDrawer(); decorar();
     if (migrouAgora) { migrouAgora = false; toast(MSG_MIGRACAO, 8000); }
     if (somenteLeitura) toast(MSG_RO, 6000);
@@ -1324,6 +1438,10 @@
   // sincronia entre abas e páginas: storage não basta (bfcache precisa de pageshow)
   // storage: o marcador DONO_KEY (ou clear(), key null) troca o modo; LS_KEY adota
   window.addEventListener('storage', function (e) {
+    if (V3) {
+      if (e.key == null || e.key === KhEstado.CHAVES.indice || String(e.key).indexOf(KhEstado.CHAVES.ficha) === 0) sincronizaV3();
+      return;
+    }
     if (e.key === DONO_KEY || e.key == null) confereDono();
     if (e.key === LS_KEY) sincroniza();
   });
@@ -1340,7 +1458,7 @@
     return { sins: i.sins, bugigangas: i.bugigangas, equipamentos: i.equipamentos };
   }
   raiz.KF = Object.freeze({
-    versao: '2',
+    versao: V3 ? '3' : '2',
     inventario: function () { return clone(invDe()); },
     carga: function () { return cargaAtual(); },
     projetar: function (item, opts) { return KhInv.projetar(invDe(), ficha.atributos.for, doCatalogo(item), opts); },
@@ -1365,7 +1483,7 @@
     abrir: abrir,
     exportar: exportJSON
   });
-  try { document.dispatchEvent(new CustomEvent('kf:pronta', { detail: { versao: '2' } })); } catch (e) {}
+  try { document.dispatchEvent(new CustomEvent('kf:pronta', { detail: { versao: V3 ? '3' : '2' } })); } catch (e) {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

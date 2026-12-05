@@ -174,6 +174,7 @@ function janela(opc) {
   const ss = A.armazenamento(Object.assign({}, opc.ss, opc.ensaio ? { khalkaria_ensaio_ligado: '1' } : {}));
   const buscas = [], timers = [], ouvWin = {}, adicionados = [], abertos = [];
   const sb = {
+    KH_VIRADA: false,   // o drawer com a prévia e o Ensaio, de antes da virada (F4.7)
     document: doc, URL, console, location: { search: opc.search || '', pathname: '/pages/sistema.html', hash: opc.hash || '',
       replace(u) { sb.foi = u; }, reload() { sb.recarregou = (sb.recarregou || 0) + 1; } },
     sessionStorage: ss,

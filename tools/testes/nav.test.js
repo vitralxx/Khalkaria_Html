@@ -284,7 +284,7 @@ test('boot do <head> casa com o formato gravado pelo nav.js', () => {
   assert.strictEqual(htmlEl.getAttribute('data-nav-fechados'), 'racas classes');
 });
 
-test('boot do <head>: html[data-ficha-previa] com a chave da prévia ou ?ficha=v3 (F4.3)', () => {
+test('boot do <head>: html[data-ficha-previa] com a chave da prévia ou ?ficha=v3 (F4.3; regra de antes da virada)', () => {
   const boot = fs.readFileSync(path.join(__dirname, '..', '..', 'partials', 'head-boot.html'), 'utf8');
   const js = boot.replace(/^<script[^>]*>|<\/script>\s*$/g, '');
   const ls = (previa, bloqueado) => ({ getItem: (k) => {
@@ -294,7 +294,7 @@ test('boot do <head>: html[data-ficha-previa] com a chave da prévia ou ?ficha=v
   // sem location no contexto (como nos testes acima): a leitura lança e é engolida
   const roda = (ctx) => {
     const htmlEl = new El('html');
-    vm.runInNewContext(js, Object.assign({ document: { documentElement: htmlEl }, JSON, matchMedia: () => ({ matches: false }) }, ctx));
+    vm.runInNewContext(js, Object.assign({ KH_VIRADA: false, document: { documentElement: htmlEl }, JSON, matchMedia: () => ({ matches: false }) }, ctx));
     assert.strictEqual(htmlEl.getAttribute('data-movimento'), 'normal', 'o resto do boot segue');
     return htmlEl.getAttribute('data-ficha-previa');
   };
@@ -312,7 +312,7 @@ test('boot do <head>: html[data-ficha-previa] com a chave da prévia ou ?ficha=v
   assert.doesNotMatch(js, /document\.body/, 'o boot não toca no body');
 });
 
-test('boot do <head>: html[data-ficha3] com o estado do drawer da ficha nova, SÓ com a prévia (F4.4b)', () => {
+test('boot do <head>: html[data-ficha3] com o estado do drawer da ficha nova, SÓ com a prévia (F4.4b; regra de antes da virada)', () => {
   const boot = fs.readFileSync(path.join(__dirname, '..', '..', 'partials', 'head-boot.html'), 'utf8');
   const js = boot.replace(/^<script[^>]*>|<\/script>\s*$/g, '');
   // st: o localStorage (chave -> valor); bloqueado: toda leitura lança; soDock: só a do dock lança
@@ -322,7 +322,7 @@ test('boot do <head>: html[data-ficha3] com o estado do drawer da ficha nova, S�
   } });
   const roda = (ctx) => {
     const htmlEl = new El('html');
-    vm.runInNewContext(js, Object.assign({ document: { documentElement: htmlEl }, JSON, matchMedia: () => ({ matches: false }) }, ctx));
+    vm.runInNewContext(js, Object.assign({ KH_VIRADA: false, document: { documentElement: htmlEl }, JSON, matchMedia: () => ({ matches: false }) }, ctx));
     assert.strictEqual(htmlEl.getAttribute('data-movimento'), 'normal', 'o resto do boot segue');
     return [htmlEl.getAttribute('data-ficha-previa'), htmlEl.getAttribute('data-ficha3')];
   };
@@ -343,4 +343,20 @@ test('boot do <head>: html[data-ficha3] com o estado do drawer da ficha nova, S�
   assert.deepStrictEqual(roda({ localStorage: ls({}, true) }), [null, null]);
   // o boot só LÊ (nenhuma escrita no storage)
   assert.doesNotMatch(js, /setItem|removeItem/);
+});
+
+test('boot do <head> na virada (F4.7): a ficha nova para todos, com o dock guardado; sem localStorage, nada', () => {
+  const boot = fs.readFileSync(path.join(__dirname, '..', '..', 'partials', 'head-boot.html'), 'utf8');
+  const js = boot.replace(/^<script[^>]*>|<\/script>\s*$/g, '');
+  const roda = (ctx) => {
+    const htmlEl = new El('html');
+    vm.runInNewContext(js, Object.assign({ document: { documentElement: htmlEl }, JSON, matchMedia: () => ({ matches: false }) }, ctx));
+    assert.strictEqual(htmlEl.getAttribute('data-movimento'), 'normal', 'o resto do boot segue');
+    return [htmlEl.getAttribute('data-ficha-previa'), htmlEl.getAttribute('data-ficha3')];
+  };
+  const ls = (st) => ({ getItem: (k) => (k in st ? st[k] : null) });
+  assert.deepStrictEqual(roda({ localStorage: ls({}) }), ['', 'trilho'], 'sem a chave da prévia e sem ?ficha=v3');
+  assert.deepStrictEqual(roda({ localStorage: ls({ khalkaria_ficha3_dock: 'aberto' }) }), ['', 'aberto']);
+  assert.deepStrictEqual(roda({}), [null, null], 'sem localStorage no contexto: a leitura lança e é engolida');
+  assert.deepStrictEqual(roda({ KH_VIRADA: false, localStorage: ls({}) }), [null, null], 'a chave de recuo volta à regra da prévia');
 });

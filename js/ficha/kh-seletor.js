@@ -161,8 +161,8 @@
         var excluir = d.acao === 'excluir';
         var arqs = arquivosTxt(d.arquivos);
         var h = '<div class="ke-dialogo ke-dialogo-perigo" role="group" aria-labelledby="' + tit + '">' +
-          '<p class="ke-dialogo-tit" id="' + tit + '">' + esc(excluir ? 'Excluir "' + str(d.nome) + '" do ensaio' : 'Atualizar com o arquivo importado') + '</p>';
-        if (!excluir) h += '<p>' + esc('Atualizar substitui ' + plural(lista(d.arquivos).length, 'a ficha', 'as fichas') + ' do ensaio com o mesmo id (' + str(d.nome) + ').') + '</p>';
+          '<p class="ke-dialogo-tit" id="' + tit + '">' + esc(excluir ? 'Excluir "' + str(d.nome) + '"' + (real() ? '' : ' do ensaio') : 'Atualizar com o arquivo importado') + '</p>';
+        if (!excluir) h += '<p>' + esc('Atualizar substitui ' + plural(lista(d.arquivos).length, 'a ficha', 'as fichas') + (real() ? '' : ' do ensaio') + ' com o mesmo id (' + str(d.nome) + ').') + '</p>';
         if (d.passo !== 'confirmar') {
           h += '<p>' + esc('Passo 1 de 2: baixe o export ' + plural(lista(d.arquivos).length, 'desta ficha', 'destas fichas') + ' (' + arqs + '). ' +
             'É o único jeito de recuperar o que ' + (excluir ? 'for apagado' : 'for substituído') + '.') + '</p>' +
@@ -181,8 +181,8 @@
         var n = lista(d.conflitos).length;
         return '<div class="ke-dialogo" role="group" aria-labelledby="' + tit + '">' +
           '<p class="ke-dialogo-tit" id="' + tit + '">' + esc(plural(n, 'Ficha repetida', 'Fichas repetidas')) + ' no arquivo</p>' +
-          '<p>' + esc('O arquivo traz ' + str(d.nome) + ', ' + plural(n, 'que já está', 'que já estão') + ' no ensaio (o mesmo id). ' +
-            'Atualizar substitui a do ensaio (com o export dela antes); importar como cópia cria outra, com id novo.') + '</p>' +
+          '<p>' + esc('O arquivo traz ' + str(d.nome) + ', ' + plural(n, 'que já está', 'que já estão') + (real() ? ' entre as suas fichas' : ' no ensaio') + ' (o mesmo id). ' +
+            'Atualizar substitui a ' + (real() ? 'que você tem' : 'do ensaio') + ' (com o export dela antes); importar como cópia cria outra, com id novo.') + '</p>' +
           '<div class="ke-dialogo-acoes">' + botao('atualizar', 'Atualizar…', { forte: true }) + ' ' + botao('copia', 'Importar como cópia') + ' ' +
             botao('cancelar', 'Cancelar') + '</div></div>';
       }
@@ -203,25 +203,27 @@
       var fichas = lista(est.fichas), tem = fichas.length > 0;
       var ativa = fichas.some(function (x) { return x.id === est.ativa; }) ? est.ativa : null;
       var u = obj(est.uso) ? est.uso : null;
+      var de = real() ? '' : ' do ensaio';   // a virada (F4.7): as fichas são as de verdade
       var h = '<div class="ke-seletor" data-ke-densidade="' + (o.densidade === 'compacta' ? 'compacta' : 'pagina') + '" role="group" aria-labelledby="' + P + '-ke-titulo">' +
-        '<p class="ke-titulo" id="' + P + '-ke-titulo">Fichas do ensaio <span class="ke-n">(' + fichas.length + ')</span></p>' +
+        '<p class="ke-titulo" id="' + P + '-ke-titulo">' + (real() ? 'Suas fichas' : 'Fichas do ensaio') + ' <span class="ke-n">(' + fichas.length + ')</span></p>' +
         '<div class="ke-linha"><label class="ke-rot" for="' + P + '-ke-lista">Ficha</label>' +
         '<select class="ke-lista" id="' + P + '-ke-lista" data-ke-campo="trocar"' + (tem ? '' : ' disabled') + '>' +
         (tem ? fichas.map(function (x) {
           return '<option value="' + esc(x.id) + '"' + (x.id === ativa ? ' selected' : '') + '>' + esc(rotuloFicha(x)) + '</option>';
-        }).join('') : '<option selected>Nenhuma ficha no ensaio</option>') + '</select></div>' +
-        '<div class="ke-acoes" role="group" aria-label="Ações das fichas do ensaio">' +
+        }).join('') : '<option selected>' + (real() ? 'Nenhuma ficha ainda' : 'Nenhuma ficha no ensaio') + '</option>') + '</select></div>' +
+        '<div class="ke-acoes" role="group" aria-label="Ações das fichas' + de + '">' +
           botao('criar', 'Criar em branco') + botao('duplicar', 'Duplicar', { desligado: !ativa }) +
           botao('excluir', 'Excluir…', { desligado: !ativa }) +
           botao('exportar', 'Exportar esta', { desligado: !ativa, titulo: 'Baixa a ficha aberta (.khalkaria.json)' }) +
-          botao('exportar-todas', 'Exportar todas', { desligado: !tem, titulo: 'Baixa todas as fichas do ensaio (' + PACOTE + ')' }) +
+          botao('exportar-todas', 'Exportar todas', { desligado: !tem, titulo: 'Baixa todas as fichas' + de + ' (' + PACOTE + ')' }) +
           botao('importar', 'Importar…', { titulo: 'Uma ficha (.khalkaria.json) ou um pacote de fichas' }) +
           '<input type="file" class="ke-arquivo" data-ke-campo="arquivo" accept=".json,application/json" hidden tabindex="-1" aria-hidden="true">' +
         '</div>';
       if (u) {
-        var aba = 'a aba usa ' + fmtBytes(u.total) + ' de ~' + fmtBytes(u.limite) + ' (' + fmtPc(u.fracao) + ')';
-        h += '<p class="ke-uso" data-ke-uso="' + Math.round(Number(u.bytes) || 0) + '" title="' + esc('Espaço do ensaio: ' + fmtBytes(u.bytes) + '; ' + aba) + '">' +
-          'Espaço do ensaio: ' + esc(fmtBytes(u.bytes)) + '<span class="ke-uso-aba"> · ' + esc(aba) + '</span></p>';
+        var aba = (real() ? 'o navegador guarda até ~' + fmtBytes(u.limite) : 'a aba usa ' + fmtBytes(u.total) + ' de ~' + fmtBytes(u.limite)) + ' (' + fmtPc(u.fracao) + ')';
+        var rot = real() ? 'Espaço das fichas: ' : 'Espaço do ensaio: ';
+        h += '<p class="ke-uso" data-ke-uso="' + Math.round(Number(u.bytes) || 0) + '" title="' + esc(rot + fmtBytes(u.bytes) + '; ' + aba) + '">' +
+          rot + esc(fmtBytes(u.bytes)) + '<span class="ke-uso-aba"> · ' + esc(aba) + '</span></p>';
       }
       h += htmlDialogo(est.dialogo, P, est.nome);
       var m = obj(est.msg) ? est.msg : null;
@@ -242,6 +244,9 @@
       return h + '</div><p class="ke-faixa-msg' + (m && m.tipo === 'aviso' ? ' ke-msg-aviso' : '') + '" role="status" aria-live="polite">' +
         (m ? esc(m.texto) : '') + '</p>';
     }
+
+    // a virada (F4.7): o KhEnsaio no armazém de verdade (sem ensaio, sem faixa)
+    function real() { return !!(KhEnsaio && typeof KhEnsaio.real === 'function' && KhEnsaio.real()); }
 
     // ---------------- navegador: apoio ----------------
     // a raiz do site e o ?v= do js/ficha.js (o mesmo que o drawer usa para o CSS dele)
@@ -336,6 +341,7 @@
         return p && typeof p.then === 'function' ? p.then(function (m) { return obj(m) ? m : {}; }, function () { return {}; }) : Promise.resolve(obj(p) ? p : {});
       }
       function arm() { return KhEnsaio.armazem(ss); }
+      function temV2() { try { return !!(ls && ls.getItem('khalkaria_ficha')); } catch (e) { return false; } }
       function ligado() { return KhEnsaio.ligado(win); }
       function estado() {
         var a = arm();
@@ -549,18 +555,20 @@
       // ligado (a página veio do bfcache com o botão à vista, ligado por outra
       // página da aba): não cria nada, só avisa a página, que se acerta.
       function entrar() {
-        if (ligado()) {
+        if (ligado() && (!real() || arm().listar().length)) {
           KhEnsaio.emitir(win, ['ligado', 'indice', 'ficha']);
           desenha('.ke-lista');
           return Promise.resolve({ ok: true, criada: null });
         }
-        if (!ss) { st.msg = aviso(SEM_STORAGE); desenha(); return Promise.resolve({ ok: false, erro: 'storage' }); }
-        st.msg = ok('Preparando o ensaio…');
+        if (!ss && !real()) { st.msg = aviso(SEM_STORAGE); desenha(); return Promise.resolve({ ok: false, erro: 'storage' }); }
+        st.msg = ok(real() ? 'Preparando a sua ficha…' : 'Preparando o ensaio…');
         desenha();
         return motor().then(function (m) {
           var r = KhEnsaio.entrar(ss, ls, { dados: m.dados, versao: m.versao });
           if (!r.ok) { st.msg = aviso(r.erro === 'storage' ? SEM_STORAGE : textoErro(r)); desenha(); return r; }
-          st.msg = ok(r.criada === 'migrada' ? 'Ensaio ligado: a ficha do ensaio é uma cópia da sua ficha atual, migrada em memória.'
+          if (real()) st.msg = ok(r.criada === 'migrada' ? 'A sua ficha antiga deste navegador virou a ficha nova (a antiga continua guardada).'
+            : 'Ficha em branco criada. Para usar a sua, use Importar….');
+          else st.msg = ok(r.criada === 'migrada' ? 'Ensaio ligado: a ficha do ensaio é uma cópia da sua ficha atual, migrada em memória.'
             : r.criada === 'branco' ? 'Ensaio ligado com uma ficha em branco (' + (r.erroV2 ? 'a ficha atual não pôde ser lida' : 'não há ficha atual neste navegador') + ').'
               : 'Ensaio ligado.');
           KhEnsaio.emitir(win, ['ligado', 'indice', 'ficha']);
@@ -570,6 +578,10 @@
       }
 
       desenha();
+      // a virada: sem ficha nova e com a ficha antiga (v2.1) neste navegador, ela vira a primeira ficha nova.
+      // Sem a antiga, o seletor mostra "Criar em branco" e "Importar…" (o jogador importa a dele sem sobrar
+      // uma ficha vazia; o Bazar cria a ficha no primeiro item, se for o caso).
+      if (real() && !arm().listar().length && temV2()) entrar();
       return { desenha: desenha, entrar: entrar, ligado: ligado, importar: importa,
         acao: function (nome) { if (typeof acoes[nome] === 'function') acoes[nome](); },
         estado: function () { return JSON.parse(JSON.stringify(st)); } };
@@ -599,9 +611,15 @@
         if (x && typeof x.focus === 'function') { try { x.focus({ preventScroll: true }); } catch (e) { x.focus(); } }
       }
       function sincroniza() {
-        if (!KhEnsaio.ligado(win)) {
+        if (!KhEnsaio.ligado(win) || real()) {
           tira(el);
           el = null; st.sair = false; st.msg = null;
+          if (real()) {   // a virada: o CSS e o escopo do seletor e do Levar ficam; a faixa (e o pé reservado) não
+            poeCss(win);
+            if (!html.hasAttribute(ATRIBUTO)) html.setAttribute(ATRIBUTO, '');
+            if (!html.hasAttribute('data-virada')) html.setAttribute('data-virada', '');
+            return false;
+          }
           if (html.hasAttribute(ATRIBUTO)) html.removeAttribute(ATRIBUTO);
           return false;
         }

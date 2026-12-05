@@ -60,6 +60,7 @@ function pagina(storage, opcoes) {
   };
   const timers = new Map(); let proxTimer = 1;
   const sandbox = {
+    KH_VIRADA: false,   // a v2.1 de antes da virada (F4.7)
     document, localStorage: storage, CustomEvent, URL, console,
     setTimeout: (f) => { const id = proxTimer++; timers.set(id, f); return id; },
     clearTimeout: (id) => { timers.delete(id); },

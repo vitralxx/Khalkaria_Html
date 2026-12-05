@@ -149,10 +149,13 @@
     function tokens(cat) { return str(cat).split(',').map(function (t) { return t.trim(); }).filter(Boolean); }
     function rarDe(r) { var n = norm(r); return RARIDADES.filter(function (p) { return norm(p[0]) === n; })[0] || null; }
 
+    // a virada (F4.7): o KhEnsaio no armazém de verdade
+    function real() { var E = raiz.KhEnsaio; return !!(E && typeof E.real === 'function' && E.real()); }
     function mensagemEstado(res) {
       if (!res) return '';
       // o Ensaio (F4.6a, KhEnsaio.calcular): a ficha é a do seletor de fichas, não a ficha atual
-      if (res.ensaio && res.estado === 'sem-ficha') return 'O ensaio está sem fichas. Crie uma em branco ou importe um arquivo no seletor de fichas.';
+      if (res.ensaio && res.estado === 'sem-ficha') return real() ? 'Você ainda não tem ficha neste navegador. Importe o arquivo da sua ficha (Importar…) ou crie uma em branco, no seletor de fichas.'
+        : 'O ensaio está sem fichas. Crie uma em branco ou importe um arquivo no seletor de fichas.';
       if (res.ensaio && res.estado === 'erro') return 'A ficha do ensaio não pôde ser lida (' + str(res.erro) + '). Exporte-a ou exclua-a no seletor de fichas.';
       if (res.estado === 'sem-ficha') return 'Não há ficha neste navegador. Crie ou importe uma na ficha atual (FICHA) e ela aparece aqui.';
       if (res.estado === 'erro') return 'A ficha deste navegador não pôde ser lida (' + str(res.erro) + (res.versao ? ' ' + str(res.versao) : '') + ').';

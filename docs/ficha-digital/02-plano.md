@@ -690,7 +690,7 @@ F1a–F1f correm em paralelo. F4b, F4c e a Mesa correm em paralelo depois da F4.
 | F4.4 | Drawer docked à direita que empurra o conteúdo, atrás da prévia. Trilho de 48 px com mini barras quando fechado. No Bazar não empurra até a F4b | no ar (`811a899`…`857194a`; spec `06-f4-drawer.md`) |
 | F4.5 | Abas reordenáveis no drawer e na página, ordem por navegador (`03 §9`) | no ar, na página e no drawer (`KhAbas`) |
 | F4.6 | UIs de escrita construídas e desligadas: seletor, ajuste (M2), commit/desfazer, KhLevar, export Bestiário com garantir | a fazer |
-| F4.7 | **Virada:** liga a migração real, a escrita dupla e o marcador `v3-dupla`, com a KF `versao:'3'` e o `bazar.js` aceitando `>= 2` no mesmo commit. **Só com aprovação explícita do Pedro** | a fazer |
+| F4.7 | **Virada:** liga a migração real, a escrita dupla e o marcador `v3-dupla`, com a KF `versao:'3'` e o `bazar.js` aceitando `>= 2` no mesmo commit. **Só com aprovação explícita do Pedro** | no ar (aprovada pelo Pedro em 2026-12-04). Como ficou: o Ensaio no armazém real, a ficha v2.1 só lida (vira a primeira ficha nova), a KF '3' como ponte do Bazar e a chave de recuo `KH_VIRADA = false`. A escrita dupla não foi ligada: os jogadores não tinham ficha na v2.1 (Pedro). Ver `CLAUDE.md` §5 |
 
 Entram na F4, vindos do log de técnicas (consertos do site):
 - `data-kf-*` nos blocos de Proficiência com Espadas e Marca do Duelo e nas linhas da tabela de Corrupção;

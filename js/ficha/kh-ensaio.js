@@ -106,10 +106,20 @@
       return { getItem: function (k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } } };
     }
 
+    // ---------------- a virada (F4.7, Pedro 2026-12-04) ----------------
+    // Ligada, a ficha nova é a dos jogadores: o mesmo armazém sobre o localStorage de verdade (as chaves reais,
+    // sem prefixo) e a ativa da aba no sessionStorage. Sem prévia, sem faixa e sem "Sair". A ficha v2.1
+    // (khalkaria_ficha) só é LIDA, uma vez, para nascer a primeira ficha (entrar); nunca é apagada.
+    // No navegador ela liga ao carregar (fim do arquivo); no node, só quem chama virada(ls).
+    var REAL = null;
+    function virada(ls) { REAL = ls ? { ls: ls } : null; return !!REAL; }
+    function real() { return !!REAL; }
+
     // ---------------- ligado ----------------
     function marcado(ss) { try { return !!ss && ss.getItem(CHAVE_LIGADO) === '1'; } catch (e) { return false; } }
     // a prévia ligada (a regra do KhPrevia.ativacao e do head-boot), sem gravar nada
     function previaAtiva(win) {
+      if (REAL) return true;
       if (!win || !KhPrevia) return false;
       var search = '';
       try { search = win.location ? str(win.location.search) : ''; } catch (e) { search = ''; }
@@ -117,6 +127,7 @@
     }
     // o ensaio está ligado nesta aba: a marca E a prévia (sem a prévia, nada do ensaio aparece)
     function ligado(win) {
+      if (REAL) return true;
       win = win || janela();
       if (!win) return false;
       return marcado(storage(win, 'sessionStorage')) && previaAtiva(win);
@@ -131,10 +142,11 @@
     var efeitosVistos = null;
     function lembraEfeitos(dados) { var ef = efeitosDe(dados); if (ef) efeitosVistos = ef; return ef; }
     function armazem(ss, opcoes) {
-      var a = prefixado(ss);
       var op = Object.assign({ acompanhar: function (antes, depois, partes) {
         return KhRegras.acompanharMaximos(antes, depois, { efeitos: efeitosVistos }, partes);
       } }, opcoes || {});
+      if (REAL) return KhEstado.armazem(REAL.ls, ss || null, op);
+      var a = prefixado(ss);
       return KhEstado.armazem(a, a, op);
     }
 
@@ -173,19 +185,20 @@
     // Escreve SÓ chaves com o prefixo e a marca; se falhar no meio, apaga o que escreveu.
     function entrar(ss, ls, op) {
       op = op || {};
-      if (!ss) return { ok: false, erro: 'storage' };
+      if (!ss && !REAL) return { ok: false, erro: 'storage' };
       var arm = armazem(ss, op);
       var tinha = arm.listar().length > 0;
       var out = { ok: true, criada: null, id: null, avisos: [], erroV2: null };
       if (!tinha) {
         var ini = fichaInicial(ls, op.dados, op.versao, op);
         var r = ini.ficha ? arm.importar(ini.ficha, opcoesMotor(op.dados, op.versao)) : arm.criar({});
-        if (!r.ok) { limpa(ss); return { ok: false, erro: r.erro, sugestao: r.sugestao }; }
+        if (!r.ok) { if (!REAL) limpa(ss); return { ok: false, erro: r.erro, sugestao: r.sugestao }; }
         out.criada = ini.ficha ? 'migrada' : 'branco';
         out.avisos = ini.avisos;
         out.erroV2 = ini.erro || null;
         out.id = r.id || (r.ids && r.ids[0]) || null;
       } else out.id = arm.ativa();
+      if (REAL) return out;   // na virada não há marca: a ficha é a de verdade
       try { ss.setItem(CHAVE_LIGADO, '1'); } catch (e) {
         if (!tinha) limpa(ss);
         return { ok: false, erro: ehQuota(e) ? 'quota' : 'storage' };
@@ -202,7 +215,7 @@
     }
     // "Sair do ensaio": SÓ as chaves com o prefixo e a marca (as que existem)
     function sair(ss) {
-      if (!ss) return { ok: true, apagadas: [] };
+      if (!ss || REAL) return { ok: true, apagadas: [] };   // na virada não se sai: nada é apagado
       var apagadas = limpa(ss);
       try {
         if (ss.getItem(CHAVE_LIGADO) != null) { ss.removeItem(CHAVE_LIGADO); apagadas.push(CHAVE_LIGADO); }
@@ -247,6 +260,10 @@
     // Quanto o ensaio ocupa (bytes: chave + valor, 2 por caractere, como o
     // KhEstado.uso) e quanto a aba toda ocupa do sessionStorage (a quota é dele).
     function uso(ss) {
+      if (REAL) {   // na virada: o que as fichas ocupam do localStorage (o KhEstado.uso)
+        var u = armazem(ss).uso();
+        return { bytes: u.bytes, total: u.bytes, limite: u.limite, fracao: u.fracao };
+      }
       var bytes = 0, total = 0, n = 0;
       try { n = ss ? ss.length : 0; } catch (e) { n = 0; }
       for (var i = 0; i < n; i++) {
@@ -263,7 +280,7 @@
     // "Exportar ensaio": o pacote fichas/1 com todas as fichas do ensaio
     function exportarEnsaio(ss) {
       var p = armazem(ss).exportarTodas();
-      p.nomeArquivo = NOME_PACOTE;
+      if (!REAL) p.nomeArquivo = NOME_PACOTE;
       return p;
     }
 
@@ -286,9 +303,12 @@
       prefixado: prefixado, soLeitura: soLeitura, marcado: marcado, previaAtiva: previaAtiva, ligado: ligado,
       armazem: armazem, indice: indice, opcoesMotor: opcoesMotor, fichaInicial: fichaInicial, avisosDaFicha: avisosDaFicha,
       entrar: entrar, sair: sair, calcular: calcular, uso: uso, exportarEnsaio: exportarEnsaio, emitir: emitir,
-      ehQuota: ehQuota };
+      ehQuota: ehQuota, virada: virada, real: real };
   })();
 
   if (emNode) { module.exports = KhEnsaio; return; }
   raiz.KhEnsaio = KhEnsaio;
+  // A VIRADA (F4.7): a ficha nova é a dos jogadores. Sem localStorage (bloqueado), fica o modo antigo.
+  // window.KH_VIRADA = false desliga (os testes do modo antigo e um eventual recuo rápido).
+  try { if (raiz.KH_VIRADA !== false && raiz.localStorage) KhEnsaio.virada(raiz.localStorage); } catch (e) { /* storage bloqueado */ }
 })(typeof window !== 'undefined' ? window : this);

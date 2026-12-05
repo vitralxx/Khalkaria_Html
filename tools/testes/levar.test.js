@@ -452,6 +452,7 @@ function janela(opc) {
   }
   class CustomEvent { constructor(t, o) { Object.assign(this, DOM.evento(t, { detail: o && o.detail })); } }
   const sb = {
+    KH_VIRADA: false,   // o Levar com a prévia e o Ensaio, de antes da virada (F4.7); a virada: virada.test.js
     document: doc, URL: URLx, Blob, CustomEvent, console,
     location: { search: '', pathname: opc.pagina ? '/pages/ficha.html' : '/pages/sistema.html', hash: '',
       replace(u) { sb.foi = u; }, reload() { sb.recarregou = (sb.recarregou || 0) + 1; } },

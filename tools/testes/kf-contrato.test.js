@@ -34,6 +34,7 @@ function pagina() {
     dispatchEvent(ev) { eventos.push({ tipo: ev.type, detail: JSON.parse(JSON.stringify(ev.detail)) }); return true; }
   };
   const sandbox = {
+    KH_VIRADA: false,   // o contrato da KF v2 (a ponte da virada, versao '3', está em virada.test.js)
     document, CustomEvent, URL, console,
     localStorage: { getItem: (k) => (st.has(k) ? st.get(k) : null), setItem: (k, v) => st.set(k, String(v)), removeItem: (k) => st.delete(k) },
     setTimeout: () => 0, clearTimeout() {}, requestAnimationFrame: (f) => f(),
@@ -66,9 +67,9 @@ test('KF existe antes do init e kf:pronta sai uma vez com {versao:"2"}', () => {
   assert.deepEqual(prontas[0].detail, { versao: '2' });
 });
 
-test('o Bazar reconhece a KF (bazar.js aceita só versao "2")', () => {
+test('o Bazar reconhece a KF (bazar.js aceita versao "2" e a ponte da virada, "3")', () => {
   const bz = fs.readFileSync(path.join(RAIZ, 'js', 'bazar.js'), 'utf8');
-  assert.match(bz, /function kf\(\) \{ var k = window\.KF; return k && k\.versao === '2' \? k : null; \}/);
+  assert.match(bz, /function kf\(\) \{ var k = window\.KF; return k && Number\(k\.versao\) >= 2 \? k : null; \}/);
   const { win } = pagina();
   ['adicionar', 'carga', 'catalogo', 'inventario', 'tenho'].forEach((m) => {
     assert.equal(typeof win.KF[m], 'function', 'KF.' + m + ' que o Bazar chama');

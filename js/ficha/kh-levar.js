@@ -73,6 +73,12 @@
     var ROTULO = 'data-ke-rotulo';        // o aria-label do build, guardado para a volta
     var NA_FICHA = 'data-ke-na-ficha';    // no card que já está na ficha do ensaio
     var ID_TOAST = 'ke-levar-toast';
+    // a virada (F4.7): a ficha do ensaio é a ficha de verdade; o texto do recado e das dicas acompanha
+    function naVirada(t) {
+      var E = raiz.KhEnsaio;
+      return E && typeof E.real === 'function' && E.real()
+        ? String(t).replace(/ficha do ensaio/g, 'sua ficha').replace(/O ensaio está sem ficha aberta/g, 'Você ainda não tem ficha aberta') : t;
+    }
     var MOSTRA = 6000;                    // ms do recado
     var ESPERA_MUTACAO = 120;             // ms: junta o redesenho do Bazar (filtros)
     var FORA = 'O ensaio não está ligado nesta aba: nada foi levado.';
@@ -812,11 +818,11 @@
           b.setAttribute(ROTULO, str(b.getAttribute('aria-label')));
         }
         var rot = str(b.getAttribute(ROTULO)) || PREFIXO_ROTULO + nome;
-        var novo = naFicha ? rot + ' (já está na ficha do ensaio)' : rot;
+        var novo = naFicha ? rot + naVirada(' (já está na ficha do ensaio)') : rot;
         if (b.getAttribute('aria-label') !== novo) b.setAttribute('aria-label', novo);
         var h = (naFicha ? SVG_FEITO : SVG_MAIS) + '<span class="ke-ent-txt">' + (naFicha ? 'Na ficha' : 'Levar') + '</span>';
         if (b._keHtml !== h) { b.innerHTML = h; b._keHtml = h; }
-        var dica = naFicha ? 'Já está na ficha do ensaio (tecla A)' : 'Levar para a ficha do ensaio (tecla A)';
+        var dica = naVirada(naFicha ? 'Já está na ficha do ensaio (tecla A)' : 'Levar para a ficha do ensaio (tecla A)');
         if (b.getAttribute('title') !== dica) b.setAttribute('title', dica);
         if (b.hidden) b.hidden = false;
       }
@@ -827,7 +833,7 @@
           if (a.hidden) a.hidden = false;
           if (a.getAttribute('draggable') !== 'true') a.setAttribute('draggable', 'true');
           if (a._keHtml !== SVG_ALCA) { a.innerHTML = SVG_ALCA; a._keHtml = SVG_ALCA; }
-          if (a.getAttribute('title') == null) a.setAttribute('title', 'Arraste para a ficha do ensaio');
+          if (a.getAttribute('title') == null) a.setAttribute('title', naVirada('Arraste para a ficha do ensaio'));
         }
         if (naFicha) { if (!c.hasAttribute(NA_FICHA)) c.setAttribute(NA_FICHA, ''); }
         else if (c.hasAttribute(NA_FICHA)) c.removeAttribute(NA_FICHA);
@@ -920,7 +926,7 @@
         var classe = r.ok === false || r.repetida ? 'ke-levar-aviso' : 'ke-levar-ok';
         toastEl.classList.remove('ke-levar-aviso', 'ke-levar-ok');
         toastEl.classList.add(classe);
-        toast.mostrar(r.aviso, { desfazer: !!(r.ok && r.mudou && r.desfazivel) });
+        toast.mostrar(naVirada(r.aviso), { desfazer: !!(r.ok && r.mudou && r.desfazivel) });
       }
       // o Desfazer do recado: só se o passo do topo ainda é o deste levar
       function desfazUltimo() {
@@ -1004,7 +1010,7 @@
       }
       if (T && typeof T.atalho === 'function') {
         ['a', 'A'].forEach(function (k) {
-          T.atalho(k, teclaA, { repetir: false, descricao: 'Levar o card focado para a ficha do ensaio' });
+          T.atalho(k, teclaA, { repetir: false, descricao: naVirada('Levar o card focado para a ficha do ensaio') });
         });
       }
       // ---- o arrasto: pela alça, a ref e o nome; do card inteiro (a v2.1), a ref junto

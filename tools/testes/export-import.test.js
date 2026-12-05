@@ -92,6 +92,7 @@ function pagina(storage, arquivoImport) {
     readAsText(f) { this.result = f.texto; this.onload && this.onload(); }
   }
   const sandbox = {
+    KH_VIRADA: false,   // a v2.1 de antes da virada (F4.7)
     document, localStorage: storage, CustomEvent, console, Blob, FileReader,
     URL: { createObjectURL: (b) => { baixados.push(JSON.parse(b.texto)); return 'blob:x'; }, revokeObjectURL() {} },
     setTimeout: () => 0, clearTimeout() {}, requestAnimationFrame: (f) => f(),

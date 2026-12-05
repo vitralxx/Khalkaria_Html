@@ -145,6 +145,8 @@
     var ESPERA_LARGAS = 50;   // ms: junta os avisos do ResizeObserver (redimensionar a janela)
     var RO = 'Prévia só leitura. Para editar, use a ficha atual (FICHA).';
     // o modo Ensaio (F4.6a, 07 §1): entrar, no aviso de só-leitura do cabeçalho
+    // a virada (F4.7): o KhEnsaio no armazém de verdade
+    function real() { var E = raiz.KhEnsaio; return !!(E && typeof E.real === 'function' && E.real()); }
     var ENSAIAR = 'Ensaiar edição';
     var DICA_ENSAIAR = 'Liga o modo Ensaio nesta aba: as fichas do ensaio ficam só nela e a sua ficha não muda';
     var DICA_ORDEM = 'Arraste para mudar a ordem das abas. Pelo teclado: Tab até a aba e Alt+← ou Alt+→';
@@ -251,6 +253,7 @@
     }
     function avisoEnsaio(c, aceita) {
       var nome = nomeArrasto(c);
+      if (real()) return aceita ? 'Solte para levar ' + nome + ' à sua ficha.' : nome + ' não vai para a ficha por arrasto: use o botão + Levar.';
       return aceita ? 'Solte para levar ' + nome + ' à ficha do ensaio (a sua ficha não muda).'
         : 'Ensaio: ' + nome + ' não vai para a ficha do ensaio por arrasto. Nada foi guardado, nem na sua ficha.';
     }
@@ -791,7 +794,7 @@
         if (ref && ref.tipo === 'item' && obj(v2) && v2._bazar && obj(v2.item)) { ref.item = v2.item; ref.nome = ref.nome || v2.item.nome; }
         var entrada = ref || (obj(v2) ? { v2: v2 } : null);
         if (!entrada || !levador) { mostraAviso(avisoEnsaio(c, false), MOSTRA_AVISO); return; }
-        mostraAviso('Levando ' + nomeArrasto(c) + ' para a ficha do ensaio…');
+        mostraAviso('Levando ' + nomeArrasto(c) + (real() ? ' para a sua ficha…' : ' para a ficha do ensaio…'));
         levador.levar(entrada).then(function (r) {
           mostraAviso(r && r.aviso ? r.aviso : 'Nada foi levado.', MOSTRA_AVISO);
         });

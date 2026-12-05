@@ -185,7 +185,7 @@
   }
   // A KF da ficha v2. Com um ficha.js antigo em cache, o catálogo segue
   // funcionando e tudo que depende do inventário fica desligado.
-  function kf() { var k = window.KF; return k && k.versao === '2' ? k : null; }
+  function kf() { var k = window.KF; return k && Number(k.versao) >= 2 ? k : null; }   // 3 = a ponte da virada (F4.7)
 
   function ondeAchar(nome) {
     var m = porNome[nome];

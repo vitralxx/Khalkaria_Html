@@ -5330,6 +5330,102 @@
   var SCHEMA_VERSION = '2.0';   // a string gravada nunca muda: a v3 usa outra chave
   var DESFAZER_MAX = 20;
 
+  // ---------------- a VIRADA (F4.7, Pedro 2026-12-04) ----------------
+  // A ficha nova (v3) é a dos jogadores. Com a virada, esta v2.1 não monta drawer nem decora as páginas: vira
+  // a PONTE do Bazar (o window.KF, versao '3') para a ficha ATIVA do armazém v3 (KhEnsaio.armazem, as chaves
+  // reais). A vista tem o inventário, os Sins, o nome e a Força total da ficha v3; cada mutação do KF grava o
+  // inventário de volta nela (o motor de mutação, o desfazer e o lote são os de sempre), e a mudança da ficha
+  // v3 (drawer, página, Levar, outra aba) recarrega a vista e avisa o Bazar (kf:mudou). A chave da v2.1
+  // (khalkaria_ficha) não é mais lida nem escrita aqui. Liga com a mesma condição do KhEnsaio: localStorage.
+  var V3 = (function () { try { return raiz.KH_VIRADA !== false && !!raiz.localStorage; } catch (e) { return false; } })();
+  var v3Visto = null;      // {id, raw}: a ficha v3 que a vista reflete (o eco da própria escrita não recarrega)
+  var emitindoV3 = false;  // o kh:ensaio que esta ponte emite não volta para ela
+  function ssV3() { try { return raiz.sessionStorage || null; } catch (e) { return null; } }
+  function armV3() { var E = raiz.KhEnsaio; return E && typeof E.armazem === 'function' ? E.armazem(ssV3()) : null; }
+  function forcaV3(f) {
+    try {
+      var n = raiz.KhRegras.avaliar(f, {}).nos['atributo.FOR.total'];
+      if (n && isFinite(n.valor)) return n.valor;
+    } catch (e) { /* sem motor: a base */ }
+    var b = f && f.atributos && f.atributos.base;
+    return b && isFinite(b.FOR) ? b.FOR : 10;
+  }
+  function vistaV3(f, id) {
+    var v = novaFicha();
+    v.v3id = id || null;
+    if (!f) return v;
+    v.rev = parseInt(f.rev, 10) || 0;
+    v.meta.nome = String((f.meta && f.meta.nome) || '');
+    v.atributos.for = forcaV3(f);
+    v.exportadoEm = String(f.exportadoEm || '');
+    var inv = f.inventario && typeof f.inventario === 'object' ? JSON.parse(JSON.stringify(f.inventario)) : {};
+    KhInv.COLUNAS.forEach(function (c) { if (!Array.isArray(inv[c])) inv[c] = []; });
+    inv.sins = parseInt(inv.sins, 10) || 0;
+    v.inventario = inv;
+    return v;
+  }
+  function rawV3(id) { return id ? lsGet(KhEstado.CHAVES.ficha + id) : null; }
+  // relê a ficha ativa do armazém; true se a vista mudou (aí o desfazer, que era de outro estado, zera)
+  function sincronizaV3() {
+    var a = armV3();
+    if (!a) return false;
+    var id = null;
+    try { id = a.ativa(); } catch (e) { id = null; }
+    var raw = rawV3(id);
+    if (v3Visto && v3Visto.id === id && v3Visto.raw === raw) return false;
+    v3Visto = { id: id, raw: raw };
+    var f = null;
+    try { f = id ? a.ler(id) : null; } catch (e) { f = null; }
+    ficha = vistaV3(f, id);
+    desfazerPilha = [];
+    emite(['tudo'], 'v3', 'sincroniza');
+    return true;
+  }
+  function emiteV3() {
+    var E = raiz.KhEnsaio;
+    if (!E || typeof E.emitir !== 'function') return;
+    emitindoV3 = true;
+    try { E.emitir(raiz, ['ficha']); } finally { emitindoV3 = false; }
+  }
+  // grava o inventário da vista na ficha v3 ativa; sem ficha, nasce a primeira (a do KhEnsaio.entrar)
+  function gravaV3(f) {
+    var a = armV3(), E = raiz.KhEnsaio;
+    if (!a || !E) { toast('A ficha nova não carregou: recarregue a página'); return false; }
+    var id = null;
+    try { id = a.ativa(); } catch (e) { id = null; }
+    if (!id) {
+      var r = E.entrar(ssV3(), raiz.localStorage, {});
+      id = r && r.ok ? (r.id || a.ativa()) : null;
+      if (!id) { toast('Não foi possível criar a ficha'); return false; }
+      emitindoV3 = true;
+      try { E.emitir(raiz, ['indice']); } finally { emitindoV3 = false; }
+    }
+    var atual = null;
+    try { atual = a.ler(id); } catch (e) { atual = null; }
+    if (!atual) { toast('A ficha ativa não pôde ser lida: nada foi salvo'); return false; }
+    atual.inventario = JSON.parse(JSON.stringify(f.inventario));
+    var g = a.gravar(atual);
+    if (!g || !g.ok) {
+      toast(g && g.erro === 'quota' ? 'Sem espaço no navegador: exporte as fichas' : 'Não foi possível salvar na ficha');
+      v3Visto = null;   // a vista volta a ser a do armazém na próxima leitura
+      return false;
+    }
+    f.v3id = id;
+    f.rev = atual.rev;
+    v3Visto = { id: id, raw: rawV3(id) };
+    emiteV3();
+    return true;
+  }
+  function abrirV3(secao) {
+    var D = raiz.KhFichaDrawer, d = D && typeof D.atual === 'function' ? D.atual() : null;
+    if (d && typeof d.abrir === 'function') {
+      d.abrir();
+      if (d.abas && typeof d.abas.seleciona === 'function' && (!secao || /invent|bazar|sins/.test(String(secao)))) d.abas.seleciona('bazar');
+      return;
+    }
+    location.href = ROOT + 'pages/ficha.html';
+  }
+
   // base do site relativo ao próprio ficha.js (…/js/ficha.js -> raiz).
   // currentScript é nulo em script inserido dinamicamente -> fallback por querySelector / global.
   var selfScript = document.currentScript || document.querySelector('script[src*="js/ficha.js"]');
@@ -5378,7 +5474,7 @@
     return x === undefined ? undefined : JSON.parse(JSON.stringify(x));
   }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function donoV3() { return lsGet(DONO_KEY) === 'v3'; }
+  function donoV3() { return !V3 && lsGet(DONO_KEY) === 'v3'; }
   function temPropria(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
 
   // ---------------- estado (ficha v2, spec §5.2) ----------------
@@ -5425,6 +5521,7 @@
   // Só aqui grava o backup (spec §5.6.1). A ficha migrada vai para o storage na
   // hora, com rev++, para que as outras abas adotem a v2. Em só-leitura, só lê.
   function load() {
+    if (V3) return vistaV3(null, null);   // a vista da ficha v3 vem do sincroniza (o KhEnsaio carrega depois)
     var raw = lsGet(LS_KEY);
     if (!raw) return novaFicha();
     var f;
@@ -5462,6 +5559,7 @@
 
   // ---------------- gravação e sincronia (spec §5.5) ----------------
   function grava(f) {
+    if (V3) return gravaV3(f);
     if (confereDono()) return false;   // a v3 é dona: esta aba não grava mais
     var s = JSON.stringify(f);
     try { localStorage.setItem(LS_KEY, s); ultimoGravado = s; return true; }
@@ -5502,6 +5600,7 @@
   // velhas que um ficha.js antigo recria). Digitar a mesma ficha em duas abas
   // dentro dos mesmos 200ms: vale a última escrita (aceito).
   function sincroniza() {
+    if (V3) return sincronizaV3();
     confereDono();
     var raw = lsGet(LS_KEY);
     if (!raw || raw === ultimoGravado) return false;
@@ -6486,6 +6585,12 @@
   }
   // KF.exportar(): grava exportadoEm (o rodapé do inventário lê) e baixa
   function exportJSON() {
+    if (V3) {   // a ficha v3 ativa, no export nativo (.khalkaria.json)
+      var a = armV3(), id = null, p = null;
+      try { id = a && a.ativa(); p = id ? a.exportar(id) : null; } catch (e) { p = null; }
+      if (p) baixar(p.nomeArquivo, p.dados); else toast('Não há ficha para exportar');
+      return;
+    }
     sincroniza();
     // só-leitura: baixa a v2 como está, sem carimbar exportadoEm (nada é gravado)
     if (somenteLeitura) { baixar((ficha.meta.nome || 'ficha').replace(/\s+/g,'_') + '.khalkaria.json', ficha); return; }
@@ -6591,6 +6696,7 @@
 
   // abre o drawer e expande a seção (antes do init, fica para o init)
   function abrir(secao) {
+    if (V3) { abrirV3(secao); return; }
     if (!body) { abrirPendente = secao || ''; return; }
     setOpen(true);
     var s = secao ? body.querySelector('.kf-sec[data-sec="' + secao + '"]') : null;
@@ -6602,6 +6708,14 @@
 
   // ---------------- init ----------------
   function init() {
+    if (V3) {   // a ponte: sem drawer nem decoração (a ficha nova cuida das páginas)
+      document.addEventListener((raiz.KhEnsaio && raiz.KhEnsaio.EVENTO) || 'kh:ensaio', function () {
+        if (!emitindoV3) sincronizaV3();
+      });
+      sincronizaV3();
+      verificaPendentes();
+      return;
+    }
     buildDrawer(); decorar();
     if (migrouAgora) { migrouAgora = false; toast(MSG_MIGRACAO, 8000); }
     if (somenteLeitura) toast(MSG_RO, 6000);
@@ -6626,6 +6740,10 @@
   // sincronia entre abas e páginas: storage não basta (bfcache precisa de pageshow)
   // storage: o marcador DONO_KEY (ou clear(), key null) troca o modo; LS_KEY adota
   window.addEventListener('storage', function (e) {
+    if (V3) {
+      if (e.key == null || e.key === KhEstado.CHAVES.indice || String(e.key).indexOf(KhEstado.CHAVES.ficha) === 0) sincronizaV3();
+      return;
+    }
     if (e.key === DONO_KEY || e.key == null) confereDono();
     if (e.key === LS_KEY) sincroniza();
   });
@@ -6642,7 +6760,7 @@
     return { sins: i.sins, bugigangas: i.bugigangas, equipamentos: i.equipamentos };
   }
   raiz.KF = Object.freeze({
-    versao: '2',
+    versao: V3 ? '3' : '2',
     inventario: function () { return clone(invDe()); },
     carga: function () { return cargaAtual(); },
     projetar: function (item, opts) { return KhInv.projetar(invDe(), ficha.atributos.for, doCatalogo(item), opts); },
@@ -6667,7 +6785,7 @@
     abrir: abrir,
     exportar: exportJSON
   });
-  try { document.dispatchEvent(new CustomEvent('kf:pronta', { detail: { versao: '2' } })); } catch (e) {}
+  try { document.dispatchEvent(new CustomEvent('kf:pronta', { detail: { versao: V3 ? '3' : '2' } })); } catch (e) {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -7239,6 +7357,8 @@
     // ---------------- ativação ----------------
     // search: location.search. {ativa, lembrar}: lembrar = gravar a chave da prévia
     function ativacao(search, ls) {
+      // a virada (F4.7): a ficha nova é a dos jogadores e aparece para todos, sem prévia
+      if (raiz && raiz.KhEnsaio && typeof raiz.KhEnsaio.real === 'function' && raiz.KhEnsaio.real()) return { ativa: true, lembrar: false };
       var m = /[?&]ficha=([^&#]*)/.exec(str(search));
       var pedida = !!m && decodeURIComponent(m[1]) === 'v3';
       if (pedida) return { ativa: true, lembrar: ler(ls, CHAVE) !== '1' };
@@ -7647,10 +7767,20 @@
       return { getItem: function (k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } } };
     }
 
+    // ---------------- a virada (F4.7, Pedro 2026-12-04) ----------------
+    // Ligada, a ficha nova é a dos jogadores: o mesmo armazém sobre o localStorage de verdade (as chaves reais,
+    // sem prefixo) e a ativa da aba no sessionStorage. Sem prévia, sem faixa e sem "Sair". A ficha v2.1
+    // (khalkaria_ficha) só é LIDA, uma vez, para nascer a primeira ficha (entrar); nunca é apagada.
+    // No navegador ela liga ao carregar (fim do arquivo); no node, só quem chama virada(ls).
+    var REAL = null;
+    function virada(ls) { REAL = ls ? { ls: ls } : null; return !!REAL; }
+    function real() { return !!REAL; }
+
     // ---------------- ligado ----------------
     function marcado(ss) { try { return !!ss && ss.getItem(CHAVE_LIGADO) === '1'; } catch (e) { return false; } }
     // a prévia ligada (a regra do KhPrevia.ativacao e do head-boot), sem gravar nada
     function previaAtiva(win) {
+      if (REAL) return true;
       if (!win || !KhPrevia) return false;
       var search = '';
       try { search = win.location ? str(win.location.search) : ''; } catch (e) { search = ''; }
@@ -7658,6 +7788,7 @@
     }
     // o ensaio está ligado nesta aba: a marca E a prévia (sem a prévia, nada do ensaio aparece)
     function ligado(win) {
+      if (REAL) return true;
       win = win || janela();
       if (!win) return false;
       return marcado(storage(win, 'sessionStorage')) && previaAtiva(win);
@@ -7672,10 +7803,11 @@
     var efeitosVistos = null;
     function lembraEfeitos(dados) { var ef = efeitosDe(dados); if (ef) efeitosVistos = ef; return ef; }
     function armazem(ss, opcoes) {
-      var a = prefixado(ss);
       var op = Object.assign({ acompanhar: function (antes, depois, partes) {
         return KhRegras.acompanharMaximos(antes, depois, { efeitos: efeitosVistos }, partes);
       } }, opcoes || {});
+      if (REAL) return KhEstado.armazem(REAL.ls, ss || null, op);
+      var a = prefixado(ss);
       return KhEstado.armazem(a, a, op);
     }
 
@@ -7714,19 +7846,20 @@
     // Escreve SÓ chaves com o prefixo e a marca; se falhar no meio, apaga o que escreveu.
     function entrar(ss, ls, op) {
       op = op || {};
-      if (!ss) return { ok: false, erro: 'storage' };
+      if (!ss && !REAL) return { ok: false, erro: 'storage' };
       var arm = armazem(ss, op);
       var tinha = arm.listar().length > 0;
       var out = { ok: true, criada: null, id: null, avisos: [], erroV2: null };
       if (!tinha) {
         var ini = fichaInicial(ls, op.dados, op.versao, op);
         var r = ini.ficha ? arm.importar(ini.ficha, opcoesMotor(op.dados, op.versao)) : arm.criar({});
-        if (!r.ok) { limpa(ss); return { ok: false, erro: r.erro, sugestao: r.sugestao }; }
+        if (!r.ok) { if (!REAL) limpa(ss); return { ok: false, erro: r.erro, sugestao: r.sugestao }; }
         out.criada = ini.ficha ? 'migrada' : 'branco';
         out.avisos = ini.avisos;
         out.erroV2 = ini.erro || null;
         out.id = r.id || (r.ids && r.ids[0]) || null;
       } else out.id = arm.ativa();
+      if (REAL) return out;   // na virada não há marca: a ficha é a de verdade
       try { ss.setItem(CHAVE_LIGADO, '1'); } catch (e) {
         if (!tinha) limpa(ss);
         return { ok: false, erro: ehQuota(e) ? 'quota' : 'storage' };
@@ -7743,7 +7876,7 @@
     }
     // "Sair do ensaio": SÓ as chaves com o prefixo e a marca (as que existem)
     function sair(ss) {
-      if (!ss) return { ok: true, apagadas: [] };
+      if (!ss || REAL) return { ok: true, apagadas: [] };   // na virada não se sai: nada é apagado
       var apagadas = limpa(ss);
       try {
         if (ss.getItem(CHAVE_LIGADO) != null) { ss.removeItem(CHAVE_LIGADO); apagadas.push(CHAVE_LIGADO); }
@@ -7788,6 +7921,10 @@
     // Quanto o ensaio ocupa (bytes: chave + valor, 2 por caractere, como o
     // KhEstado.uso) e quanto a aba toda ocupa do sessionStorage (a quota é dele).
     function uso(ss) {
+      if (REAL) {   // na virada: o que as fichas ocupam do localStorage (o KhEstado.uso)
+        var u = armazem(ss).uso();
+        return { bytes: u.bytes, total: u.bytes, limite: u.limite, fracao: u.fracao };
+      }
       var bytes = 0, total = 0, n = 0;
       try { n = ss ? ss.length : 0; } catch (e) { n = 0; }
       for (var i = 0; i < n; i++) {
@@ -7804,7 +7941,7 @@
     // "Exportar ensaio": o pacote fichas/1 com todas as fichas do ensaio
     function exportarEnsaio(ss) {
       var p = armazem(ss).exportarTodas();
-      p.nomeArquivo = NOME_PACOTE;
+      if (!REAL) p.nomeArquivo = NOME_PACOTE;
       return p;
     }
 
@@ -7827,11 +7964,14 @@
       prefixado: prefixado, soLeitura: soLeitura, marcado: marcado, previaAtiva: previaAtiva, ligado: ligado,
       armazem: armazem, indice: indice, opcoesMotor: opcoesMotor, fichaInicial: fichaInicial, avisosDaFicha: avisosDaFicha,
       entrar: entrar, sair: sair, calcular: calcular, uso: uso, exportarEnsaio: exportarEnsaio, emitir: emitir,
-      ehQuota: ehQuota };
+      ehQuota: ehQuota, virada: virada, real: real };
   })();
 
   if (emNode) { module.exports = KhEnsaio; return; }
   raiz.KhEnsaio = KhEnsaio;
+  // A VIRADA (F4.7): a ficha nova é a dos jogadores. Sem localStorage (bloqueado), fica o modo antigo.
+  // window.KH_VIRADA = false desliga (os testes do modo antigo e um eventual recuo rápido).
+  try { if (raiz.KH_VIRADA !== false && raiz.localStorage) KhEnsaio.virada(raiz.localStorage); } catch (e) { /* storage bloqueado */ }
 })(typeof window !== 'undefined' ? window : this);
 
 // ==== js/ficha/kh-edicao.js ====
@@ -8867,8 +9007,8 @@
         var excluir = d.acao === 'excluir';
         var arqs = arquivosTxt(d.arquivos);
         var h = '<div class="ke-dialogo ke-dialogo-perigo" role="group" aria-labelledby="' + tit + '">' +
-          '<p class="ke-dialogo-tit" id="' + tit + '">' + esc(excluir ? 'Excluir "' + str(d.nome) + '" do ensaio' : 'Atualizar com o arquivo importado') + '</p>';
-        if (!excluir) h += '<p>' + esc('Atualizar substitui ' + plural(lista(d.arquivos).length, 'a ficha', 'as fichas') + ' do ensaio com o mesmo id (' + str(d.nome) + ').') + '</p>';
+          '<p class="ke-dialogo-tit" id="' + tit + '">' + esc(excluir ? 'Excluir "' + str(d.nome) + '"' + (real() ? '' : ' do ensaio') : 'Atualizar com o arquivo importado') + '</p>';
+        if (!excluir) h += '<p>' + esc('Atualizar substitui ' + plural(lista(d.arquivos).length, 'a ficha', 'as fichas') + (real() ? '' : ' do ensaio') + ' com o mesmo id (' + str(d.nome) + ').') + '</p>';
         if (d.passo !== 'confirmar') {
           h += '<p>' + esc('Passo 1 de 2: baixe o export ' + plural(lista(d.arquivos).length, 'desta ficha', 'destas fichas') + ' (' + arqs + '). ' +
             'É o único jeito de recuperar o que ' + (excluir ? 'for apagado' : 'for substituído') + '.') + '</p>' +
@@ -8887,8 +9027,8 @@
         var n = lista(d.conflitos).length;
         return '<div class="ke-dialogo" role="group" aria-labelledby="' + tit + '">' +
           '<p class="ke-dialogo-tit" id="' + tit + '">' + esc(plural(n, 'Ficha repetida', 'Fichas repetidas')) + ' no arquivo</p>' +
-          '<p>' + esc('O arquivo traz ' + str(d.nome) + ', ' + plural(n, 'que já está', 'que já estão') + ' no ensaio (o mesmo id). ' +
-            'Atualizar substitui a do ensaio (com o export dela antes); importar como cópia cria outra, com id novo.') + '</p>' +
+          '<p>' + esc('O arquivo traz ' + str(d.nome) + ', ' + plural(n, 'que já está', 'que já estão') + (real() ? ' entre as suas fichas' : ' no ensaio') + ' (o mesmo id). ' +
+            'Atualizar substitui a ' + (real() ? 'que você tem' : 'do ensaio') + ' (com o export dela antes); importar como cópia cria outra, com id novo.') + '</p>' +
           '<div class="ke-dialogo-acoes">' + botao('atualizar', 'Atualizar…', { forte: true }) + ' ' + botao('copia', 'Importar como cópia') + ' ' +
             botao('cancelar', 'Cancelar') + '</div></div>';
       }
@@ -8909,25 +9049,27 @@
       var fichas = lista(est.fichas), tem = fichas.length > 0;
       var ativa = fichas.some(function (x) { return x.id === est.ativa; }) ? est.ativa : null;
       var u = obj(est.uso) ? est.uso : null;
+      var de = real() ? '' : ' do ensaio';   // a virada (F4.7): as fichas são as de verdade
       var h = '<div class="ke-seletor" data-ke-densidade="' + (o.densidade === 'compacta' ? 'compacta' : 'pagina') + '" role="group" aria-labelledby="' + P + '-ke-titulo">' +
-        '<p class="ke-titulo" id="' + P + '-ke-titulo">Fichas do ensaio <span class="ke-n">(' + fichas.length + ')</span></p>' +
+        '<p class="ke-titulo" id="' + P + '-ke-titulo">' + (real() ? 'Suas fichas' : 'Fichas do ensaio') + ' <span class="ke-n">(' + fichas.length + ')</span></p>' +
         '<div class="ke-linha"><label class="ke-rot" for="' + P + '-ke-lista">Ficha</label>' +
         '<select class="ke-lista" id="' + P + '-ke-lista" data-ke-campo="trocar"' + (tem ? '' : ' disabled') + '>' +
         (tem ? fichas.map(function (x) {
           return '<option value="' + esc(x.id) + '"' + (x.id === ativa ? ' selected' : '') + '>' + esc(rotuloFicha(x)) + '</option>';
-        }).join('') : '<option selected>Nenhuma ficha no ensaio</option>') + '</select></div>' +
-        '<div class="ke-acoes" role="group" aria-label="Ações das fichas do ensaio">' +
+        }).join('') : '<option selected>' + (real() ? 'Nenhuma ficha ainda' : 'Nenhuma ficha no ensaio') + '</option>') + '</select></div>' +
+        '<div class="ke-acoes" role="group" aria-label="Ações das fichas' + de + '">' +
           botao('criar', 'Criar em branco') + botao('duplicar', 'Duplicar', { desligado: !ativa }) +
           botao('excluir', 'Excluir…', { desligado: !ativa }) +
           botao('exportar', 'Exportar esta', { desligado: !ativa, titulo: 'Baixa a ficha aberta (.khalkaria.json)' }) +
-          botao('exportar-todas', 'Exportar todas', { desligado: !tem, titulo: 'Baixa todas as fichas do ensaio (' + PACOTE + ')' }) +
+          botao('exportar-todas', 'Exportar todas', { desligado: !tem, titulo: 'Baixa todas as fichas' + de + ' (' + PACOTE + ')' }) +
           botao('importar', 'Importar…', { titulo: 'Uma ficha (.khalkaria.json) ou um pacote de fichas' }) +
           '<input type="file" class="ke-arquivo" data-ke-campo="arquivo" accept=".json,application/json" hidden tabindex="-1" aria-hidden="true">' +
         '</div>';
       if (u) {
-        var aba = 'a aba usa ' + fmtBytes(u.total) + ' de ~' + fmtBytes(u.limite) + ' (' + fmtPc(u.fracao) + ')';
-        h += '<p class="ke-uso" data-ke-uso="' + Math.round(Number(u.bytes) || 0) + '" title="' + esc('Espaço do ensaio: ' + fmtBytes(u.bytes) + '; ' + aba) + '">' +
-          'Espaço do ensaio: ' + esc(fmtBytes(u.bytes)) + '<span class="ke-uso-aba"> · ' + esc(aba) + '</span></p>';
+        var aba = (real() ? 'o navegador guarda até ~' + fmtBytes(u.limite) : 'a aba usa ' + fmtBytes(u.total) + ' de ~' + fmtBytes(u.limite)) + ' (' + fmtPc(u.fracao) + ')';
+        var rot = real() ? 'Espaço das fichas: ' : 'Espaço do ensaio: ';
+        h += '<p class="ke-uso" data-ke-uso="' + Math.round(Number(u.bytes) || 0) + '" title="' + esc(rot + fmtBytes(u.bytes) + '; ' + aba) + '">' +
+          rot + esc(fmtBytes(u.bytes)) + '<span class="ke-uso-aba"> · ' + esc(aba) + '</span></p>';
       }
       h += htmlDialogo(est.dialogo, P, est.nome);
       var m = obj(est.msg) ? est.msg : null;
@@ -8948,6 +9090,9 @@
       return h + '</div><p class="ke-faixa-msg' + (m && m.tipo === 'aviso' ? ' ke-msg-aviso' : '') + '" role="status" aria-live="polite">' +
         (m ? esc(m.texto) : '') + '</p>';
     }
+
+    // a virada (F4.7): o KhEnsaio no armazém de verdade (sem ensaio, sem faixa)
+    function real() { return !!(KhEnsaio && typeof KhEnsaio.real === 'function' && KhEnsaio.real()); }
 
     // ---------------- navegador: apoio ----------------
     // a raiz do site e o ?v= do js/ficha.js (o mesmo que o drawer usa para o CSS dele)
@@ -9042,6 +9187,7 @@
         return p && typeof p.then === 'function' ? p.then(function (m) { return obj(m) ? m : {}; }, function () { return {}; }) : Promise.resolve(obj(p) ? p : {});
       }
       function arm() { return KhEnsaio.armazem(ss); }
+      function temV2() { try { return !!(ls && ls.getItem('khalkaria_ficha')); } catch (e) { return false; } }
       function ligado() { return KhEnsaio.ligado(win); }
       function estado() {
         var a = arm();
@@ -9255,18 +9401,20 @@
       // ligado (a página veio do bfcache com o botão à vista, ligado por outra
       // página da aba): não cria nada, só avisa a página, que se acerta.
       function entrar() {
-        if (ligado()) {
+        if (ligado() && (!real() || arm().listar().length)) {
           KhEnsaio.emitir(win, ['ligado', 'indice', 'ficha']);
           desenha('.ke-lista');
           return Promise.resolve({ ok: true, criada: null });
         }
-        if (!ss) { st.msg = aviso(SEM_STORAGE); desenha(); return Promise.resolve({ ok: false, erro: 'storage' }); }
-        st.msg = ok('Preparando o ensaio…');
+        if (!ss && !real()) { st.msg = aviso(SEM_STORAGE); desenha(); return Promise.resolve({ ok: false, erro: 'storage' }); }
+        st.msg = ok(real() ? 'Preparando a sua ficha…' : 'Preparando o ensaio…');
         desenha();
         return motor().then(function (m) {
           var r = KhEnsaio.entrar(ss, ls, { dados: m.dados, versao: m.versao });
           if (!r.ok) { st.msg = aviso(r.erro === 'storage' ? SEM_STORAGE : textoErro(r)); desenha(); return r; }
-          st.msg = ok(r.criada === 'migrada' ? 'Ensaio ligado: a ficha do ensaio é uma cópia da sua ficha atual, migrada em memória.'
+          if (real()) st.msg = ok(r.criada === 'migrada' ? 'A sua ficha antiga deste navegador virou a ficha nova (a antiga continua guardada).'
+            : 'Ficha em branco criada. Para usar a sua, use Importar….');
+          else st.msg = ok(r.criada === 'migrada' ? 'Ensaio ligado: a ficha do ensaio é uma cópia da sua ficha atual, migrada em memória.'
             : r.criada === 'branco' ? 'Ensaio ligado com uma ficha em branco (' + (r.erroV2 ? 'a ficha atual não pôde ser lida' : 'não há ficha atual neste navegador') + ').'
               : 'Ensaio ligado.');
           KhEnsaio.emitir(win, ['ligado', 'indice', 'ficha']);
@@ -9276,6 +9424,10 @@
       }
 
       desenha();
+      // a virada: sem ficha nova e com a ficha antiga (v2.1) neste navegador, ela vira a primeira ficha nova.
+      // Sem a antiga, o seletor mostra "Criar em branco" e "Importar…" (o jogador importa a dele sem sobrar
+      // uma ficha vazia; o Bazar cria a ficha no primeiro item, se for o caso).
+      if (real() && !arm().listar().length && temV2()) entrar();
       return { desenha: desenha, entrar: entrar, ligado: ligado, importar: importa,
         acao: function (nome) { if (typeof acoes[nome] === 'function') acoes[nome](); },
         estado: function () { return JSON.parse(JSON.stringify(st)); } };
@@ -9305,9 +9457,15 @@
         if (x && typeof x.focus === 'function') { try { x.focus({ preventScroll: true }); } catch (e) { x.focus(); } }
       }
       function sincroniza() {
-        if (!KhEnsaio.ligado(win)) {
+        if (!KhEnsaio.ligado(win) || real()) {
           tira(el);
           el = null; st.sair = false; st.msg = null;
+          if (real()) {   // a virada: o CSS e o escopo do seletor e do Levar ficam; a faixa (e o pé reservado) não
+            poeCss(win);
+            if (!html.hasAttribute(ATRIBUTO)) html.setAttribute(ATRIBUTO, '');
+            if (!html.hasAttribute('data-virada')) html.setAttribute('data-virada', '');
+            return false;
+          }
           if (html.hasAttribute(ATRIBUTO)) html.removeAttribute(ATRIBUTO);
           return false;
         }
@@ -9554,10 +9712,13 @@
     function tokens(cat) { return str(cat).split(',').map(function (t) { return t.trim(); }).filter(Boolean); }
     function rarDe(r) { var n = norm(r); return RARIDADES.filter(function (p) { return norm(p[0]) === n; })[0] || null; }
 
+    // a virada (F4.7): o KhEnsaio no armazém de verdade
+    function real() { var E = raiz.KhEnsaio; return !!(E && typeof E.real === 'function' && E.real()); }
     function mensagemEstado(res) {
       if (!res) return '';
       // o Ensaio (F4.6a, KhEnsaio.calcular): a ficha é a do seletor de fichas, não a ficha atual
-      if (res.ensaio && res.estado === 'sem-ficha') return 'O ensaio está sem fichas. Crie uma em branco ou importe um arquivo no seletor de fichas.';
+      if (res.ensaio && res.estado === 'sem-ficha') return real() ? 'Você ainda não tem ficha neste navegador. Importe o arquivo da sua ficha (Importar…) ou crie uma em branco, no seletor de fichas.'
+        : 'O ensaio está sem fichas. Crie uma em branco ou importe um arquivo no seletor de fichas.';
       if (res.ensaio && res.estado === 'erro') return 'A ficha do ensaio não pôde ser lida (' + str(res.erro) + '). Exporte-a ou exclua-a no seletor de fichas.';
       if (res.estado === 'sem-ficha') return 'Não há ficha neste navegador. Crie ou importe uma na ficha atual (FICHA) e ela aparece aqui.';
       if (res.estado === 'erro') return 'A ficha deste navegador não pôde ser lida (' + str(res.erro) + (res.versao ? ' ' + str(res.versao) : '') + ').';
@@ -11478,6 +11639,12 @@
     var ROTULO = 'data-ke-rotulo';        // o aria-label do build, guardado para a volta
     var NA_FICHA = 'data-ke-na-ficha';    // no card que já está na ficha do ensaio
     var ID_TOAST = 'ke-levar-toast';
+    // a virada (F4.7): a ficha do ensaio é a ficha de verdade; o texto do recado e das dicas acompanha
+    function naVirada(t) {
+      var E = raiz.KhEnsaio;
+      return E && typeof E.real === 'function' && E.real()
+        ? String(t).replace(/ficha do ensaio/g, 'sua ficha').replace(/O ensaio está sem ficha aberta/g, 'Você ainda não tem ficha aberta') : t;
+    }
     var MOSTRA = 6000;                    // ms do recado
     var ESPERA_MUTACAO = 120;             // ms: junta o redesenho do Bazar (filtros)
     var FORA = 'O ensaio não está ligado nesta aba: nada foi levado.';
@@ -12217,11 +12384,11 @@
           b.setAttribute(ROTULO, str(b.getAttribute('aria-label')));
         }
         var rot = str(b.getAttribute(ROTULO)) || PREFIXO_ROTULO + nome;
-        var novo = naFicha ? rot + ' (já está na ficha do ensaio)' : rot;
+        var novo = naFicha ? rot + naVirada(' (já está na ficha do ensaio)') : rot;
         if (b.getAttribute('aria-label') !== novo) b.setAttribute('aria-label', novo);
         var h = (naFicha ? SVG_FEITO : SVG_MAIS) + '<span class="ke-ent-txt">' + (naFicha ? 'Na ficha' : 'Levar') + '</span>';
         if (b._keHtml !== h) { b.innerHTML = h; b._keHtml = h; }
-        var dica = naFicha ? 'Já está na ficha do ensaio (tecla A)' : 'Levar para a ficha do ensaio (tecla A)';
+        var dica = naVirada(naFicha ? 'Já está na ficha do ensaio (tecla A)' : 'Levar para a ficha do ensaio (tecla A)');
         if (b.getAttribute('title') !== dica) b.setAttribute('title', dica);
         if (b.hidden) b.hidden = false;
       }
@@ -12232,7 +12399,7 @@
           if (a.hidden) a.hidden = false;
           if (a.getAttribute('draggable') !== 'true') a.setAttribute('draggable', 'true');
           if (a._keHtml !== SVG_ALCA) { a.innerHTML = SVG_ALCA; a._keHtml = SVG_ALCA; }
-          if (a.getAttribute('title') == null) a.setAttribute('title', 'Arraste para a ficha do ensaio');
+          if (a.getAttribute('title') == null) a.setAttribute('title', naVirada('Arraste para a ficha do ensaio'));
         }
         if (naFicha) { if (!c.hasAttribute(NA_FICHA)) c.setAttribute(NA_FICHA, ''); }
         else if (c.hasAttribute(NA_FICHA)) c.removeAttribute(NA_FICHA);
@@ -12325,7 +12492,7 @@
         var classe = r.ok === false || r.repetida ? 'ke-levar-aviso' : 'ke-levar-ok';
         toastEl.classList.remove('ke-levar-aviso', 'ke-levar-ok');
         toastEl.classList.add(classe);
-        toast.mostrar(r.aviso, { desfazer: !!(r.ok && r.mudou && r.desfazivel) });
+        toast.mostrar(naVirada(r.aviso), { desfazer: !!(r.ok && r.mudou && r.desfazivel) });
       }
       // o Desfazer do recado: só se o passo do topo ainda é o deste levar
       function desfazUltimo() {
@@ -12409,7 +12576,7 @@
       }
       if (T && typeof T.atalho === 'function') {
         ['a', 'A'].forEach(function (k) {
-          T.atalho(k, teclaA, { repetir: false, descricao: 'Levar o card focado para a ficha do ensaio' });
+          T.atalho(k, teclaA, { repetir: false, descricao: naVirada('Levar o card focado para a ficha do ensaio') });
         });
       }
       // ---- o arrasto: pela alça, a ref e o nome; do card inteiro (a v2.1), a ref junto
@@ -12676,6 +12843,8 @@
     var ESPERA_LARGAS = 50;   // ms: junta os avisos do ResizeObserver (redimensionar a janela)
     var RO = 'Prévia só leitura. Para editar, use a ficha atual (FICHA).';
     // o modo Ensaio (F4.6a, 07 §1): entrar, no aviso de só-leitura do cabeçalho
+    // a virada (F4.7): o KhEnsaio no armazém de verdade
+    function real() { var E = raiz.KhEnsaio; return !!(E && typeof E.real === 'function' && E.real()); }
     var ENSAIAR = 'Ensaiar edição';
     var DICA_ENSAIAR = 'Liga o modo Ensaio nesta aba: as fichas do ensaio ficam só nela e a sua ficha não muda';
     var DICA_ORDEM = 'Arraste para mudar a ordem das abas. Pelo teclado: Tab até a aba e Alt+← ou Alt+→';
@@ -12782,6 +12951,7 @@
     }
     function avisoEnsaio(c, aceita) {
       var nome = nomeArrasto(c);
+      if (real()) return aceita ? 'Solte para levar ' + nome + ' à sua ficha.' : nome + ' não vai para a ficha por arrasto: use o botão + Levar.';
       return aceita ? 'Solte para levar ' + nome + ' à ficha do ensaio (a sua ficha não muda).'
         : 'Ensaio: ' + nome + ' não vai para a ficha do ensaio por arrasto. Nada foi guardado, nem na sua ficha.';
     }
@@ -13322,7 +13492,7 @@
         if (ref && ref.tipo === 'item' && obj(v2) && v2._bazar && obj(v2.item)) { ref.item = v2.item; ref.nome = ref.nome || v2.item.nome; }
         var entrada = ref || (obj(v2) ? { v2: v2 } : null);
         if (!entrada || !levador) { mostraAviso(avisoEnsaio(c, false), MOSTRA_AVISO); return; }
-        mostraAviso('Levando ' + nomeArrasto(c) + ' para a ficha do ensaio…');
+        mostraAviso('Levando ' + nomeArrasto(c) + (real() ? ' para a sua ficha…' : ' para a ficha do ensaio…'));
         levador.levar(entrada).then(function (r) {
           mostraAviso(r && r.aviso ? r.aviso : 'Nada foi levado.', MOSTRA_AVISO);
         });

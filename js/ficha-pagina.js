@@ -124,6 +124,8 @@
 
     // ---------------- ativação (a mesma regra do partials/head-boot.html) ----------------
     function ativa(search, ls) {
+      // a virada (F4.7): a ficha nova é a dos jogadores, sem prévia
+      if (KhEnsaio && typeof KhEnsaio.real === 'function' && KhEnsaio.real()) return true;
       try { if (ls && ls.getItem(CHAVE_PREVIA) === '1') return true; } catch (e) { /* storage bloqueado: vale a URL */ }
       try {
         var m = /[?&]ficha=([^&#]*)/.exec(str(search));

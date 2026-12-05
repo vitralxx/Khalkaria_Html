@@ -140,6 +140,13 @@ Ficha de personagem jogável no site, com drag-and-drop de conteúdo das página
 
 Prioridade é **funcionar**, não elegância. Replicar a estrutura, não a arte. Os campos das 5 páginas (fotos do A4 enviadas pelo Pedro em 2026-09-26) estão transcritos em `docs/ficha-digital/03-respostas-pedro.md` §4. **Plano em curso:** `docs/ficha-digital/02-plano.md` (ficha como hub, fases F0–F7) + as respostas do Pedro no `03`. Todo campo da ficha é editável à mão, inclusive os calculados. Regra que o contrato do balanceamento não fecha é perguntada a ele, não assumida.
 
+**Virada feita (F4.7, Pedro 2026-12-04, no ar em 2026-12-05).** A ficha nova (v3) é a dos jogadores, sem prévia:
+- o `KhEnsaio` liga a virada ao carregar (`KhEnsaio.virada(localStorage)`): o mesmo armazém do Ensaio, nas chaves reais (`khalkaria_fichas_v3`, `khalkaria_ficha_v3:<id>`), sem faixa e sem "Sair";
+- a ficha v2.1 (`khalkaria_ficha`) só é lida, uma vez, para virar a primeira ficha nova; nunca é apagada. Sem ela, o seletor oferece Criar e Importar;
+- o `ficha-v2.js` não monta mais o drawer antigo: vira a **ponte do Bazar** (`window.KF`, `versao '3'`) para a ficha ativa v3. O `bazar.js` aceita `versao >= 2`;
+- `window.KH_VIRADA = false` (antes do `ficha.js` e do boot do `<head>`) volta ao modo antigo. Os testes do modo antigo usam essa chave; os da virada estão em `tools/testes/virada.test.js`;
+- a escrita dupla para a v2.1 (projeção) **não** foi ligada: os jogadores não tinham ficha na v2.1 (Pedro).
+
 ---
 
 ## 6. Método de verificação (crítico)

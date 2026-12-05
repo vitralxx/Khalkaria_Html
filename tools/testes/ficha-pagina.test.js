@@ -735,6 +735,7 @@ function pagina(opcoes) {
   });
   const sessao = new Map(Object.entries(opcoes.ss || {}));
   const sandbox = {
+    KH_VIRADA: false,   // a página com a prévia, de antes da virada (F4.7)
     document, CustomEvent, URL, console, location: { search: opcoes.search || '' },
     localStorage: loja(st, escritas), sessionStorage: loja(sessao, escritasSessao),
     setTimeout: opcoes.setTimeout || (() => 0), clearTimeout() {}, requestAnimationFrame: (f) => f(),

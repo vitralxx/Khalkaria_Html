@@ -63,6 +63,8 @@
     // ---------------- ativação ----------------
     // search: location.search. {ativa, lembrar}: lembrar = gravar a chave da prévia
     function ativacao(search, ls) {
+      // a virada (F4.7): a ficha nova é a dos jogadores e aparece para todos, sem prévia
+      if (raiz && raiz.KhEnsaio && typeof raiz.KhEnsaio.real === 'function' && raiz.KhEnsaio.real()) return { ativa: true, lembrar: false };
       var m = /[?&]ficha=([^&#]*)/.exec(str(search));
       var pedida = !!m && decodeURIComponent(m[1]) === 'v3';
       if (pedida) return { ativa: true, lembrar: ler(ls, CHAVE) !== '1' };

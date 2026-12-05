@@ -82,6 +82,7 @@ function pagina(storage, opcoes) {
   class Blob { constructor(partes) { this.texto = partes.join(''); } }
   class FileReader { readAsText(f) { this.result = f.texto; this.onload && this.onload(); } }
   const sandbox = {
+    KH_VIRADA: false,   // a v2.1 REAL de antes da virada (F4.7): a escrita dupla e a guarda
     document, localStorage: storage, CustomEvent, console, Blob, FileReader,
     URL: { createObjectURL: (b) => { baixados.push(JSON.parse(b.texto)); return 'blob:x'; }, revokeObjectURL() {} },
     setTimeout: (f) => { const id = proxTimer++; timers.set(id, f); return id; },

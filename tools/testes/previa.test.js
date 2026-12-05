@@ -297,6 +297,7 @@ test('navegador (vm, artefato js/ficha.js): sem ativação a prévia não toca e
       dispatchEvent() { return true; }
     };
     const sandbox = {
+      KH_VIRADA: false,   // a prévia de antes da virada (F4.7)
       document, CustomEvent, URL, console, location: { search },
       localStorage: { getItem: (k) => (st.has(k) ? st.get(k) : null), setItem: (k, v) => { escritas.push(k); st.set(k, String(v)); },
         removeItem: (k) => { escritas.push('-' + k); st.delete(k); } },
