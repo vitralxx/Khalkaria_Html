@@ -147,6 +147,8 @@ Prioridade é **funcionar**, não elegância. Replicar a estrutura, não a arte.
 - `window.KH_VIRADA = false` (antes do `ficha.js` e do boot do `<head>`) volta ao modo antigo. Os testes do modo antigo usam essa chave; os da virada estão em `tools/testes/virada.test.js`;
 - a escrita dupla para a v2.1 (projeção) **não** foi ligada: os jogadores não tinham ficha na v2.1 (Pedro).
 
+**Ids renomeados no sync de 2026-12-05** (o id segue o nome, regra do validar [10]; ninguém tinha ficha salva com os antigos): `artilheiro-balas-de-ferro`→`artilheiro-fragmentacao`, `artilheiro-olho-do-atirador`→`artilheiro-intuicao-do-atirador`, `batedor-colecao-de-ultimos-suspiros`→`batedor-cruel`, `batedor-senhor-das-linhas`→`batedor-senhor-das-rotas`, `brutalista-plano-do-general`→`brutalista-transtorno-obsessivo-compulsivo`, `espadachim-leitura-de-batalha`→`espadachim-adrenalina`, `espadachim-limiar-da-morte`→`espadachim-esperanca`, `espadachim-x1`→`espadachim-duelo-ate-a-morte`, `batedor-ramo-do-trambiqueiro`→`batedor-ramo-do-pecador`, `batedor-ramo-do-sem-nome`→`batedor-ramo-do-ladrao`, `origem-artesao-a-forja`→`origem-artesao-artesanato`. O contrato do balanceamento ainda cita alguns antigos (o gerador avisa).
+
 ---
 
 ## 6. Método de verificação (crítico)
