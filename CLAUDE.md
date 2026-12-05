@@ -195,7 +195,7 @@ Sistema → Magias → Condições → Limiar → 7 Classes → 7 Raças → Ori
 ## 9. Notas operacionais
 
 - **Notion:** `notion-fetch` por UUID é mais confiável que por URL. Contar linhas direto do conteúdo — blocos de resumo ficam desatualizados (ex.: "Raras: 60" quando o catálogo tem 59).
-- **Imagens:** URLs S3 do Notion expiram em ~1h e o sandbox bloqueia download. **Nunca tentar baixar** — o Pedro substitui `images/*.png` manualmente.
+- **Imagens:** desde 2026-12-05 (pedido do Pedro) dá para baixar: `notion-get-file-download-urls` com a referência `notion-file-block://…` do snapshot devolve uma URL S3 que vale 5 min; `curl` na hora e salvar em `images/<nome>.png` (banner de classe: 2000×1100). O build gera o `.webp`. Imagem do Teurgo e das raças só quando o Pedro pedir.
 - **O Limiar:** **168 cartas** (sincronizado com o Notion em 2026-09-22). Catálogo 127 = Universais **8** + FOR/DES/CON/INT/SAB 12 cada (60) + **Raras 59**. Abismo = 18 Dores + 23 Benefícios. Página Notion viva `3a66e3a4-01d9-806d-b1f8-d6975255f676` (sob "Sistema Khalkaria") é autoritativa — a UUID antiga `2df6e3a4-…` está **deletada** no Notion (conteúdo idêntico). Contar pelas tabelas inline, **não** pelo bloco de resumo. Desde 2026-11-27 o resumo também diz FOR 16+, igual ao catálogo; se voltarem a divergir, vale o catálogo. Site exibe raras como ícone+requisito+nome (sem efeito) — decisão de design existente. Cartas raras devem usar **apenas recursos universais** (Stamina, Éter, HP, Reações, Ações, CD de classe) — nunca recursos travados por classe como FLUXO.
 
 ---
