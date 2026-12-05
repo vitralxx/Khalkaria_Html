@@ -88,13 +88,14 @@
     },
     "periciasAttr": {
       "type": "object",
-      "description": "D7: nas 4 perícias de modo 'maior' vale o maior atributo, com troca à mão. Ausente = o maior.",
+      "description": "D7: nas 5 perícias de modo 'maior' (Motivar entrou com a D185) vale o maior atributo, com troca à mão. Ausente = o maior.",
       "additionalProperties": false,
       "properties": {
         "movimento": { "enum": ["FOR", "DES"] },
         "convencimento": { "enum": ["DES", "INT"] },
         "intimidacao": { "enum": ["CON", "FOR"] },
-        "enganacao": { "enum": ["DES", "INT"] }
+        "enganacao": { "enum": ["DES", "INT"] },
+        "motivar": { "enum": ["SAB", "FOR"] }
       }
     },
 

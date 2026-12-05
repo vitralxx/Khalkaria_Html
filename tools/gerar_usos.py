@@ -68,12 +68,8 @@ NUM_PALAVRA = {'um': 1, 'uma': 1, 'duas': 2, 'dois': 2, 'tres': 3}
 DECISAO = '03 §18'
 # lidas: o período e o máximo que o Pedro deu
 DECISOES = {
-    'brutalista-fortaleza-de-aco': {
-        'periodo': 'combate', 'trecho': 'um número de vezes igual ao seu mod. de Constituição (mínimo 1) por combate',
-        'max': {'texto': 'mod. de Constituição (mínimo 1)', 'termos': [{'mod': 'CON', 'fator': 1}], 'minimo': 1}},
-    'brutalista-frenesi': {
-        'periodo': 'longo', 'trecho': 'Você pode usar Frenesi 1 vez por descanso longo no nível 2 e 2 vezes no nível 4.',
-        'max': {'texto': '1; 2 no nível 4', 'porNivel': {'1': 1, '4': 2}}},
+    # Fortaleza de Aço e Frenesi saíram em 2026-12-05: o Notion reescreveu ("(1x/2x)/Rodada" e "1/1/2 vez(es)
+    # por descanso longo", a escala por campo) e as duas voltam ao Pedro (naoParseados).
     'limiar-maos-abencoadas': {
         'periodo': 'longo', 'trecho': 'em até 3 aliados por descanso longo',
         'max': {'texto': '3', 'termos': [{'const': 3}]}},
@@ -83,7 +79,6 @@ SEM_CONTADOR = {
     'abismo-desejo-sombrio': 'o Abismo terá um rework; o Limiar continua valendo',
     'artilheiro-projetil-envenenado': 'não entra na lógica de recarga',
     'batedor-cobra': 'não se aplica (o Batedor está em rework)',
-    'batedor-conexoes-duvidosas': 'não se aplica (o Batedor está em rework)',
     'limiar-coracao-imortal': 'fora do conjunto (1x/Semana): marcado à mão',
     'limiar-premonicao-de-batalha': 'fora do conjunto (1x/sessão): marcado à mão',
     'limiar-vidente': 'fora do conjunto (1x/sessão): marcado à mão',
@@ -94,15 +89,16 @@ AO_DESCANSAR = {
     'artilheiro-municao-especial': {
         'curto': 'Durante um descanso curto, você pode criar 1 Munição Especial como ação de descanso curto',
         'longo': 'durante um descanso longo, você pode criar 2 munições Especiais'},
-    'automato-auto-reparador': {'longo': 'Cria 1 Kit de Manutenção por descanso longo.', 'item': 'Kit de Manutenção'},
+    'automato-auto-reparador': {'longo': 'Você possui um órgão-biônico que cria 1 Item:Kit de manutenção por descanso longo.', 'item': 'Kit de Manutenção'},
     'teurgo-eterno-aprendiz': {'longo': 'Você só pode aprender 1 magia por descanso longo.'},
 }
 
 _PER = r'(?P<p>descanso(?:\s+(?:curto|longo))?|[a-zà-ÿ]+)'
 _FLAGS = re.I
 R_USOS = re.compile(r'\busos?\s*:\s*(?P<f>[^/;|]{1,60}?)\s*/\s*' + _PER, _FLAGS)
-R_BARRA = re.compile(r'(?<![\w.])(?P<n>\d+|X)\s*x\s*/\s*' + _PER, _FLAGS)
-R_VEZ = re.compile(r'(?<![\w.])(?P<n>\d+|uma?|duas|dois|tr[eê]s|X)\s*(?:x|vez(?:es)?)\s+(?:por|a cada)\s+' + _PER, _FLAGS)
+# (?<![\w./]): "1/2/3 vezes por turno" é escala (por campo), não "3 vezes": vai para naoParseados
+R_BARRA = re.compile(r'(?<![\w./])(?P<n>\d+|X)\s*x\s*/\s*' + _PER, _FLAGS)
+R_VEZ = re.compile(r'(?<![\w./])(?P<n>\d+|uma?|duas|dois|tr[eê]s|X)\s*(?:x|vez(?:es)?)\s+(?:por|a cada)\s+' + _PER, _FLAGS)
 FORTES = (('usos', R_USOS), ('barra', R_BARRA), ('vez', R_VEZ))
 
 # citam limite de uso mas não casam nenhuma forma forte: vão para naoParseados
@@ -383,6 +379,28 @@ def le_recursos_de_classe(root):
     return res
 
 
+def le_caracteristicas_de_classe(root, no_catalogo):
+    """As características da classe (classe.caracteristicas, ex. Mapa e Pontapé do Batedor final, 2026-12) que não
+    são entrada do catálogo: o limite de uso que o texto cita fica listado, marcado à mão na ficha."""
+    res = []
+    for f in sorted(glob.glob(os.path.join(root, 'data', 'classes', '*.json'))):
+        with open(f, encoding='utf-8') as fh:
+            d = json.load(fh)
+        cid = os.path.splitext(os.path.basename(f))[0]
+        for c in (d.get('classe') or {}).get('caracteristicas') or []:
+            if not isinstance(c, dict) or not c.get('id') or c['id'] in no_catalogo:
+                continue
+            trechos = []
+            for t in textos_recurso(c.get('texto')):
+                leituras, nao = acha(t)
+                trechos += [x['trecho'] for x in leituras] + [x['trecho'] for x in nao]
+            if trechos:
+                res.append({'id': c['id'], 'tipo': 'caracteristica-de-classe', 'classe': cid,
+                            'trecho': trechos[0], 'trechos': trechos,
+                            'motivo': 'característica da classe, fora do catálogo da ficha: o limite fica marcado à mão'})
+    return res
+
+
 def gerar(root=None):
     root = root or REPO
     por_id, nao_parseados, vistos = {}, [], set()
@@ -435,7 +453,7 @@ def gerar(root=None):
     tirar = set(DECISOES) | set(SEM_CONTADOR) | set(AO_DESCANSAR)
     nao_parseados = [x for x in nao_parseados if x['id'] not in tirar]
     nao_parseados.sort(key=lambda x: x['id'])
-    fora = le_recursos_de_classe(root)
+    fora = le_recursos_de_classe(root) + le_caracteristicas_de_classe(root, vistos)
 
     c_periodo, c_tipo = {}, {}
     c_forma = {'constante': 0, 'comNivel': 0, 'comMod': 0, 'porNivel': 0}

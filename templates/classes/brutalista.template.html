@@ -531,7 +531,7 @@
                 </ul>
                 <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:8px;">
                     <div style="background:var(--bg-tertiary);border-radius:6px;padding:8px 16px;font-family:var(--font-heading);font-size:13px;color:var(--gold-dark);">Máximo: {{classe.recurso.medidores.0.max}} Brutalidade</div>
-                    <div style="background:var(--bg-tertiary);border-radius:6px;padding:8px 16px;font-family:var(--font-heading);font-size:13px;color:var(--text-muted);">{{classe.recurso.perdas.0}}</div>
+                    <div style="background:var(--bg-tertiary);border-radius:6px;padding:8px 16px;font-family:var(--font-heading);font-size:13px;color:var(--text-muted);">{{classe.recurso.perdas.0}} {{classe.recurso.perdas.1}}</div>
                 </div>
             </div>
 
@@ -605,6 +605,8 @@
 
             <div class="tier-section">
                 <div class="tier-header"><h3>{{classe.tiers.2.titulo}}</h3><span class="tier-badge">{{classe.tiers.2.badge}}</span></div>
+                <div class="warning-box">{{classe.tier3.aviso}}</div>
+                <div class="rule-box"><p>{{classe.tier3.regra}}</p></div>
                 {{CARD_36}}
                 {{CARD_37}}
                 {{CARD_38}}

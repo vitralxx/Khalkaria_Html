@@ -88,7 +88,7 @@
     },
     "variantes": {
       "titulo": "Clãs Ancestrais",
-      "intro": "Anões se identificam mais por clã do que por indivíduo. Escolha um:",
+      "intro": "Anões se identificam mais por clã do que por indivíduo. Escolha um dos clãs abaixo:",
       "ids": [
         "anao-krichama",
         "anao-caxon"
@@ -118,7 +118,7 @@
       "tipo": "trait-card",
       "opentag": "<div class=\"trait-card\">",
       "nome": "Resiliência Anã",
-      "corpo": "\n                <h4>Resiliência Anã</h4>\n                <ul>\n                    <li>Uma vez por descanso longo, pode rolar um teste de Fortitude com Vantagem.</li>\n                    <li>Você precisa de apenas 4 horas para descansar completamente.</li>\n                    <li>Você é imune a <em>Envenenamento</em>.</li>\n                </ul>\n            "
+      "corpo": "\n                <h4>Resiliência Anã</h4>\n                <p>Uma vez por descanso longo, pode rolar um teste de Fortitude com Vantagem. Adicionalmente, você precisa de apenas 4 horas para descansar completamente e é imune a <em>Envenenamento</em>.</p>\n            "
     },
     {
       "id": "anao-treinamento-anao",
@@ -126,7 +126,7 @@
       "tipo": "trait-card",
       "opentag": "<div class=\"trait-card\">",
       "nome": "Treinamento Anão",
-      "corpo": "\n                <h4>Treinamento Anão</h4>\n                <p>Anões são treinados a utilizar as armas que fabricam. Você começa treinado em <strong>Armas Marciais</strong> e <strong>Armas à Distância</strong>.</p>\n            "
+      "corpo": "\n                <h4>Treinamento Anão</h4>\n                <p>Anões são treinados a utilizar as armas que os mesmos fabricam. Você começa treinado em <strong>Armas Marciais</strong> e <strong>Armas à Distância</strong>.</p>\n            "
     },
     {
       "id": "anao-krichama",
@@ -134,7 +134,7 @@
       "tipo": "variant-card",
       "opentag": "<div class=\"variant-card\">",
       "nome": "Krichama",
-      "corpo": "\n                    <h4>Krichama</h4>\n                    <p>Os mestres ferreiros e armeiros de Khalkaria. Suas forjas ardem há séculos ininterruptos, alimentadas por fogo alquímico e carvão primordial. Cada peça que criam é uma obra-prima, mas apenas para quem pode pagar o preço.</p>\n                    <ul>\n                        <li>Treinado em Ofício (Ferraria)</li>\n                        <li>Você tem Ae 5 a dano de Fogo.</li>\n                        <li>Durante um descanso longo, você pode fabricar 2 Equipamentos, ao invés de 1.</li>\n                    </ul>\n                "
+      "corpo": "\n                    <h4>Krichama</h4>\n                    <p>Os Krichama são os mestres ferreiros e armeiros de Khalkaria. Suas forjas ardem há séculos ininterruptos, alimentadas por fogo alquímico e carvão primordial. Cada peça que criam é uma obra-prima, mas apenas para quem pode pagar o preço.</p>\n                    <ul>\n                        <li>Treinado em Ofício (Ferraria)</li>\n                        <li>Você tem Ae 5 a dano de Fogo.</li>\n                        <li>Durante um descanso longo, você pode fabricar 2 Equipamentos, ao invés de 1.</li>\n                    </ul>\n                "
     },
     {
       "id": "anao-caxon",
@@ -142,7 +142,7 @@
       "tipo": "variant-card",
       "opentag": "<div class=\"variant-card\">",
       "nome": "Caxon",
-      "corpo": "\n                    <h4>Caxon</h4>\n                    <p>Engenheiros, arquitetos e defensores das fortalezas subterrâneas. Constroem muralhas que nunca caem e túneis que atravessam continentes. São os anões mais tradicionalistas, inflexíveis, pragmáticos, brutalmente honestos.</p>\n                    <ul>\n                        <li>Treinado em Ofício (Engenharia)</li>\n                        <li>Você tem Ar 3 Natural</li>\n                        <li>Durante um descanso longo, você pode fabricar 2 Bugigangas, ao invés de 1.</li>\n                    </ul>\n                "
+      "corpo": "\n                    <h4>Caxon</h4>\n                    <p>Os Caxons são engenheiros, arquitetos e defensores das fortalezas subterrâneas. Eles constroem muralhas que nunca caem e túneis que atravessam continentes. São os anões mais tradicionalistas, inflexíveis, pragmáticos, brutalmente honestos.</p>\n                    <ul>\n                        <li>Treinado em Ofício (Engenharia)</li>\n                        <li>Você tem Ar 3 Natural</li>\n                        <li>Durante um descanso longo, você pode fabricar 2 Bugigangas, ao invés de 1.</li>\n                    </ul>\n                "
     }
   ]
 }

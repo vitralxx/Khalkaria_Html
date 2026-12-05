@@ -98,7 +98,7 @@ test('mudancas: o texto lido de cada tipo, as recusas em PT-BR (faixa, inteiro, 
   assert.equal(m('recursos.saude.max', '10').erro, 'Este campo não se edita aqui.');
   // as opções do catálogo: variante só da raça, ramo só da classe
   assert.deepEqual(ED.opcoesRef(CTX, f, 'variante').map((o) => o.id), ['humano-simples', 'humano-estudioso', 'humano-rebelde', 'humano-popular']);
-  assert.deepEqual(ED.opcoesRef(CTX, f, 'ramo').map((o) => o.id), ['batedor-ramo-do-cartografo', 'batedor-ramo-do-trambiqueiro', 'batedor-ramo-do-sem-nome']);
+  assert.deepEqual(ED.opcoesRef(CTX, f, 'ramo').map((o) => o.id), ['batedor-ramo-do-cartografo', 'batedor-ramo-do-pecador', 'batedor-ramo-do-ladrao']);
   assert.equal(ED.opcoesRef(CTX, f, 'raca').length, 7);
   assert.equal(ED.opcoesRef(CTX, f, 'classe').length, 7);
   assert.equal(ED.opcoesRef(CTX, f, 'origem').length, 19);
@@ -112,8 +112,8 @@ test('mudancas: o texto lido de cada tipo, as recusas em PT-BR (faixa, inteiro, 
   assert.deepEqual(r.restos, { campo: 'raca', anterior: { id: 'raca-humano', nome: 'Humano' } });
   const c = m('identidade.classe', 'classe-monge');
   assert.deepEqual(c.mudancas[1], { caminho: 'identidade.ramo', valor: { id: null, nome: '' } });
-  assert.equal(c.aviso, 'O ramo Ramo do Cartógrafo saiu: é de outra classe. Ficaram da classe anterior (Batedor): Oportunista (técnica), ' +
-    'Atento (técnica), Cicatrizes da Jornada (marca), Silêncio (ultimate), o Recurso de Classe (atual 2, Instinto).');
+  assert.equal(c.aviso, 'O ramo Ramo do Cartógrafo saiu: é de outra classe. Ficaram da classe anterior (Batedor): Ocultar-se (técnica), ' +
+    'Bote (técnica), Cicatrizes da Jornada (marca), Silêncio (ultimate), o Recurso de Classe (atual 2, Instinto).');
   assert.equal(m('identidade.classe', 'classe-batedor').mudancas.length, 1, 'a mesma classe: o ramo fica');
   // o stepper parte do guardado e fica na faixa; o círculo de grau
   assert.deepEqual(ED.passo(f, 'recursos.saude.atual', 1).mudancas, [{ caminho: 'recursos.saude.atual', valor: 19 }]);
@@ -294,48 +294,49 @@ test('ajuste fixo e de diferença: propagam aos dependentes; remover volta ao ca
   assert.equal(x.nos()['evasao.passiva'].valor, base.passiva + 2);
   assert.ok(x.arm.refazer(x.id).ok);
   assert.equal(x.nos()['evasao.passiva'].valor, base.passiva + 3);
-  // remover em LOTE: os dois manuais num passo só; o migrado fica
+  // remover em LOTE: os dois manuais num passo só; os migrados ficam (o Instinto 5 da v2 também:
+  // o recurso de classe do Batedor final não tem contador no contrato)
   const rm = ED.mudancaRemover(x.ficha(), ['atributo.DES.mod', 'evasao.passiva', 'nao.existe']);
   assert.equal(rm.rotulo, 'Remover 2 ajustes');
   assert.ok(x.arm.editar(x.id, rm.mudancas, rm.rotulo).ok);
   nos = x.nos();
   assert.deepEqual([nos['atributo.DES.mod'].valor, nos['evasao.passiva'].valor, nos['pericia.reflexos.total'].valor], [base.mod, base.passiva, base.refl]);
-  assert.deepEqual(Object.keys(x.ficha().ajustes).sort(), ['recurso.saude.max', 'recurso.stamina.max']);
+  assert.deepEqual(Object.keys(x.ficha().ajustes).sort(), ['recurso.classe.max', 'recurso.saude.max', 'recurso.stamina.max']);
   assert.equal(ED.mudancaRemover(x.ficha(), ['cd']).erro, 'Nenhum ajuste selecionado.');
   assert.equal(ED.mudancaRemover(x.ficha(), ['recurso.saude.max'], 'Saúde máx.').rotulo, 'Remover o ajuste de Saúde máx.');
   // um passo de desfazer devolve os dois
   assert.ok(x.arm.desfazer(x.id).ok);
-  assert.deepEqual(Object.keys(x.ficha().ajustes).sort(), ['atributo.DES.mod', 'evasao.passiva', 'recurso.saude.max', 'recurso.stamina.max']);
+  assert.deepEqual(Object.keys(x.ficha().ajustes).sort(), ['atributo.DES.mod', 'evasao.passiva', 'recurso.classe.max', 'recurso.saude.max', 'recurso.stamina.max']);
   soPrefixo(x.ss, 'ajustes');
 });
 
 test('"o calculado mudou de X para Y": no nó, na lista de Ajustes, no pop-over e no número da página (KhConta com editar)', () => {
   const x = ensaio();
   let nos = x.nos();
-  // a Saúde máx. migrada (fixa 22, calculada 20 quando migrou): sem aviso
-  assert.equal(nos['recurso.saude.max'].calculado, 20);
+  // a Saúde máx. migrada (fixa 22, calculada 18 quando migrou: Batedor final, Vitalidade 3): sem aviso
+  assert.equal(nos['recurso.saude.max'].calculado, 18);
   assert.deepEqual(nos['recurso.saude.max'].avisos.filter((a) => a.tipo === 'calculado-mudou'), []);
   // subir de nível muda o calculado: o aviso aparece, e o ajustado fica 22
   edita(x, 'meta.nivel', '3');
   nos = x.nos();
   const no = nos['recurso.saude.max'];
   assert.equal(no.valor, 22);
-  assert.ok(no.calculado > 20);
+  assert.ok(no.calculado > 18);
   const av = no.avisos.filter((a) => a.tipo === 'calculado-mudou')[0];
   assert.ok(av, 'o aviso');
-  assert.match(av.msg, new RegExp('o calculado mudou de 20 para ' + no.calculado));
+  assert.match(av.msg, new RegExp('o calculado mudou de 18 para ' + no.calculado));
   const linhas = KR.linhasAjustes(x.ficha(), nos);
   const l = linhas.filter((y) => y.caminho === 'recurso.saude.max')[0];
   assert.deepEqual([l.calculado, l.ajustado, l.ajuste, l.mudou, l.origem], [String(no.calculado), '22', 'valor fixo 22', av.msg, 'migracao']);
   assert.equal(linhas.filter((y) => y.mudou).length, 2, 'a Stamina máx. também (Batedor 3)');
-  assert.match(KR.htmlAjustes(linhas, {}, 'fp'), /<span class="ke-mudou" role="note">o calculado mudou de 20 para/);
+  assert.match(KR.htmlAjustes(linhas, {}, 'fp'), /<span class="ke-mudou" role="note">o calculado mudou de 18 para/);
   assert.match(KR.htmlPop({ caminho: 'recurso.saude.max', rotulo: 'Saúde máx.', calculado: String(no.calculado), ajustado: '22',
-    ajuste: x.ficha().ajustes['recurso.saude.max'], mudou: av.msg }), /<p class="ke-mudou ke-pop-mudou" role="note">o calculado mudou de 20 para \d+\. Aplicar de novo guarda o calculado de agora\.<\/p>/);
+    ajuste: x.ficha().ajustes['recurso.saude.max'], mudou: av.msg }), /<p class="ke-mudou ke-pop-mudou" role="note">o calculado mudou de 18 para \d+\. Aplicar de novo guarda o calculado de agora\.<\/p>/);
   // o número da página, com editar: o aviso à vista; sem editar, o HTML de sempre
   const D = RG.dados();
   const com = KC.criar({ D, nos, prefixo: 'fp', editar: { ajustavel: ED.ajustavel, motivo: ED.motivoNaoAjuste } }).conta('recurso.saude.max');
   const sem = KC.criar({ D, nos, prefixo: 'fp' }).conta('recurso.saude.max');
-  assert.match(com, /<span class="ke-mudou" role="note">o calculado mudou de 20 para/);
+  assert.match(com, /<span class="ke-mudou" role="note">o calculado mudou de 18 para/);
   assert.match(com, /class="kh-conta fp-conta ke-ajustavel" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ajustar [^"]+: 22" data-ajustavel/);
   assert.match(com, /<span class="ke-d-ed">Clique ou Enter: ajustar este número\.<\/span>/);
   assert.doesNotMatch(sem, /ke-|data-ajustavel|role="button"/);

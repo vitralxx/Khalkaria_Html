@@ -7,11 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css?v=e634c6c1" data-tokens>
-    <link rel="stylesheet" href="../css/style.css?v=e634c6c1">
-    <link rel="stylesheet" href="../css/componentes.css?v=e634c6c1" data-componentes>
+    <link rel="stylesheet" href="../css/tokens.css?v=3f82aa79" data-tokens>
+    <link rel="stylesheet" href="../css/style.css?v=3f82aa79">
+    <link rel="stylesheet" href="../css/componentes.css?v=3f82aa79" data-componentes>
     <script data-nav-boot>(function(){try{var s=JSON.parse(localStorage.getItem('khalkaria_nav')||'{}'),h=document.documentElement;if(s.trilho)h.setAttribute('data-nav','trilho');if(s.fechados&&s.fechados.length)h.setAttribute('data-nav-fechados',s.fechados.join(' '))}catch(e){}var m='',r=false;try{m=localStorage.getItem('khalkaria_movimento')}catch(e){}r=m==='reduzido';if(!r&&m!=='normal')try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}document.documentElement.setAttribute('data-movimento',r?'reduzido':'normal');var p=false;try{p=!(typeof KH_VIRADA!=='undefined'&&KH_VIRADA===false)&&!!localStorage}catch(e){}if(!p)try{p=localStorage.getItem('khalkaria_ficha_previa')==='1'}catch(e){}if(!p)try{var q=/[?&]ficha=([^&#]*)/.exec(location.search);p=!!q&&decodeURIComponent(q[1])==='v3'}catch(e){}if(p){var d='trilho';document.documentElement.setAttribute('data-ficha-previa','');try{if(localStorage.getItem('khalkaria_ficha3_dock')==='aberto')d='aberto'}catch(e){}document.documentElement.setAttribute('data-ficha3',d)}})()</script>
-    <link rel="stylesheet" href="../css/ficha.css?v=e634c6c1" data-ficha-css>
+    <link rel="stylesheet" href="../css/ficha.css?v=3f82aa79" data-ficha-css>
 </head>
 <body>
     <button class="menu-toggle">☰ Menu</button>
@@ -248,7 +248,7 @@
                             </div>
                             <div class="status-item status-stamina">
                                 <strong>Stamina:</strong>
-                                <span>Vigor perante o cansaço eminente. Perícias e habilidades utilizam Stamina. Ao reduzir a 0, fica <a href="condicoes.html#exaurido" class="keyword-link">Exaurido</a>. A Stamina não fica negativa.</span>
+                                <span>Vigor perante o cansaço eminente. Perícias e Técnicas utilizam Stamina. Ao reduzir a 0, fica <a href="condicoes.html#exaurido" class="keyword-link">Exaurido</a>. A Stamina não fica negativa.</span>
                             </div>
                             <div class="status-item status-eter">
                                 <strong>Éter:</strong>
@@ -260,7 +260,7 @@
                             <p><strong>Regras dos status:</strong></p>
                             <ul>
                                 <li>Você não pode gastar Stamina ou Éter que não tem.</li>
-                                <li>Se um máximo diminuir, o valor atual acompanha até o novo máximo (nunca abaixo de 0 por isso). Se aumentar, o atual sobe o mesmo tanto.</li>
+                                <li>Se o valor do status máximo diminuir, o valor atual acompanha até o novo máximo. Se o máximo aumentar, o atual acompanha.</li>
                                 <li>A cura não passa do máximo. O "+Int" de poções, elixires e kits é a Inteligência de quem fabricou o item, que fica gravada nele. Item comprado soma a média da raridade: Ordinário +1, Incomum +2, Exótico +3, Luxária +4.</li>
                                 <li>Saúde temporária não soma com outra (fica a maior), é gasta antes da Saúde e some no descanso longo. Stamina temporária segue a mesma regra.</li>
                             </ul>
@@ -291,19 +291,32 @@
                     <div class="content-card">
                         <p><strong>Em ordem de regra, quase todas as rolagens utilizam o d20.</strong></p>
                         
+                        <h4>Dificuldade (CD)</h4>
+                        <p>Quando o teste não é contra outra criatura, o Mestre define a CD pela dificuldade da tarefa:</p>
+                        <div style="overflow-x: auto;">
+                        <table class="sistema-table">
+                            <thead>
+                                <tr><th>Fácil</th><th>Médio</th><th>Difícil</th><th>Muito Difícil</th><th>Quase Impossível</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+                        
                         <table class="sistema-table">
                             <thead>
                                 <tr>
                                     <th>Perícia</th>
                                     <th>Descrição</th>
-                                    <th>Dado + Mod.</th>
+                                    <th>Dado + Mod. Atributo</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td><strong>Atacar</strong></td>
                                     <td>Define sua habilidade de acertar um alvo de maneira destrutiva.</td>
-                                    <td><code>1d20+(Força ou Destreza)</code></td>
+                                    <td><code>1d20+Força ou Destreza</code></td>
                                 </tr>
                                 <tr id="defender">
                                     <td><strong>Defender</strong></td>
@@ -313,7 +326,7 @@
                                 <tr>
                                     <td><strong>Movimento</strong></td>
                                     <td>Define quão bem você consegue movimentar o seu corpo tanto de maneira bruta como de maneira ágil.</td>
-                                    <td><code>1d20+(Força ou Destreza)</code></td>
+                                    <td><code>1d20+Força ou Destreza</code></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Fortitude</strong></td>
@@ -381,8 +394,13 @@
                                     <td><code>1d20+Inteligência</code></td>
                                 </tr>
                                 <tr>
+                                    <td><strong>Ofício(Alquimia)</strong></td>
+                                    <td>Você pode utilizar essa perícia como uma ação de descanso longo para fabricar um Consumível alquímico (poções, elixires, óleos, venenos, bombas e afins). A fabricação exige Materiais e o sucesso na perícia. Você não pode utilizar essa perícia sem tê-la treinada.</td>
+                                    <td><code>1d20+Inteligência</code></td>
+                                </tr>
+                                <tr>
                                     <td><strong>Ofício(Engenharia)</strong></td>
-                                    <td>Você pode utilizar essa perícia como uma ação de descanso longo para fabricar uma Bugiganga. A fabricação exige Materiais e o sucesso na perícia. Você não pode utilizar essa perícia sem tê-la treinada.</td>
+                                    <td>Você pode utilizar essa perícia como uma ação de descanso longo para fabricar uma Bugiganga, uma Munição ou um Consumível de engenharia (kits, bandagens e explosivos caseiros). A fabricação exige Materiais e o sucesso na perícia. Você não pode utilizar essa perícia sem tê-la treinada.</td>
                                     <td><code>1d20+Inteligência</code></td>
                                 </tr>
                                 <tr>
@@ -392,7 +410,7 @@
                                 </tr>
                             </tbody>
                         </table>
-                        <p>Perícias com dois atributos (<em>Movimento</em>, <em>Convencimento</em>, <em>Intimidação</em> e <em>Enganação</em>) usam por padrão o maior dos dois modificadores, e o jogador pode trocar para o outro. O mesmo vale para a CD de classe e para os status (Stamina, Éter) que oferecem dois atributos.</p>
+                        <p>Perícias com dois atributos (<em>Movimento</em>, <em>Convencimento</em>, <em>Intimidação</em>, <em>Enganação</em> e <em>Motivar</em>) usam por padrão o maior dos dois modificadores, você pode escolher com qual atributo rolar.<br>O mesmo vale para a CD de classe e para os status (Stamina, Éter) que oferecem dois atributos.</p>
                         
                         <h4>Interação Social</h4>
                         <p>Interação social possui 5 ramos. Você não tem proficiência em Interação Social, mas em cada uma das suas vertentes. Ou seja, você pode ser treinado em Intimidação, mas não Convencimento.</p>
@@ -401,34 +419,34 @@
                             <thead>
                                 <tr>
                                     <th>Vertente</th>
-                                    <th>Atributo</th>
+                                    <th>Dado + Mod. Atributo</th>
                                     <th>Descrição</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td><strong>Convencimento</strong></td>
-                                    <td><code>Des ou Int</code></td>
+                                    <td><code>1d20+(Destreza ou Inteligência)</code></td>
                                     <td>Habilidade de diplomacia/persuasão contra uma criatura</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Intimidação</strong></td>
-                                    <td><code>Con ou For</code></td>
+                                    <td><code>1d20+(Constituição ou Força)</code></td>
                                     <td>Habilidade de infligir medo/respeito em uma criatura</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Intuição</strong></td>
-                                    <td><code>Sabedoria</code></td>
+                                    <td><code>1d20+Sabedoria</code></td>
                                     <td>Habilidade de ler as intenções/sentimentos de uma criatura</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Enganação</strong></td>
-                                    <td><code>Des ou Int</code></td>
+                                    <td><code>1d20+(Destreza ou Inteligência)</code></td>
                                     <td>Habilidade de enganar uma criatura</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Motivar</strong></td>
-                                    <td><code>Sabedoria</code></td>
+                                    <td><code>1d20+Sabedoria ou Força</code></td>
                                     <td>Habilidade de mudar os sentimentos de uma criatura</td>
                                 </tr>
                             </tbody>
@@ -457,11 +475,12 @@
                         <p>Proficiência é ganha progressivamente por sua classe, raça, origem, cartas do Limiar ou Npcs.</p>
                         
                         <div class="rule-box">
-                            <p>Você nunca receberá uma habilidade que diga "Experiente em Atacar", por exemplo. Mas ao possuir duas habilidades que te fornecem "Treinado em Atacar" você se torna experiente nesta.</p>
+                            <p>Você nunca receberá uma habilidade que diga "Experiente em Atacar". Mas ao possuir duas habilidades que te fornecem "Treinado em Atacar" você se torna experiente nesta.</p>
                         </div>
 
                         <h4 style="margin-top:1.5rem;">Defender <small style="color: var(--text-muted);">— regra especial</small></h4>
-                        <p>A perícia <strong>Defender</strong> possui uma regra que nenhuma outra tem: seus treinamentos aumentam o <em>tipo de dado</em> da rolagem em vez de adicionarem modificadores. Em <em>Leigo</em> ela usa 1d6, e os treinamentos posteriores elevam o dado progressivamente.</p>
+                        <p>A perícia <em>defender</em> possui uma regra especial que nenhuma outra perícia tem.</p>
+                        <p>Seus treinamentos aumentam o seu tipo de dado ao rolar a perícia progressivamente.<br>Então, na proficiência: <strong><em>Leigo</em></strong> a perícia utiliza um 1d6, porém treinamentos posteriores aumentam o dado da perícia em vez de adicionarem modificadores.</p>
                         <div style="overflow-x: auto;">
                         <table class="sistema-table">
                             <thead>
@@ -479,7 +498,7 @@
                 <div class="subsection" id="criticos">
                     <h3 id="fundamentos-criticos-e-falhas">Críticos e Falhas</h3>
                     <div class="content-card">
-                        <p><strong style="color: var(--gold);">Crítico:</strong> Se tirar 20 no dado você críta. <span style="color: var(--text-muted);">(a Margem de Ameaça pode aumentar os resultados em que você críta)</span></p>
+                        <p><strong style="color: var(--gold);">Crítico:</strong> Se tirar 20 no dado você críta. <span style="color: var(--text-muted);">(Margem de Ameaça aumenta os resultados em que você críta, ela começa em 0)</span></p>
 
                         <p><strong style="color: var(--accent-red);">Falha Crítica:</strong> Se tirar 1 no dado você falha criticamente.</p>
 
@@ -489,9 +508,12 @@
 
                         <ul>
                             <li>Vantagem e desvantagem não se acumulam: várias fontes de vantagem continuam sendo 2d20.</li>
+                            <li>Aumentos de aliados não se acumulam: uma rolagem de perícia só pode receber aumentos de no máximo 1 aliado (técnicas, magias, mapas, itens ou auras de outra criatura).</li>
+                            <li>Efeitos de mesmo nome não se acumulam: prevalece o mais forte.</li>
+                            <li><em>Interação Social</em>: quando uma fonte der treino em <em>Interação Social</em>, você escolhe qual perícia de <em>interação social</em> treinar, qualquer uma delas.</li>
                             <li>Se você tiver vantagem e desvantagem ao mesmo tempo, elas se anulam e você rola normalmente.</li>
-                            <li>Crítico e falha crítica valem para o dado que você usou.</li>
-                            <li>Na perícia <a href="#defender" class="keyword-link">Defender</a>, que usa dado próprio, role esse dado duas vezes.</li>
+                            <li>Na vantagem ou desvantagem, crítico e falha crítica valem apenas para dado que prevalece.</li>
+                            <li>Na vantagem ou desvantagem, na perícia <a href="#defender" class="keyword-link">Defender</a>, que usa dado(s) próprio(s), role esse(s) dado(s) duas vezes e escolha o resultado mais alto/mais baixo.</li>
                         </ul>
                     </div>
                 </div>
@@ -515,21 +537,22 @@
                         <p>Você possui <strong>3 ações</strong> e <strong>1 reação</strong> por turno, alguns exemplos dentre as listadas abaixo:</p>
                         
                         <ul>
-                            <li><strong>Mover</strong> (1 ação) — Max. 1 vez por turno
+                            <li><strong>Mover</strong> (1 ação) (Max. 1 Vez por turno)
                                 <ul>
                                     <li>Efeitos que fixam o Movimento (<a href="condicoes.html#caido" class="keyword-link">Caído</a> 1,5 m, <a href="condicoes.html#enraizado" class="keyword-link">Enraizado</a> 0 m) vencem somas e multiplicações; se dois fixam, vale o menor. O resultado arredonda para baixo, em múltiplos de 1,5 m.</li>
                                 </ul>
                             </li>
                             <li><strong>Pular</strong> (2 ações) → Pula 1/3 do seu Movimento.</li>
-                            <li><strong>Acelerar</strong> (1 ação) → +3 m de movimento nesta rodada.</li>
-                            <li><strong>Atacar</strong> (Depende da arma) — Ataques consecutivos contra o mesmo alvo somam −5 a cada ataque no mesmo turno. Essa é a <strong>Penalidade de Multi-Ataque (PMA)</strong>: vale em todo ataque, inclusive de técnica, salvo quando a técnica diz o contrário. Técnicas que fazem vários ataques "como 1 ação" pagam, juntos, o custo de ataque da arma.</li>
+                            <li><strong>Acelerar</strong> (1 ação) → +3 m de movimento nesta rodada. (Só utilizável após movimentar-se)</li>
+                            <li><strong>Atacar</strong> (Depende da arma), ataques consecutivos contra o mesmo alvo somam −5 a cada ataque no mesmo turno. Essa é a <strong>Penalidade de Multi-Ataque (PMA)</strong>: vale em todo ataque, inclusive de técnica, salvo quando a técnica diz o contrário. Técnicas que fazem vários ataques "como 1 ação" pagam, juntos, o custo de ataque da arma.</li>
                             <li><strong>Defender</strong> (1 ação) → +2 <a href="#defender" class="keyword-link">Defender</a> até seu próximo turno. Utilizável mais de uma vez por turno.</li>
                             <li><strong>Defender fora do seu turno</strong> (Reação) → Soma o dado da perícia <a href="#defender" class="keyword-link">Defender</a> à sua <a href="#evasao" class="keyword-link">evasão</a> contra todos os ataques do agressor neste turno.</li>
                             <li><strong>Conjurar magia</strong> (1-3 ações), no máximo 1 magia conjurada por turno.</li>
                             <li><strong>Usar item consumível</strong> (1 ação) → em você ou em outra criatura. Se o item for arremessado, siga o que ele diz.</li>
                             <li><strong>Técnica Específica</strong> (1–3 ações)</li>
-                            <li><strong>Outro</strong> (1-3 ações) — dependendo de sua dificuldade ou demora para executar</li>
+                            <li><strong>Outro</strong> (1-3 ações), dependendo de sua dificuldade ou demora para executar</li>
                             <li>Reações servem para regras/habilidades específicas</li>
+                            <li>Reação sempre volta no início do seu turno.</li>
                             <li>Ações livres não têm limite por turno, mas cada técnica usada como ação livre só pode ser usada 1 vez por turno, salvo quando o texto dela diz outra coisa. Numa técnica de custo variável (ex.: 1 Éter para cada 1d4 reduzido), você escolhe quanto pagar nesse uso, até o limite que o texto der.</li>
                             <li>1 ação equivale a 2 segundos; um turno, 3 ações, são 6 segundos. Ações fora desta lista custam o que o mestre decidir na hora.</li>
                         </ul>
@@ -545,7 +568,7 @@
                         </div>
                         
                         <ol>
-                            <li>Role a perícia <em>Atacar</em>. Se seu alvo ainda tiver uma reação, ele possui 2 opções (rolar a perícia: Atacar ou Defender):
+                            <li>Role a perícia <em>Atacar</em>. Se seu alvo ainda tiver uma reação, ele possui 2 opções:<br>Rolar a perícia: Atacar ou Defender →
                                 <ul>
                                     <li><strong>Atacar (Retaliar):</strong> O alvo tenta te <em>retaliar</em>: Caso o alvo ultrapasse seu valor, ele te ataca com a arma que estiver empunhando, também recebendo seu dano.
                                         <ul>
@@ -576,12 +599,10 @@
                     <div class="two-columns">
                         <div class="content-card">
                             <h4>Dano</h4>
-                            <p><strong>Dano</strong> = Dano da arma + Mod. Atributo</p>
+                            <p><strong>Dano ao Atacar</strong> = Dano da arma + Mod. Atributo da arma;</p>
                             <p><strong>Dano Crítico</strong> = Role o dobro de dados da arma + Mod. Atributo da arma; os dados de dano extra escritos na própria arma também dobram.</p>
-                            <p><strong>Margem de Ameaça</strong> = a faixa do d20 em que seu ataque é considerado um crítico
-                                <br><small>Por padrão, apenas ao rolar 20.</small></p>
-                            <p><strong>Multiplicador de Crítico</strong> = o quanto o crítico de uma arma multiplica
-                                <br><small>Por padrão, o dobro.</small></p>
+                            <p><strong>Margem de Ameaça</strong> = Denota a faixa ao rolar um d20 onde seu ataque é considerado um crítico, por padrão, é apenas ao rolar 20.</p>
+                            <p><strong>Multiplicador de Crítico</strong> = Denota qual o multiplicador do crítico de uma arma, por padrão, é o dobro</p>
                             
                             <ul>
                                 <li><strong>Corpo a Corpo Pesado</strong> = +Mod. Força
@@ -604,7 +625,7 @@
                                 <li><strong>Evasão Passiva</strong> — É sua evasão natural. Quando alvo de um ataque, se sua evasão for maior que a rolagem de ataque você desvia/resiste o ataque.</li>
                                 <li><strong>Evasão Ativa</strong> — Quando alvo de um ataque, você pode gastar sua reação para somar o dado da perícia <a href="#defender" class="keyword-link">Defender</a> (conforme seu treinamento) à sua evasão contra todos os ataques do agressor neste turno. Ataques de outros agressores continuam contra a sua Evasão Passiva. O dado não soma atributo: a Destreza já está na Evasão Passiva.</li>
                             </ul>
-                            <p><strong>Armadura (Ar)</strong> = Reduz dano <em>ordinário</em> em uma constante fixa, dependendo da armadura</p>
+                            <p><strong>Armadura (Ar)</strong> = Reduz dano <em>ordinário</em> em uma constante fixa</p>
                             <p>O Ar de fontes diferentes se soma (por exemplo, o Ar natural da raça e o Ar da armadura).</p>
                             
                             <h4>Resistência, Vulnerabilidade e Armadura Específica (Ae)</h4>
@@ -696,23 +717,23 @@
                             <tbody>
                                 <tr>
                                     <td><strong>Empurrar</strong></td>
-                                    <td><code>Movimento × Fortitude</code></td>
+                                    <td><code>2 ações · Movimento × Fortitude</code></td>
                                     <td>Se ganhar você empurra o alvo até 3 m + 1,5 m para cada 5 pontos sobrepujantes. Ao empurrar com sucesso, o alvo fica <a href="condicoes.html#caido" class="keyword-link">Caído</a>.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Desarmar</strong></td>
-                                    <td><code>Movimento × Movimento</code></td>
+                                    <td><code>2 ações · Movimento × Movimento</code></td>
                                     <td>Se ganhar você derruba a arma do alvo no chão.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Agarrar</strong></td>
-                                    <td><code>Movimento × Movimento</code></td>
+                                    <td><code>2 ações · Movimento × Movimento</code></td>
                                     <td>Se ganhar você domina o alvo com no mínimo 1 mão. Atacar contra o alvo possui +2 e o alvo recebe -2 ao Atacar. O alvo fica <a href="condicoes.html#enraizado" class="keyword-link">Enraizado</a> até se livrar do agarrão.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Investida</strong></td>
-                                    <td><code>2 ações · Movimento</code></td>
-                                    <td>Você gasta duas ações para se movimentar até seu Movimento em linha reta. A cada inimigo colidido no seu caminho, faça um teste de <em>Movimento</em> contra ele: em caso de sucesso, você realiza ação livre para Atacar ele e segue para o próximo alvo na trajetória; em caso de falha, você é interceptado, para antes do alvo contra o qual falhou e realiza como ação livre a ação Atacar contra ele.<br>A Investida conta como a sua ação de <em>Mover</em> do turno. Ultrapassar inimigos durante a Investida não provoca ataques de oportunidade.</td>
+                                    <td><code>3 ações · Movimento</code></td>
+                                    <td>Você gasta três ações para se movimentar até seu Movimento em linha reta, a cada inimigo colidido no seu caminho faça um teste de <em>Movimento</em> contra ele, em caso de sucesso você realiza ação livre para Atacar ele e segue para o próximo alvo na trajetória, em caso de falha você é interceptado e para antes do alvo contra qual falhou e realiza como ação livre a ação Atacar contra ele.<br>A Investida conta como a sua ação de <em>Mover</em> do turno. Ultrapassar inimigos durante a Investida não provoca ataques de oportunidade.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -733,7 +754,7 @@
                 <div class="subsection" id="armas">
                     <h3 id="equipamento-armas">Armas</h3>
                     <div class="content-card">
-                        <p>São <strong>altamente interpretativas</strong>, nesse sistema você pode criar a arma que quiser e usar os status da categoria que mais se aproxima a ela. Cada tipo de arma possui 6 características principais:</p>
+                        <p>São <strong>altamente interpretativas</strong>, nesse sistema você pode criar a arma que quiser e usar os status da categoria que mais se aproxima a ela.<br>Cada tipo de arma possui 6 características principais.</p>
                         
                         <ul>
                             <li><strong>Dado Base</strong></li>
@@ -874,7 +895,7 @@
                                     <td>2d10</td>
                                     <td>For</td>
                                     <td>Contundente</td>
-                                    <td>Desorientar <small style="color: var(--text-muted);">— 1x/Turno não custa Stamina</small></td>
+                                    <td>Desorientar, <small style="color: var(--text-muted);">1x/Turno não custa Stamina</small></td>
                                     <td>Atacar(2)</td>
                                     <td>—</td>
                                 </tr>
@@ -883,7 +904,7 @@
                                     <td>2d10</td>
                                     <td>For</td>
                                     <td>Perfurante</td>
-                                    <td>Alcançar <small style="color: var(--text-muted);">— 1x/Turno não custa Stamina</small></td>
+                                    <td>Alcançar, <small style="color: var(--text-muted);">1x/Turno não custa Stamina</small></td>
                                     <td>Atacar(2)</td>
                                     <td>—</td>
                                 </tr>
@@ -892,7 +913,7 @@
                                     <td>1d8</td>
                                     <td>Des</td>
                                     <td>Cortante</td>
-                                    <td>Executar <small style="color: var(--text-muted);">— 1x/Turno não custa Stamina</small></td>
+                                    <td>Executar, <small style="color: var(--text-muted);">1x/Turno não custa Stamina</small></td>
                                     <td>Atacar(1)</td>
                                     <td>—</td>
                                 </tr>
@@ -901,7 +922,7 @@
                                     <td>1d8</td>
                                     <td>Des</td>
                                     <td>Cortante, Perfurante ou Contundente</td>
-                                    <td>Dilacerar <small style="color: var(--text-muted);">— 1x/Turno não custa Stamina</small></td>
+                                    <td>Dilacerar, <small style="color: var(--text-muted);">1x/Turno não custa Stamina</small></td>
                                     <td>Atacar(1)</td>
                                     <td>—</td>
                                 </tr>
@@ -995,7 +1016,7 @@
                         </table>
                         </div>
                         <h4 style="margin-top:1.5rem;">Efeitos</h4>
-                        <p>Toda arma possui um efeito, ativável ao gastar Stamina:</p>
+                        <p>Toda arma tem um efeito, que pode ser ativo gastando Stamina:</p>
                         <div style="overflow-x: auto;">
                         <table class="sistema-table">
                             <thead>
@@ -1202,8 +1223,8 @@
                                 <tr><td><strong>Lixo</strong></td><td>1d8+2</td><td>—</td><td>—</td></tr>
                                 <tr><td><strong>Ordinário</strong></td><td>2d10+10</td><td>10</td><td>1</td></tr>
                                 <tr><td><strong>Incomum</strong></td><td>4d10+45</td><td>13</td><td>2</td></tr>
-                                <tr><td><strong>Exótico</strong></td><td>5d12+180</td><td>16</td><td>3</td></tr>
-                                <tr><td><strong>Luxária</strong></td><td>6d20+620</td><td>20</td><td>4</td></tr>
+                                <tr><td><strong>Exótico</strong></td><td>5d12+180</td><td>17</td><td>3</td></tr>
+                                <tr><td><strong>Luxária</strong></td><td>6d20+620</td><td>21</td><td>4</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -1234,7 +1255,9 @@
                         </table>
                         </div>
 
-                        <p style="margin-top:1.25rem;">Além dos tipos de comerciante, cada um possui um nível que define o limite de Sins. Um comerciante sem Sins não pode comprar itens dos jogadores, e comprar itens do comerciante adiciona Sins ao estoque do vendedor. O preço dos itens vendidos pelos comerciantes é rolado conforme a faixa de preço da raridade do item em específico.</p>
+                        <p style="margin-top:1.25rem;">Além dos tipos de comerciantes, cada comerciante possui um nível que define o limite de Sins.</p>
+                        <p>Um comerciante sem Sins, não pode comprar itens dos jogadores. Comprar itens do comerciante adiciona Sins ao estoque do vendedor.</p>
+                        <p>O preço de itens vendidos pelos comerciantes é rolado conforme a faixa de preço da raridade do item em específico.</p>
                         <div style="overflow-x: auto;">
                         <table class="sistema-table">
                             <thead>
@@ -1262,22 +1285,9 @@
                     <div class="content-card">
                         <p>Caso possua ao menos 1 nível de treinamento nas perícias: <strong>Ofício(Ferraria)</strong> ou <strong>Ofício(Engenharia)</strong>, qualquer jogador, ao fazer um descanso longo, pode optar por tentar construir UM Item do Bazar que seja igual ou inferior ao seu nível em relação a Raridade do Item. Ao realizar tal tarefa, o jogador rola a perícia de Ofício(Ferraria) para equipamentos e Ofício(Engenharia) para bugigangas, relacionando o resultado com a CD de Criação do Item e utilizando quaisquer ingredientes.</p>
 
-                        <div style="overflow-x: auto;">
-                        <table class="sistema-table">
-                            <thead>
-                                <tr>
-                                    <th>Resultado</th>
-                                    <th>Quando</th>
-                                    <th>Efeito</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td><strong style="color: var(--gold);">Sucesso crítico</strong></td><td>Superar a CD em 10 ou mais</td><td>Você cria o item e <strong>recupera 1 dos materiais</strong> gastos, à sua escolha.</td></tr>
-                                <tr><td><strong>Falha normal</strong></td><td>Não atingir a CD</td><td>Você não cria o item, mas <strong>conserva os materiais</strong> e pode tentar de novo.</td></tr>
-                                <tr><td><strong style="color: var(--accent-red);">Falha crítica</strong></td><td>Ficar 10 ou mais abaixo da CD</td><td>Você <strong>perde todos os materiais</strong> da receita.</td></tr>
-                            </tbody>
-                        </table>
-                        </div>
+                        <p><strong style="color: var(--accent-red);">Falha crítica:</strong> ficar <strong>10 ou mais abaixo</strong> da CD. Você perde todos os materiais da receita.</p>
+                        <p><strong>Falha normal:</strong> você não cria o item, mas <strong>conserva os materiais</strong> e pode tentar de novo.</p>
+                        <p><strong style="color: var(--gold);">Sucesso crítico:</strong> superar a CD em <strong>10 ou mais</strong>. Você <strong>recupera 1 dos materiais</strong> gastos à sua escolha.</p>
                         <ul>
                             <li><strong>Itens Craftáveis:</strong>
                                 <ul>
@@ -1333,30 +1343,25 @@
                             <thead>
                                 <tr>
                                     <th>Ação</th>
-                                    <th>Perícia</th>
-                                    <th>Efeito</th>
+                                    <th>Descrição</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td><strong>Guiar</strong> <small>(Max 1)</small></td>
-                                    <td>Sobrevivência (CD 15)</td>
-                                    <td>Ao suceder soma +2 ao sucesso do grupo e +1 para cada 5 pontos sobrepujantes.</td>
+                                    <td>Você está guiando os seus companheiros e deve suceder em um teste de <em>Sobrevivência</em> (CD 15), ao suceder soma +2 ao sucesso do grupo e +1 para cada 5 pontos sobrepujantes.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Motivar</strong></td>
-                                    <td>Interação Social: Motivar (CD 15)</td>
-                                    <td>Ao suceder soma +1 ao sucesso do grupo e +1 para cada 5 pontos sobrepujantes.</td>
+                                    <td>Você levanta os ânimos e a moral do grupo fazendo todos performarem melhor, rola um teste de <em>Interação Social(Motivar)</em> (CD 15), ao suceder soma +1 ao sucesso do grupo e +1 para cada 5 pontos sobrepujantes.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Vigiar</strong></td>
-                                    <td>Percepção (CD 15)</td>
-                                    <td>Ao suceder soma +1 ao sucesso do grupo e +1 para cada 5 pontos sobrepujantes.</td>
+                                    <td>Você observa os arredores ficando atento a ameaças e caminhos possíveis, rola um teste de <em>Percepção</em> (CD 15), ao suceder soma +1 ao sucesso do grupo e +1 para cada 5 pontos sobrepujantes.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Outros…</strong></td>
-                                    <td>Perícia apropriada (CD 15)</td>
-                                    <td>Se a ação for apropriada, ao suceder soma +1 ao sucesso do grupo e +1 para cada 5 pontos sobrepujantes.</td>
+                                    <td>Você ajuda com qualquer outra habilidade que possa contribuir com o sucesso do grupo, se a ação for apropriada, você rola a perícia aproximada (CD 15) ao suceder soma +1 ao sucesso do grupo e +1 para cada 5 pontos sobrepujantes.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1366,7 +1371,7 @@
                         </div>
                         
                         <h4>Consequências de Falha</h4>
-                        <p>Ao falhar em acumular os pontos necessários, o grupo rola 1d100:</p>
+                        <p>Ao falhar em acumular os pontos necessários, o grupo rola 1d100, o resultado define a consequência:</p>
                         
                         <table class="sistema-table">
                             <thead>
@@ -1385,6 +1390,10 @@
                                 <tr><td>100</td><td>O grupo evita todas as ameaças e consequências do fracasso.</td></tr>
                             </tbody>
                         </table>
+                        
+                        <div class="rule-box">
+                            <p><strong>Jornadas longas.</strong> Um trajeto de vários dias continua sendo um único teste de Jornada, com a Hostilidade do trecho mais hostil do caminho. Ao falhar, o grupo rola 1d100 para cada dia de viagem e soma as consequências. Cada noite consome 1 Comida de cada integrante; a cada noite sem comer, a <em>desnutrição</em> aumenta em 1 e o integrante não se recupera. A comodidade de todas as noites vem de um único teste de <em>Sobrevivência</em>. Ao fim do trajeto, cada integrante aplica de uma vez as consequências somadas e a recuperação das noites em que comeu.</p>
+                        </div>
                     </div>
                 </div>
                 
@@ -1408,7 +1417,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>Escorregadia</strong></td>
-                                    <td>A cada 3 m, faça um teste de <em>Reflexo</em> (CD 15), em caso de falha você fica <a href="condicoes.html#caido" class="keyword-link">Caído</a>.</td>
+                                    <td>A cada 3 m, faça um teste de <em>Reflexos</em> (CD 15), em caso de falha você fica <a href="condicoes.html#caido" class="keyword-link">Caído</a>.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Em Chamas</strong></td>
@@ -1496,7 +1505,7 @@
                         <p>Sua fé caminha junto da sua sanidade.</p>
                         <p>Ao se deparar com cenas: <strong>Tristes</strong>, <strong>Aterrorizantes</strong> ou <strong>Sobrenaturais</strong>, pode ser exigido um teste de <em>Vontade</em>, em caso de falha, reduzindo seu <a href="#status" class="keyword-link">Éter</a> proporcionalmente à intensidade da cena.</p>
                         <p>Lançar magias também reduz seu éter.</p>
-                        <p>Observar um aliado morrer, instantaneamente, exige um teste de <em>Vontade</em> (CD 20) ou perde <strong>2d6+3</strong> de Éter.</p>
+                        <p>Observar um aliado morrer, instantaneamente, exige um teste de <em>Vontade</em> (CD 20) ou perca <strong>2d6+3</strong> de Éter.</p>
                     </div>
                 </div>
 
@@ -1505,7 +1514,7 @@
                     <h3 id="exploracao-estresse">Estresse</h3>
                     <div class="content-card">
                         <p>Nem todo grupo é perfeito. Na verdade, a maioria não é. Combate entre jogadores pode acontecer e acarreta em estresse desnecessário para o grupo.</p>
-                        <p>Atacar um aliado de maneira direta, mesmo que não acerte, faz com que os dois agentes — tanto o agressor quanto o alvo — ganhem <strong>+1 de estresse</strong>.</p>
+                        <p>Atacar um aliado de maneira direta, mesmo que não acerte, faz com que os dois agentes, tanto o agressor quanto o alvo, ganhem <strong>+1 de estresse</strong>.</p>
                         <p>Descansar libera estresse: descansos curtos liberam 1 de estresse; descansos longos liberam todo o seu estresse de uma única vez.</p>
                         <p>Cada ponto de estresse, ao ser removido, te faz perder <strong>1d6 de Stamina e Éter</strong>.</p>
                     </div>
@@ -1515,6 +1524,7 @@
                     <h3 id="exploracao-khan-sins">Khan Sins</h3>
                     <div class="content-card">
                         <p>Pelos ermos de Khalkaria, Khan Sins é um jogo de apostas muito popular entre os locais e povos antigos de Kharavel.</p>
+                        <p>O jogo se chama "Khan Sins"</p>
                         <ul>
                             <li>O jogador primeiro, escolhe com quantos Sins entrar, limitado pelo teto de Sins da mesa.</li>
                             <li>O jogador rola 1d20 + Proficiência na perícia da mesa.</li>
@@ -1616,7 +1626,7 @@
                         <h4>Descanso Curto <small style="color: var(--text-muted);">(Max. 2 por dia)</small></h4>
                         <p>O grupo descansa por no mínimo <strong>30 minutos</strong> em um lugar seguro, e recupera <strong>2d6 de 2 Status</strong> a escolha de cada jogador.</p>
                         
-                        <p>Cada jogador pode optar por fazer uma ação diferente enquanto descansa, ao suceder na perícia respectiva, ganhando o benefício da ação:</p>
+                        <p>Cada jogador pode optar por fazer uma ação de descanso diferente enquanto descansa, ao suceder na perícia respectiva, ganhando o benefício da ação:</p>
                         
                         <table class="sistema-table">
                             <thead>
@@ -1647,11 +1657,6 @@
                                     <td>Requer Item: <em>Comida</em></td>
                                     <td>Você se alimenta recuperando suas forças, +2d6 de qualquer status.</td>
                                 </tr>
-                                <tr>
-                                    <td><strong>Outros…</strong></td>
-                                    <td>—</td>
-                                    <td>Ações criativas a critério do mestre.</td>
-                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1666,7 +1671,7 @@
                         <p>O alimento padrão de Khalkaria são as <strong>Comidas</strong> consumidas em descansos longos. Porém, se você se alimentar em uma taverna antes do descanso longo, por exemplo, não precisa comer no descanso longo.</p>
                         
                         <div class="warning-box">
-                            <p>Além disso, o grupo pode passar até 1 dia sem descansar. Passar o dia sem descansar pela segunda vez, faz todos os jogadores ficarem <a href="condicoes.html#exaustao" class="keyword-link">Exaustos 1</a> e assim por diante.</p>
+                            <p>Além disso, o grupo pode passar até 1 dia sem descansar. Passar o dia sem descansar pela segunda vez, faz todos os jogadores receberem <a href="condicoes.html#exaustao" class="keyword-link">Exaustão 1</a> e assim por diante.</p>
                         </div>
                     </div>
                 </div>
@@ -1696,11 +1701,11 @@
                             <thead>
                                 <tr>
                                     <th>Você ↓ / Oponente →</th>
-                                    <th>Miúdo</th>
-                                    <th>Pequeno</th>
-                                    <th>Médio</th>
-                                    <th>Grande</th>
-                                    <th>Gigantesco</th>
+                                    <th>Miúdo (SM)</th>
+                                    <th>Pequeno (P)</th>
+                                    <th>Médio (M)</th>
+                                    <th>Grande (G)</th>
+                                    <th>Gigantesco (GG)</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -1714,7 +1719,6 @@
                         </div>
                         
                         <h4>Ataque Natural</h4>
-                        <p>Toda criatura possui um dano corpo a corpo natural ele é calculado da seguinte maneira:</p>
                         
                         <table class="sistema-table">
                             <thead>
@@ -1773,7 +1777,7 @@
                 <div class="subsection" id="progressao-jogador">
                     <h3 id="progressao-do-jogador">Progressão do Jogador</h3>
                     <div class="content-card">
-                        <p>Os jogadores ganham benefícios principalmente de 5 eixos:</p>
+                        <p>Os jogadores ganham benefícios principalmente de 5 eixos.</p>
                         
                         <ol>
                             <li><strong>Classe</strong></li>
@@ -1783,7 +1787,7 @@
                             <li><strong><a href="bazar.html" class="keyword-link">O Bazar</a></strong></li>
                         </ol>
                         
-                        <p>A tabela a seguir mostra exatamente os benefícios que o jogador ganha em cada nível:</p>
+                        <p>A tabela a seguir mostra exatamente os benefícios que o jogador ganha em cada nível.</p>
                         
                         <table class="sistema-table">
                             <thead>
@@ -1801,22 +1805,22 @@
                                 </tr>
                                 <tr>
                                     <td><strong>2</strong></td>
-                                    <td>5 Técnicas de Classe, Técnicas Tier 1 de Classe, +4 Pontos do Limiar</td>
+                                    <td>5 Técnicas de Classe, Técnicas Tier 1 de Classe, +4 Pontos do Limiar, +2 Pontos de Atributo</td>
                                     <td>150</td>
                                 </tr>
                                 <tr>
                                     <td><strong>3</strong></td>
-                                    <td>6 Técnicas de Classe, 1 Marca de Classe, +4 Pontos do Limiar</td>
+                                    <td>6 Técnicas de Classe, 1 Marca de Classe, +4 Pontos do Limiar, +2 Pontos de Atributo</td>
                                     <td>400</td>
                                 </tr>
                                 <tr>
                                     <td><strong>4</strong></td>
-                                    <td>7 Técnicas de Classe, Técnicas Tier 2 de Classe, 2 Marcas de Classe, +4 Pontos do Limiar</td>
+                                    <td>7 Técnicas de Classe, Técnicas Tier 2 de Classe, 2 Marcas de Classe, +4 Pontos do Limiar, +2 Pontos de Atributo</td>
                                     <td>1000</td>
                                 </tr>
                                 <tr>
                                     <td><strong>5</strong></td>
-                                    <td>8 Técnicas de Classe, Técnicas Tier 3 de Classe, 3 Marcas de Classe, +4 Pontos do Limiar</td>
+                                    <td>8 Técnicas de Classe, Técnicas Tier 3 de Classe, 3 Marcas de Classe, +4 Pontos do Limiar, +2 Pontos de Atributo</td>
                                     <td>2000</td>
                                 </tr>
                             </tbody>
@@ -1832,7 +1836,7 @@
                         
                         <p>O XP de cada jogador pode diferir ao se dividirem e se submeterem a situações diferentes, já que XP não é universalmente dividido automaticamente.</p>
                         
-                        <p>A dificuldade da criatura (DC) define o XP ganho ao matá-la. Naturalmente, para definir o XP ganho em um combate, basta somar o XP de cada criatura morta.</p>
+                        <p>A dificuldade da criatura (DC) define o XP ganho ao matá-la. Naturalmente, para definir o XP ganho em um combate, basta somar o XP de cada criatura morta, assemelhando.</p>
                         
                         <div class="two-columns">
                             <div>
@@ -1964,7 +1968,7 @@
                         </div>
                         
                         <div class="warning-box">
-                            <p><strong>Transbordante:</strong> Vontade CD 15 ou falha no cast e perde o dobro de éter utilizado.</p>
+                            <p><strong>Transbordante:</strong> Efeito Máximo + Risco (<em>Vontade</em> CD 15 ou falha no cast e perde o dobro de éter utilizado)</p>
                         </div>
 
                         <div class="rule-box">
@@ -1974,14 +1978,14 @@
                             <p><strong>Magia sustentada:</strong> você só pode sustentar 1 magia por vez. O custo por turno é o que a magia diz; se não disser, é o custo da canalização.</p>
                         </div>
                         
-                        <h4>Efeito reduzido/ampliado/máximo</h4>
+                        <h4>Efeito reduzido/normal/ampliado/máximo</h4>
                         <p>Na descrição de cada magia encontra-se as características que são alteradas dependendo da intensidade da canalização.</p>
                         
                         <div style="overflow-x: auto;">
                         <table class="sistema-table">
                             <thead>
                                 <tr>
-                                    <th>Tipo</th>
+                                    <th>Tipo de Característica</th>
                                     <th>Contida</th>
                                     <th>Normal</th>
                                     <th>Ampliado</th>
@@ -2118,7 +2122,7 @@
                                 <tr>
                                     <td><strong>Acelerar</strong></td>
                                     <td>+5 Éter</td>
-                                    <td>Diminui o custo de ação em 1. (3→2→1→Reação→Ação Livre)</td>
+                                    <td>Diminui o custo de ação em 1.<br>3→2→1→Reação→Ação Livre</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -2215,8 +2219,8 @@
     <!-- BOTÃO VOLTAR AO TOPO -->
     <button class="back-to-top" id="backToTop" title="Voltar ao topo">↑</button>
     
-    <script src="../js/kh-ui.js?v=e634c6c1" data-kh-ui></script>
-    <script src="../js/main.js?v=e634c6c1"></script>
+    <script src="../js/kh-ui.js?v=3f82aa79" data-kh-ui></script>
+    <script src="../js/main.js?v=3f82aa79"></script>
     <script>
         // Botão Voltar ao Topo
         const backToTop = document.getElementById('backToTop');
@@ -2265,7 +2269,7 @@
             });
         });
     </script>
-    <script src="../js/utils.js?v=e634c6c1"></script>
-    <script src="../js/nav.js?v=e634c6c1" data-nav-js></script>
+    <script src="../js/utils.js?v=3f82aa79"></script>
+    <script src="../js/nav.js?v=3f82aa79" data-nav-js></script>
 </body>
 </html>

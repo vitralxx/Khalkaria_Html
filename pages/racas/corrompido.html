@@ -7,10 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/tokens.css?v=e634c6c1" data-tokens>
-    <link rel="stylesheet" href="../../css/style.css?v=e634c6c1">
-    <link rel="stylesheet" href="../../css/componentes.css?v=e634c6c1" data-componentes>
-    <link rel="stylesheet" href="../../css/racas.css?v=e634c6c1">
+    <link rel="stylesheet" href="../../css/tokens.css?v=3f82aa79" data-tokens>
+    <link rel="stylesheet" href="../../css/style.css?v=3f82aa79">
+    <link rel="stylesheet" href="../../css/componentes.css?v=3f82aa79" data-componentes>
+    <link rel="stylesheet" href="../../css/racas.css?v=3f82aa79">
     <style>
         @media(max-width:800px){.raca-header{grid-template-columns:1fr}}
         .raca-image-container{background:var(--bg-tertiary);border:1px solid var(--border-color);border-radius:12px;height:400px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);overflow:hidden}
@@ -49,7 +49,7 @@
         .corr-cost.plus{background:rgba(224,108,117,0.13);color:#e06c75;border:1px solid rgba(224,108,117,0.35)}
     </style>
     <script data-nav-boot>(function(){try{var s=JSON.parse(localStorage.getItem('khalkaria_nav')||'{}'),h=document.documentElement;if(s.trilho)h.setAttribute('data-nav','trilho');if(s.fechados&&s.fechados.length)h.setAttribute('data-nav-fechados',s.fechados.join(' '))}catch(e){}var m='',r=false;try{m=localStorage.getItem('khalkaria_movimento')}catch(e){}r=m==='reduzido';if(!r&&m!=='normal')try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}document.documentElement.setAttribute('data-movimento',r?'reduzido':'normal');var p=false;try{p=!(typeof KH_VIRADA!=='undefined'&&KH_VIRADA===false)&&!!localStorage}catch(e){}if(!p)try{p=localStorage.getItem('khalkaria_ficha_previa')==='1'}catch(e){}if(!p)try{var q=/[?&]ficha=([^&#]*)/.exec(location.search);p=!!q&&decodeURIComponent(q[1])==='v3'}catch(e){}if(p){var d='trilho';document.documentElement.setAttribute('data-ficha-previa','');try{if(localStorage.getItem('khalkaria_ficha3_dock')==='aberto')d='aberto'}catch(e){}document.documentElement.setAttribute('data-ficha3',d)}})()</script>
-    <link rel="stylesheet" href="../../css/ficha.css?v=e634c6c1" data-ficha-css>
+    <link rel="stylesheet" href="../../css/ficha.css?v=3f82aa79" data-ficha-css>
 </head>
 <body>
     <button class="menu-toggle">☰ Menu</button>
@@ -132,7 +132,9 @@
                     <h1>Corrompido</h1>
                     <p class="raca-tagline">Marcados pelo éter. A corrupção não é doença — é transformação.</p>
                     
-                    <p>Eles carregam fragmentos do plano místico em seus corpos. Veias que brilham sutilmente, olhos que refletem cores impossíveis, sussurros constantes no limite da audição. São temidos por muitos, estudados por Teurgos, e caçados por alguns.</p>
+                    <p>Os corrompidos são seres marcados pelo éter. Alguns nasceram assim - filhos de Teurgos que abusaram do Éter, descendentes de comunidades próximas à Grande Árvore, ou frutos de rituais proibidos. Outros se tornaram corrompidos ao longo da vida, expostos demais ao outro lado até que o outro lado deixou sua marca permanente.</p>
+                    <p>Eles carregam fragmentos do plano místico em seus corpos. Veias que brilham sutilmente, olhos que refletem cores impossíveis, sussurros constantes no limite da audição. São temidos por muitos, estudados por Teurgos, e caçados por alguns. A maioria esconde sua condição. Os que não escondem raramente vivem em paz.</p>
+                    <p>A corrupção não é doença - é transformação. E toda transformação tem um custo.</p>
                     
                     <div class="stats-grid">
                         <div class="stat-box">
@@ -175,11 +177,7 @@
             
             <div class="trait-card" data-kf-tipo="traco" data-kf-id="corrompido-receptaculo-natural" data-prever="traco:corrompido-receptaculo-natural"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Receptáculo Natural"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                 <h4>Receptáculo Natural</h4>
-                <ul>
-                    <li>Você pode conjurar duas magias de nível 1, de qualquer escola, sem um foco designado.</li>
-                    <li>Ao fazer isso, rola Vontade (CD 12), recebendo 1d4 de dano Psíquico em caso de falha.</li>
-                    <li>Escolha-as dentre as listas de magia nível 1.</li>
-                </ul>
+                <p>Você pode conjurar duas magias de nível 1 de qualquer escola sem um foco designado, mas ao fazer isso rola Vontade (CD 12), recebendo 1d4 de dano Psíquico em caso de falha. Escolha-as dentre as listas de magia nível 1.</p>
             </div>
             
             <div class="trait-card" data-kf-tipo="traco" data-kf-id="corrompido-sussurros-1x-descanso-curto" data-prever="traco:corrompido-sussurros-1x-descanso-curto"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Sussurros (1x/Descanso Curto)"></button><span class="ent-alca" hidden aria-hidden="true"></span>
@@ -194,7 +192,7 @@
             <div class="trait-card" data-kf-tipo="traco" data-kf-id="corrompido-natureza-dubia" data-prever="traco:corrompido-natureza-dubia"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Natureza Dúbia"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                 <h4>Natureza Dúbia</h4>
                 <ul>
-                    <li>Você possui -2 em testes de interação social (exceto intimidação) com seres humanoides que desconfiem de você.</li>
+                    <li>Você possui -2 em testes de interação social(Qualquer), menos intimidação, com seres humanoides que desconfiem de você.</li>
                     <li>Emana misticidade naturalmente, sendo facilmente percebido por magias que detectem isso.</li>
                 </ul>
             </div>
@@ -224,7 +222,7 @@
                         <tr data-kf-tipo="corrupcao" data-kf-id="corrompido-sangue-morto" data-prever="corrupcao:corrompido-sangue-morto"><td><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Sangue Morto"></button><span class="ent-alca" hidden aria-hidden="true"></span>Sangue Morto</td><td>+5 Éter Máximo. +5 Stamina Máxima.</td><td><span class="corr-cost minus">-1</span></td></tr>
                         <tr data-kf-tipo="corrupcao" data-kf-id="corrompido-carne-protetora" data-prever="corrupcao:corrompido-carne-protetora"><td><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Carne Protetora"></button><span class="ent-alca" hidden aria-hidden="true"></span>Carne Protetora</td><td>Agressores recebem 1d4 de dano Necrótico ao te acertarem.</td><td><span class="corr-cost minus">-1</span></td></tr>
                         <tr data-kf-tipo="corrupcao" data-kf-id="corrompido-sede-eterica" data-prever="corrupcao:corrompido-sede-eterica"><td><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Sede Etérica"></button><span class="ent-alca" hidden aria-hidden="true"></span>Sede Etérica</td><td>Ao reduzir uma criatura a 0 de Saúde, recupere 1d4 de Éter ou Stamina.</td><td><span class="corr-cost minus">-1</span></td></tr>
-                        <tr data-kf-tipo="corrupcao" data-kf-id="corrompido-premonicao-eterica" data-prever="corrupcao:corrompido-premonicao-eterica"><td><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Premonição Etérica"></button><span class="ent-alca" hidden aria-hidden="true"></span>Premonição Etérica</td><td>+1 Evasão. Seu dado da perícia Defender se torna um 2d6, ao invés de 1d10.</td><td><span class="corr-cost minus">-2</span></td></tr>
+                        <tr data-kf-tipo="corrupcao" data-kf-id="corrompido-premonicao-eterica" data-prever="corrupcao:corrompido-premonicao-eterica"><td><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Premonição Etérica"></button><span class="ent-alca" hidden aria-hidden="true"></span>Premonição Etérica</td><td>+1 Evasão. Treinamento em Defender.</td><td><span class="corr-cost minus">-2</span></td></tr>
                         <tr data-kf-tipo="corrupcao" data-kf-id="corrompido-reservatorio-de-eter" data-prever="corrupcao:corrompido-reservatorio-de-eter"><td><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Reservatório de Éter"></button><span class="ent-alca" hidden aria-hidden="true"></span>Reservatório de Éter</td><td>1x/Descanso curto, concentrando-se por 5 min. Você restaura (Nível)d8 de Stamina e Éter.</td><td><span class="corr-cost minus">-2</span></td></tr>
                         <tr data-kf-tipo="corrupcao" data-kf-id="corrompido-receptaculo-menor" data-prever="corrupcao:corrompido-receptaculo-menor"><td><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Receptáculo Menor"></button><span class="ent-alca" hidden aria-hidden="true"></span>Receptáculo Menor</td><td>Pode conjurar magias com 1 modulação grátis da respectiva escola da magia. Usos (1+Mod. Sabedoria)/Descanso Longo.</td><td><span class="corr-cost minus">-2</span></td></tr>
                         <tr data-kf-tipo="corrupcao" data-kf-id="corrompido-chama-de-eter" data-prever="corrupcao:corrompido-chama-de-eter"><td><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Chama de Éter"></button><span class="ent-alca" hidden aria-hidden="true"></span>Chama de Éter</td><td>Ataques desarmados causam +1d6 de dano Necrótico.</td><td><span class="corr-cost minus">-2</span></td></tr>
@@ -268,9 +266,9 @@
             </div>
         </main>
     </div>
-    <script src="../../js/kh-ui.js?v=e634c6c1" data-kh-ui></script>
-    <script src="../../js/main.js?v=e634c6c1"></script>
-    <script src="../../js/utils.js?v=e634c6c1"></script>
-    <script src="../../js/nav.js?v=e634c6c1" data-nav-js></script>
+    <script src="../../js/kh-ui.js?v=3f82aa79" data-kh-ui></script>
+    <script src="../../js/main.js?v=3f82aa79"></script>
+    <script src="../../js/utils.js?v=3f82aa79"></script>
+    <script src="../../js/nav.js?v=3f82aa79" data-nav-js></script>
 </body>
 </html>

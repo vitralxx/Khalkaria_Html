@@ -44,7 +44,7 @@
    "tipo": "corrupcao",
    "nome": "Premonição Etérica",
    "icone": null,
-   "resumo": "+1 Evasão. Seu dado da perícia Defender se torna um 2d6, ao invés de 1d10.",
+   "resumo": "+1 Evasão. Treinamento em Defender.",
    "raca": "corrompido",
    "grupo": "poder",
    "custo": -2,

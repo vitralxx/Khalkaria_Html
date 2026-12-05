@@ -11,7 +11,7 @@
    "tipo": "raca",
    "nome": "Humano",
    "icone": null,
-   "resumo": "Adaptáveis, numerosos e determinados. +1 em dois atributos 9m mov. Estilos: Simples, Estudioso, Rebelde, Popular",
+   "resumo": "Adaptáveis, numerosos e determinados. +1 em dois atributos 9m mov. Estilos: Simples, Estudioso, Durão, Popular",
    "pagina": "racas/humano.html"
   },
   {
@@ -19,7 +19,7 @@
    "tipo": "raca",
    "nome": "Anão",
    "icone": null,
-   "resumo": "Robustos e inflexíveis como a rocha. +2 Con -1 Des 7,5m mov. Clãs: Krichama, Caxon",
+   "resumo": "Robustos e inflexíveis como a rocha. +2 Con -1 Int 7,5m mov. Clãs: Krichama, Caxon",
    "pagina": "racas/anao.html"
   },
   {
@@ -27,7 +27,7 @@
    "tipo": "raca",
    "nome": "Dryad",
    "icone": null,
-   "resumo": "Árvore e carne entrelaçadas. +2 Des/Con -1 Sab 10,5m mov. Subespécies: Florescura, Cascaferro",
+   "resumo": "Árvore e carne entrelaçadas. +2 Des/Con -1 Sab/Int 10,5m mov. Subespécies: Florescura, Cascaferro",
    "pagina": "racas/dryad.html"
   },
   {
@@ -43,7 +43,7 @@
    "tipo": "raca",
    "nome": "Corrompido",
    "icone": null,
-   "resumo": "Marcados pelas forças primordiais. +2 Int/Sab -1 Con 9m mov. Graus: Tocado, Alterado, Consumido",
+   "resumo": "Marcados pelas forças primordiais. +2 Int/Sab -1 Con/For 9m mov. Sistema: A Corrupção",
    "pagina": "racas/corrompido.html"
   },
   {

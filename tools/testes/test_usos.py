@@ -107,7 +107,10 @@ class Usos(unittest.TestCase):
             self.assertNotIn(x['id'], self.cat)
             classe = x['classe']
             d = ler(f'data/classes/{classe}.json')
-            junto = ' '.join(gerar_usos.textos_recurso(d['classe']['recurso']))
+            # o recurso e as características da classe (o Mapa e o Pontapé do Batedor final)
+            junto = ' '.join(gerar_usos.textos_recurso(d['classe'].get('recurso')) +
+                             [t for c in d['classe'].get('caracteristicas') or [] if isinstance(c, dict)
+                              for t in gerar_usos.textos_recurso(c.get('texto'))])
             for tr in x['trechos']:
                 self.assertIn(tr, junto, x['id'])
 
@@ -128,10 +131,10 @@ class Usos(unittest.TestCase):
             'espadachim-sentenca-final': ('longo', 1),   # custoTexto "... · 1x/Descanso Longo"
             'espadachim-trebado': ('longo', 3),          # "(3x/descanso longo)"
             'alquimista-constructo-de-combate': ('curto', 2),
-            'brutalista-comando-tatico': ('rodada', 2),  # "2 vezes por rodada"
+            'batedor-rasgar-o-mapa': ('turno', 2),       # "2x/Turno" (o Comando Tático virou escala 1/2/3 no Notion)
             'brutalista-hoje-nao': ('longo', 1),         # "Uma vez por descanso longo"
             'monge-insurgencia': ('turno', 1),
-            'batedor-olho-no-lance': ('cena', 1),
+            'inseto-louva-a-deus': ('combate', 1),       # "1 vez por combate" (o Olho no Lance saiu com o Batedor final)
         }
         for i, esperado in casos.items():
             r = self.doc['porId'][i]
@@ -140,13 +143,14 @@ class Usos(unittest.TestCase):
     def test_recusas_viram_decisao_do_pedro(self):
         # o leitor sozinho recusa estes; as respostas do Pedro (03 §18) os resolvem
         doc, _ = gerar_usos.gerar(RAIZ)
-        self.assertEqual(doc['naoParseados'], [], 'sobrou texto sem decisão')
+        # O sync de 2026-12-05 trouxe 5 usos em escala por campo ("1/2/3 vezes", "(1x/2x)", "1/1/2"): o leitor não
+        # decide e eles esperam o Pedro. A lista é nominal: um não lido novo continua derrubando o teste.
+        PENDENTES_ESCALA = ['brutalista-comando-tatico', 'brutalista-fortaleza-de-aco', 'brutalista-frenesi',
+                            'monge-cadeia-de-golpes', 'monge-concentracao-do-mestre']
+        self.assertEqual(sorted(x['id'] for x in doc['naoParseados']), PENDENTES_ESCALA, 'sobrou texto sem decisão')
         dec = {x['id']: x for x in doc['decididos']}
-        for i in ('batedor-conexoes-duvidosas', 'artilheiro-projetil-envenenado', 'limiar-vidente', 'abismo-desejo-sombrio'):
+        for i in ('batedor-cobra', 'artilheiro-projetil-envenenado', 'limiar-vidente', 'abismo-desejo-sombrio'):
             self.assertIn(i, dec)
-        self.assertEqual(doc['porId']['brutalista-frenesi']['max']['porNivel'], {'1': 1, '4': 2})
-        f = doc['porId']['brutalista-fortaleza-de-aco']
-        self.assertEqual((f['periodo'], f['max']['termos'], f['max']['minimo']), ('combate', [{'mod': 'CON', 'fator': 1}], 1))
         self.assertEqual(doc['porId']['limiar-maos-abencoadas']['max']['termos'], [{'const': 3}])
         self.assertEqual(doc['aoDescansar']['automato-auto-reparador']['item'], 'Kit de Manutenção')
         for i, x in doc['aoDescansar'].items():

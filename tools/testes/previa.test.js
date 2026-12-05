@@ -185,10 +185,11 @@ test('render: selo em todo número não canônico, fonte de cada termo, ajuste m
   assert.doesNotMatch(segMov.slice(0, segMov.indexOf('data-caminho=', 10)), /kf3-selo/);
   assert.ok(ids[porCaminho['pericia.movimento.total']].includes('(usa o maior entre Mod.FOR e Mod.DES)'));
   // ajuste migrado: marcado no número, com o calculado ao lado e na lista de ajustes
+  // (calculado 18: Batedor final, Vitalidade 3)
   assert.match(html, /data-ajustado data-caminho="recurso\.saude\.max"/);
-  assert.match(html, /<span class="kf3-calc">calc\. 20<\/span>/);
-  assert.match(html, /Saúde máx\.<\/b>: valor fixo 22 · calculado 20 · <span class="kf3-selo kf3-selo-ajuste">migrado da v2<\/span>/);
-  assert.match(ids[porCaminho['recurso.saude.max']], /Ajuste migrado da v2: calculado 20 · ajustado 22/);
+  assert.match(html, /<span class="kf3-calc">calc\. 18<\/span>/);
+  assert.match(html, /Saúde máx\.<\/b>: valor fixo 22 · calculado 18 · <span class="kf3-selo kf3-selo-ajuste">migrado da v2<\/span>/);
+  assert.match(ids[porCaminho['recurso.saude.max']], /Ajuste migrado da v2: calculado 18 · ajustado 22/);
   // o recurso de classe do Espadachim (D105) é canônico e não é contador: as características, sem selo
   const v2 = JSON.parse(JSON.stringify(V2));
   v2.meta.classe = 'Espadachim'; v2.meta.ramo = '';
@@ -267,8 +268,16 @@ test('revisão F3c: categoria "outros" com nome; contador digitado na v2 num rec
   assert.match(h, /Força <span class="kf3-sub">Outros<\/span>/);
   assert.match(h, /Primordial <span class="kf3-sub">Outros<\/span>/);
   assert.doesNotMatch(h, /kf3-sub">outros</);
-  // Batedor tem medidor no contrato: fica o nome do contrato
-  assert.doesNotMatch(h, /nome digitado na v2/);
+  // classe com medidor no contrato (o Fluxo do Monge): fica o nome do contrato
+  const vm = JSON.parse(JSON.stringify(V2));
+  vm.meta.classe = 'Monge'; vm.meta.ramo = '';
+  vm.recursos.recursoClasse = { nome: 'Fluxo', atual: 2, max: 5 };
+  const hm = P.render(P.calcular(comV2(vm), dados())).html;
+  assert.match(hm, /<span class="kf3-rot">Fluxo máx\.<\/span>/);
+  assert.doesNotMatch(hm, /nome digitado na v2/);
+  // o Batedor final não tem o recurso (Mapa e Pontapé, sem contador) no contrato: fica o nome digitado
+  // na v2, marcado, e o máximo da v2 como ajuste migrado (nunca some)
+  assert.match(h, /<span class="kf3-rot">Instinto <span class="kf3-sub">\(nome digitado na v2; recurso sem nome no contrato\)<\/span><\/span><span class="kf3-val"><span class="kf3-sub">atual 2<\/span><span class="kh-conta kf3-conta" tabindex="0" aria-describedby="[^"]+" data-ajustado data-caminho="recurso\.classe\.max"><b class="kf3-v">5<\/b>/);
   const v2 = JSON.parse(JSON.stringify(V2));
   v2.meta.classe = 'Espadachim'; v2.meta.ramo = '';
   v2.recursos.recursoClasse = { nome: 'Foco', atual: 1, max: 4 };

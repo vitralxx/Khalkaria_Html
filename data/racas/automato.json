@@ -72,7 +72,7 @@
     "arNatural": [],
     "tecnologias": {
       "titulo": "Sistema de Tecnologias",
-      "iniciais": "Começa com 2 tecnologias Tier 1.",
+      "iniciais": "Começa com 2 tecnologias Tier 1 de Autômato dentre as abaixo, podendo evoluir sua maquina conforme encontra tecnologias em lojas ou outros lugares.",
       "limite": "2 + mod. Constituição",
       "substituicao": "Pode substituir tecnologias em descansos curtos.",
       "tiers": [
@@ -127,7 +127,7 @@
       "tipo": "trait-card",
       "opentag": "<div class=\"trait-card\">",
       "nome": "Corpo Mecânico",
-      "corpo": "\n                <h4>Corpo Mecânico</h4>\n                <ul>\n                    <li>Você é <strong>imune</strong> a efeitos biológicos: Sangramento, Envenenamento, doenças.</li>\n                    <li>É <strong>vulnerável (2x dano)</strong> a dano elemental.</li>\n                    <li>Se alimenta de sucata.</li>\n                </ul>\n            "
+      "corpo": "\n                <h4>Corpo Mecânico</h4>\n                <ul>\n                    <li>Você é <strong>imune</strong> a efeitos biológicos como: Sangramento, Envenenamento, doenças.</li>\n                    <li>É <strong>vulnerável (2x dano)</strong> a dano elemental.</li>\n                    <li>Se alimenta de sucata.</li>\n                </ul>\n            "
     },
     {
       "id": "automato-automanutencao",
@@ -159,7 +159,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Acesso à Biblioteca Autômata",
-      "corpo": "\n                    <div><h5>Acesso à Biblioteca Autômata</h5><p class=\"desc\">Banco de dados público dos autômatos.</p></div>\n                    <div class=\"effect\">Treinado em Conhecimento.</div>\n                    <div class=\"price\">Não comprável</div>\n                "
+      "corpo": "\n                    <div><h5>Acesso à Biblioteca Autômata</h5><p class=\"desc\">Possui conhecimento de diversos tópicos por meio de um banco de dados público dos autômatos.</p></div>\n                    <div class=\"effect\">Treinado em Conhecimento.</div>\n                    <div class=\"price\">Não comprável</div>\n                "
     },
     {
       "id": "automato-sensor-de-proximidade",
@@ -167,7 +167,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Sensor de Proximidade",
-      "corpo": "\n                    <div><h5>Sensor de Proximidade</h5><p class=\"desc\">Detecta mudanças no ar e vibrações.</p></div>\n                    <div class=\"effect\">Não pode ser <em>Desprevenido</em>.</div>\n                    <div class=\"price\">Incomum</div>\n                "
+      "corpo": "\n                    <div><h5>Sensor de Proximidade</h5><p class=\"desc\">Você detecta mudanças no ar e vibrações.</p></div>\n                    <div class=\"effect\">Não pode ser <em>Desprevenido</em>.</div>\n                    <div class=\"price\">Incomum</div>\n                "
     },
     {
       "id": "automato-fibra-de-carbono",
@@ -175,7 +175,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Fibra de Carbono",
-      "corpo": "\n                    <div><h5>Fibra de Carbono</h5><p class=\"desc\">Exoesqueleto fabricado com fibra de carbono.</p></div>\n                    <div class=\"effect\">+1 Evasão.</div>\n                    <div class=\"price\">Incomum</div>\n                "
+      "corpo": "\n                    <div><h5>Fibra de Carbono</h5><p class=\"desc\">Seu Exoesqueleto foi fabricado com fibra de carbono.</p></div>\n                    <div class=\"effect\">+1 Evasão.</div>\n                    <div class=\"price\">Incomum</div>\n                "
     },
     {
       "id": "automato-suspensoes-lubrificadas",
@@ -183,7 +183,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Suspensões Lubrificadas",
-      "corpo": "\n                    <div><h5>Suspensões Lubrificadas</h5><p class=\"desc\">Incrivelmente aerodinâmico e eficiente ao correr.</p></div>\n                    <div class=\"effect\">+3m de movimento.</div>\n                    <div class=\"price\">Incomum</div>\n                "
+      "corpo": "\n                    <div><h5>Suspensões Lubrificadas</h5><p class=\"desc\">Você é incrivelmente aerodinâmico e eficiente ao correr.</p></div>\n                    <div class=\"effect\">+3m de movimento.</div>\n                    <div class=\"price\">Incomum</div>\n                "
     },
     {
       "id": "automato-sistema-de-reconhecimento-de-ameacas",
@@ -191,7 +191,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Sistema de Reconhecimento de Ameaças",
-      "corpo": "\n                    <div><h5>Sistema de Reconhecimento de Ameaças</h5><p class=\"desc\">Algoritmo de análise de movimentos inimigos.</p></div>\n                    <div class=\"effect\">+1 ao atacar criaturas hostis. Pode rolar Atacar com Inteligência ao invés de Força/Destreza.</div>\n                    <div class=\"price\">Exótico</div>\n                "
+      "corpo": "\n                    <div><h5>Sistema de Reconhecimento de Ameaças</h5><p class=\"desc\">Você possui um algoritmo de reconhecimento de ameaças que te ajuda a analisar movimentos inimigos.</p></div>\n                    <div class=\"effect\">Você possui +1 ao atacar criaturas hostis. Adicionalmente, pode rolar Atacar com Inteligência ao invés de Força/Destreza.</div>\n                    <div class=\"price\">Exótico</div>\n                "
     },
     {
       "id": "automato-nucleo-duplo",
@@ -199,7 +199,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Núcleo-Duplo",
-      "corpo": "\n                    <div><h5>Núcleo-Duplo</h5><p class=\"desc\">Núcleo de energia substituto.</p></div>\n                    <div class=\"effect\">Ao ser reduzido a 0 vida, fica com 1. Quebra ao usar; conserto com teste de Ofício(Engenharia) CD 15, uma vez por descanso longo.</div>\n                    <div class=\"price\">Exótico</div>\n                "
+      "corpo": "\n                    <div><h5>Núcleo-Duplo</h5><p class=\"desc\">Você possui um núcleo de energia substituto que te mantém de pé nos piores momentos.</p></div>\n                    <div class=\"effect\">Ao ser reduzido a 0 de vida, fica com 1 de vida. Ao utilizar, quebra a tecnologia, podendo ser consertada ao suceder em um teste de Ofício(Engenharia) CD 15, você pode realizar esse teste todo descanso longo, uma vez.</div>\n                    <div class=\"price\">Exótico</div>\n                "
     },
     {
       "id": "automato-braco-balistico",
@@ -207,7 +207,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Braço Balístico",
-      "corpo": "\n                    <div><h5>Braço Balístico</h5><p class=\"desc\">Mecanismo de disparo oculto no antebraço.</p></div>\n                    <div class=\"effect\">Arma a distância simples integrada. Não pode ser desarmado. Recarrega com Munição de Fogo a cada combate, ao invés de Virotes/Flechas. Causa +2d6 de dano de Fogo.</div>\n                    <div class=\"price\">Exótico</div>\n                "
+      "corpo": "\n                    <div><h5>Braço Balístico</h5><p class=\"desc\">Seu antebraço se reconfigura, revelando um mecanismo de disparo oculto.</p></div>\n                    <div class=\"effect\">Você possui uma arma a distância simples integrada no seu braço, você não pode ser desarmado, mas deve recarregar, gastando 1 Item:Munição de Fogo, a cada combate, ao invés de 1 Item:Virotes/Flechas.Essa arma causa +2d6 de dano de Fogo</div>\n                    <div class=\"price\">Exótico</div>\n                "
     },
     {
       "id": "automato-lamina-retratil",
@@ -215,7 +215,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Lâmina Retrátil",
-      "corpo": "\n                    <div><h5>Lâmina Retrátil</h5><p class=\"desc\">Lâmina afiada emerge do pulso.</p></div>\n                    <div class=\"effect\">Arma marcial leve +1 integrada no antebraço. Pega com ação livre. Causa +1d10 de dano Cortante.</div>\n                    <div class=\"price\">Luxária</div>\n                "
+      "corpo": "\n                    <div><h5>Lâmina Retrátil</h5><p class=\"desc\">Uma lâmina afiada emerge do seu pulso com um estalo metálico.</p></div>\n                    <div class=\"effect\">Você possui uma arma marcial leve +1 integrada no seu antebraço. Você pode pegá-la com uma ação livre. Essa arma causa +1d10 de dano Cortante.</div>\n                    <div class=\"price\">Luxária</div>\n                "
     },
     {
       "id": "automato-capacitores-de-energia",
@@ -223,7 +223,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Capacitores de Energia",
-      "corpo": "\n                    <div><h5>Capacitores de Energia</h5><p class=\"desc\">Reserva energética para adrenalina.</p></div>\n                    <div class=\"effect\">Sobrecarrega (1 ação): +1d6 dano de Força por 3 rodadas. Ao final, recebe 2d4 dano Elemental (Eletricidade).</div>\n                    <div class=\"price\">Luxária</div>\n                "
+      "corpo": "\n                    <div><h5>Capacitores de Energia</h5><p class=\"desc\">Você possui uma reserva energética para momentos de adrenalina.</p></div>\n                    <div class=\"effect\">Pode sobrecarregar seu corpo com energia gastando uma ação. Durante 3 rodadas recebe +1d6 de dano de força em ataques. Ao final, recebe 2d4 de dano Elemental(Eletricidade).</div>\n                    <div class=\"price\">Luxária</div>\n                "
     },
     {
       "id": "automato-auto-reparador",
@@ -231,7 +231,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Auto-Reparador",
-      "corpo": "\n                    <div><h5>Auto-Reparador</h5><p class=\"desc\">Órgão-biônico que aproveita sucata.</p></div>\n                    <div class=\"effect\">Cria 1 Kit de Manutenção por descanso longo.</div>\n                    <div class=\"price\">Luxária</div>\n                "
+      "corpo": "\n                    <div><h5>Auto-Reparador</h5><p class=\"desc\">Seu organismo aproveita sucata remanescente de suas refeições para criar materiais de reparo.</p></div>\n                    <div class=\"effect\">Você possui um órgão-biônico que cria 1 Item:Kit de manutenção por descanso longo.</div>\n                    <div class=\"price\">Luxária</div>\n                "
     },
     {
       "id": "automato-lendas-mecanicas",
@@ -247,7 +247,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Módulo de Linguagem",
-      "corpo": "\n                    <div><h5>Módulo de Linguagem</h5><p class=\"desc\">Tremenda quantidade de informação linguística.</p></div>\n                    <div class=\"effect\">Você entende todas as línguas (mas não necessariamente sabe falar elas).</div>\n                    <div class=\"price\">Não comprável</div>\n                "
+      "corpo": "\n                    <div><h5>Módulo de Linguagem</h5><p class=\"desc\">Um pequeno dispositivo que possui uma tremenda quantidade de informação linguística.</p></div>\n                    <div class=\"effect\">Você entende todas as línguas, mas não necessariamente sabe falar elas.</div>\n                    <div class=\"price\">Não comprável</div>\n                "
     },
     {
       "id": "automato-scanner-de-condicao",
@@ -255,7 +255,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Scanner de Condição",
-      "corpo": "\n                    <div><h5>Scanner de Condição</h5><p class=\"desc\">Lentes que avaliam criaturas.</p></div>\n                    <div class=\"effect\">Observar (1 Ação): descobre saúde %, evasão e habilidades já usadas.</div>\n                    <div class=\"price\">Não comprável</div>\n                "
+      "corpo": "\n                    <div><h5>Scanner de Condição</h5><p class=\"desc\">Essas lentes avaliam criaturas e conseguem determinar seus sinais vitais, defesas e linguagem corporal.</p></div>\n                    <div class=\"effect\">Pode observar uma criatura(1 Ação) para descobrir: Sua saúde aproximada em porcentagem, sua evasão e a descrição de suas habilidades(Que já foram utilizadas)</div>\n                    <div class=\"price\">Não comprável</div>\n                "
     },
     {
       "id": "automato-backup",
@@ -263,7 +263,7 @@
       "tipo": "tech-card",
       "opentag": "<div class=\"tech-card\">",
       "nome": "Backup",
-      "corpo": "\n                    <div><h5>Backup</h5><p class=\"desc\">Caixa preta com visor pequeno.</p></div>\n                    <div class=\"effect\">Registra todas as memórias. Ao morrer, pode ser importada em um novo corpo de Autômato.</div>\n                    <div class=\"price\">Não comprável</div>\n                "
+      "corpo": "\n                    <div><h5>Backup</h5><p class=\"desc\">Uma caixa preta com um visor pequeno.</p></div>\n                    <div class=\"effect\">Essa caixa registra todas as suas memórias ao ser integrada na sua máquina, ao morrer, ela ainda carrega sua consciência e memorias podendo ser importada em um novo corpo de Autômato.</div>\n                    <div class=\"price\">Não comprável</div>\n                "
     },
     {
       "id": "automato-achar-tecnologias-em-lojas",
@@ -271,7 +271,7 @@
       "tipo": "rule-box",
       "opentag": "<div class=\"rule-box\">",
       "nome": "🎲 Achar Tecnologias em Lojas",
-      "corpo": "\n                <h4>🎲 Achar Tecnologias em Lojas</h4>\n                <p style=\"color: var(--text-muted); font-size: 0.9rem;\">Role d100 ao entrar em uma loja que possa ter tecnologias:</p>\n                <table class=\"d100-table\">\n                    <tr><th>d100</th><th>Resultado</th></tr>\n                    <tr><td>1-79</td><td>O vendedor não possui nada.</td></tr>\n                    <tr><td>80-89</td><td>Encontra 1 tecnologia. Role 1d12.</td></tr>\n                    <tr><td>90-99</td><td>Encontra 2 tecnologias. Role 2d12.</td></tr>\n                    <tr><td>100</td><td>Encontra 3 tecnologias. Role 3d12.</td></tr>\n                </table>\n                <p style=\"color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;\">Ao encontrar tecnologias, role 1d12 o resultado determina qual tecnologia é a partir do tier 1. Encontrando mais de uma tecnologia e rolando um d12 igual, role novamente. As tecnologias de Tier 5 não podem ser obtidas em lojas e não entram na rolagem.</p>\n            "
+      "corpo": "\n                <h4>🎲 Achar Tecnologias em Lojas</h4>\n                <p style=\"color: var(--text-muted); font-size: 0.9rem;\">Tecnologias avançadas são itens Exóticos, isso significa que elas são bastante valiosas e complexas, dificultando sua procura por elas. Poucos vendedores vendem esses objetos, então ao entrar em uma loja que possa potencialmente ter tecnologias de autômato, role um d100 e se suceder role 1d12 que definira qual tecnologia o vendedor possui:</p>\n                <table class=\"d100-table\">\n                    <tr><th>d100</th><th>Resultado</th></tr>\n                    <tr><td>1-79</td><td>O vendedor não possui nada.</td></tr>\n                    <tr><td>80-89</td><td>Você encontra uma tecnologia perdida em meio aos itens dessa loja. Role 1d12.</td></tr>\n                    <tr><td>90-99</td><td>Você encontra duas tecnologias perdidas em meio aos itens dessa loja. Role 2d12.</td></tr>\n                    <tr><td>100</td><td>Você encontra três tecnologias perdidas em meio aos itens dessa loja. Role 3d12.</td></tr>\n                </table>\n                <p style=\"color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;\">Ao encontrar tecnologias, role 1d12 o resultado determina qual tecnologia é a partir do tier 1. Encontrando mais de uma tecnologia e rolando um d12 igual, role novamente. As tecnologias de Tier 5 não podem ser obtidas em lojas e não entram na rolagem.</p>\n            "
     }
   ]
 }

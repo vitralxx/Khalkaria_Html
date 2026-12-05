@@ -17,7 +17,7 @@
       ]
     },
     "cd": {
-      "texto": "10 + (Destreza ou Força) + Constituição",
+      "texto": "10 + (Mod. Destreza ou Força) + Mod. Constituição",
       "base": 10,
       "termos": [
         [
@@ -59,11 +59,11 @@
       },
       "escolha": {
         "quantidade": "1 + Mod.Int",
-        "opcoesTexto": "Movimento, Fortitude, Sobrevivência, Intimidação, Reflexos",
+        "opcoesTexto": "Movimento, Fortitude, Motivar, Intimidação, Reflexos",
         "opcoes": [
           "movimento",
           "fortitude",
-          "sobrevivencia",
+          "motivar",
           "intimidacao",
           "reflexos"
         ],
@@ -86,40 +86,28 @@
     "progressao": {
       "colunas": [
         "Nível",
-        "Técnicas",
-        "Técnicas de Ramo",
-        "Marcas"
+        "Conteúdo"
       ],
       "linhas": [
         [
           "1",
-          "4 Técnicas",
-          "—",
-          "—"
+          "4 Técnicas, 1° Campo (1/2/3)"
         ],
         [
           "2",
-          "5 Técnicas",
-          "Tier 1",
-          "—"
+          "5 Técnicas, Técnica de Ramo (Tier 1)"
         ],
         [
           "3",
-          "6 Técnicas",
-          "Tier 1",
-          "1 Marca"
+          "6 Técnicas, 1 Marca, 2° Campo (1/2/3)"
         ],
         [
           "4",
-          "7 Técnicas",
-          "Tier 1, 2",
-          "2 Marcas"
+          "7 Técnicas, Técnica de Ramo (Tier 1, 2), 2 Marcas"
         ],
         [
           "5",
-          "8 Técnicas",
-          "Tier 1, 2, 3",
-          "3 Marcas"
+          "8 Técnicas, Técnica de Ramo (Tier 1, 2 e 3), 3 Marcas, 3° Campo (1/2/3)"
         ]
       ]
     },
@@ -143,19 +131,19 @@
         "id": "espadachim-proficiencia-com-espadas",
         "nome": "⚔️ Proficiência com Espadas",
         "texto": [
-          "Acostumado a se sustentar em apenas um tipo de dano, possui especialidade em causar dano cortante. Você ignora (Ar = ao seu nível) em ataques com espada (arma corpo a corpo que causa dano Cortante), adicionalmente você ignora resistência a dano Cortante a partir do nível 3."
+          "Acostumado a se sustentar em apenas um tipo de dano, possui especialidade em causar dano cortante.<br>Você ignora (Ar = ao seu nível) ao causar dano <strong>Cortante</strong>, adicionalmente você ignora resistência a dano Cortante a partir do nível 3."
         ]
       },
       {
         "id": "espadachim-marca-do-duelo",
         "nome": "🎯 Marca do Duelo",
         "texto": [
-          "O Espadachim é o mestre duelista, mantendo foco unitário em um único alvo antes de partir para o próximo. Ele marca o próximo alvo que pretende assassinar. Você pode manter <strong>1 Marca do Duelo</strong> ativa:"
+          "O Espadachim é o mestre duelista. Mantendo foco unitário em um único alvo antes de partir para o próximo.<br>Ele marca o próximo alvo que pretende assassinar.<br>O espadachim pode manter ativa <strong>1 Marca do Duelo:</strong>"
         ],
         "itens": [
-          "Marque uma criatura que você possa ver com <strong>1 ação</strong>, em até <strong>9 m</strong>.",
+          "Marque uma criatura que você possa ver com 1 ação em até 9 m.",
           "Contra o alvo marcado você tem <strong>+1 Atacar e +1 Defender</strong>. No nível 3, <strong>+2 Atacar e +2 Defender</strong>. No nível 5, <strong>+3 Atacar e +3 Defender</strong>.",
-          "Se o alvo marcado morrer, você pode marcar um novo alvo como <strong>reação</strong> imediatamente.",
+          "Se o alvo marcado morrer, você pode marcar um novo alvo com uma <strong>reação</strong> imediatamente.",
           "Você só pode ter uma Marca ativa."
         ],
         "escalaDe": "marca-do-duelo",
@@ -183,23 +171,29 @@
         "id": "espadachim-ramo-do-guarda-lamina",
         "chave": "guarda",
         "nome": "🛡️ Ramo do Guarda-Lâmina",
+        "subtitulo": "Retaliação e Defesa",
         "descricao": "Você jurou um voto que transcende meras palavras — sua lâmina permanece embainhada até que o sangue precise ser derramado. Num mundo onde a violência é moeda corrente e a morte espreita em cada esquina escura, você aprendeu que revelar sua arma cedo demais é desperdiçar o elemento surpresa. Sua filosofia é simples: observe, aguarde, e quando a lâmina finalmente cantar, que seja o último som que seu inimigo ouvirá. Você não busca glória nos campos de batalha — busca justiça silenciosa, executada com precisão cirúrgica. Aqueles que subestimam sua contenção descobrem tarde demais que a paciência do Guarda-Lâmina é apenas a calmaria antes da tempestade de aço."
       },
       {
         "id": "espadachim-ramo-do-oprimido",
         "chave": "oprimido",
         "nome": "💢 Ramo do Oprimido",
+        "subtitulo": "Agressão e Dano bruto",
         "descricao": "Você cresceu sob o peso do desprezo alheio. Cada insulto, cada olhar de desdém, cada porta fechada alimentou a brasa que agora arde como forja em seu peito. Num mundo onde os fortes pisoteiam os fracos e a corrupção rasteja até os corações mais nobres, você aprendeu que gentileza é fraqueza e piedade é luxo. Sua lâmina não conhece contenção — ela existe para fazer seus opressores provarem o gosto do próprio sangue misturado ao metal que você empunha com ódio concentrado. Você não luta por honra ou justiça; luta porque a raiva é a única emoção que nunca te traiu, e cada golpe que desfere é uma declaração visceral de que você se recusa a ser quebrado novamente."
       },
       {
         "id": "espadachim-ramo-do-exilado-bebado",
         "chave": "exilado",
         "nome": "🍺 Ramo do Exilado Bêbado",
+        "subtitulo": "Precisão e Crítico",
         "descricao": "A sociedade nunca soube o que fazer com você. Talvez tenha sido alguma substância proibida que primeiro tocou seus lábios, ou talvez você simplesmente tenha nascido deslocado — um estranho em qualquer lugar que pisasse. O álcool, ironicamente, tornou-se sua âncora: onde outros perdem controle, você encontra clareza. Cada gole acalma os tremores de um passado que prefere esquecer e aguça seus sentidos para o presente que importa. Nas tavernas e vielas sombrias, dizem que você luta melhor embriagado do que a maioria dos soldados sóbrios — e estão certos. Sua lâmina dança com uma imprevisibilidade calculada, cada movimento aparentemente descuidado escondendo uma precisão mortal que só você compreende."
       }
     ],
     "ramosTexto": [
-      "Os ramos são caminhos irreversíveis que definem seu personagem. Você escolhe <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5) ao longo da progressão. É aceitável misturar os 3 ramos."
+      "Os ramos são caminhos, características únicas do seu personagem, diferente das técnicas, são <strong>irreversíveis</strong>.",
+      "<strong>Marcas:</strong> Que construiu ao longo da sua vida, moldando sua PERSONALIDADE.",
+      "<strong>Técnicas:</strong> Que aprendeu ao longo do seu treinamento definindo seu ESTILO DE AGIR.",
+      "É extremamente aceitável que você <strong>misture os 3 ramos</strong>, respeitando a exclusividade do ramo a cada tier. Ao longo da criação do seu personagem você escolherá: <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5)."
     ],
     "ramosRegra": {
       "marcas": 3,
@@ -244,118 +238,22 @@
         "nivel": null,
         "usos": null
       }
-    ]
+    ],
+    "tier3": {
+      "aviso": "As ultimates de Khalkaria, ainda não são definitivas, o conteúdo a seguir pode, e provavelmente vai, conter técnicas desatualizadas e números absurdos. <strong>Kha</strong> agradece pela compreensão.",
+      "regra": "O Tier 3 provê ultimates, que só podem ser utilizadas 1 vez por descanso longo."
+    }
   },
   "cards": [
-    {
-      "id": "espadachim-leitura-de-batalha",
-      "tipo": "technique-card",
-      "nome": "Leitura de Batalha",
-      "corpo": "<div class=\"technique-header\"><h4>Leitura de Batalha</h4><div class=\"technique-cost\"><span class=\"action\">Passiva</span></div></div><p>Ao atacar um inimigo com a <strong>Marca do Duelo</strong> você tem +3 atacar.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "Passiva"
-    },
-    {
-      "id": "espadachim-peso-do-fracasso",
-      "tipo": "technique-card",
-      "nome": "Peso do Fracasso",
-      "corpo": "<div class=\"technique-header\"><h4>Peso do Fracasso</h4><div class=\"technique-cost\"><span class=\"action\">Passiva</span></div></div><p>Retaliar um inimigo com a <strong>Marca do Duelo</strong> causa +(Nível)d6 de dano Cortante.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "Passiva"
-    },
-    {
-      "id": "espadachim-limiar-da-morte",
-      "tipo": "technique-card",
-      "nome": "Limiar da Morte",
-      "corpo": "<div class=\"technique-header\"><h4>Limiar da Morte</h4><div class=\"technique-cost\"><span class=\"action\">Passiva</span></div></div><p>Ao estar com ≤ 50% Saúde, seus ataques contra <strong>a Marca do Duelo</strong> causam +2d6 de dano Cortante.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "Passiva"
-    },
     {
       "id": "espadachim-pedra-de-amolar",
       "tipo": "technique-card",
       "nome": "Pedra de Amolar",
-      "corpo": "<div class=\"technique-header\"><h4>Pedra de Amolar</h4><div class=\"technique-cost\"><span class=\"action\">Descanso Curto</span></div></div><p>Você pode gastar sua ação de descanso curto para Amolar a sua espada, ela passa a causar +1d4 de dano Cortante, porém apenas durante o próximo combate, após isso ela volta ao normal.</p>",
+      "corpo": "<div class=\"technique-header\"><h4>Pedra de Amolar</h4><div class=\"technique-cost\"><span class=\"action\">Ação de Descanso Curto</span></div></div><p>Você pode gastar sua ação de descanso curto para Amolar a sua espada, ela passa a causar +1/2/3d4 de dano Cortante, porém apenas durante o próximo combate, após isso ela volta ao normal.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "Descanso Curto"
-    },
-    {
-      "id": "espadachim-respiro-do-espadachim",
-      "tipo": "technique-card",
-      "nome": "Respiro do Espadachim",
-      "corpo": "<div class=\"technique-header\"><h4>Respiro do Espadachim</h4><div class=\"technique-cost\"><span class=\"action\">1 Ação</span></div></div><p>Em combate, recupera Stamina igual ao seu Mod. de Constituição +1d4 e recebe +2 Defender até o início do seu próximo turno. (Max. 1 vez por turno)</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "1 Ação"
-    },
-    {
-      "id": "espadachim-lamina-rapida",
-      "tipo": "technique-card",
-      "nome": "Lâmina Rápida",
-      "corpo": "<div class=\"technique-header\"><h4>Lâmina Rápida</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">1 Ação</span></div></div><p>Ataque duas vezes como 1 ação. Esses ataques não podem receber <em>retaliação.</em></p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "5 Stamina · 1 Ação"
-    },
-    {
-      "id": "espadachim-corte-diagonal",
-      "tipo": "technique-card",
-      "nome": "Corte Diagonal",
-      "corpo": "<div class=\"technique-header\"><h4>Corte Diagonal</h4><div class=\"technique-cost\"><span class=\"stamina\">3 Stamina</span><span class=\"action\">Ação Livre</span></div></div><p>Seu próximo ataque tem +2 no acerto. Adicionalmente, se seu próximo ataque acertar um inimigo com a <strong>Marca do Duelo</strong> adiciona <strong><em>Sangramento 1</em></strong>.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "3 Stamina · Ação Livre"
-    },
-    {
-      "id": "espadachim-x1",
-      "tipo": "technique-card",
-      "nome": "x1",
-      "corpo": "<div class=\"technique-header\"><h4>x1</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">2 Ações</span></div></div><p>Você foca toda sua concentração em um único alvo em até 9 m que esteja com <strong>a Marca do Duelo</strong>.<br>Enquanto o alvo estiver isolado por ao menos, 1,5 m de qualquer outro inimigo<br>você recebe os seguintes benefícios contra o inimigo com a <strong>Marca do Duelo:<br>• +1d10</strong> dano Cortante<br>• Vantagem ao Atacar.<br>Ao trocar o alvo da <strong>Marca do Duelo</strong>, você perde os efeitos e precisa utilizar essa <strong>Técnica</strong> novamente.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "5 Stamina · 2 Ações"
-    },
-    {
-      "id": "espadachim-oportunista",
-      "tipo": "technique-card",
-      "nome": "Oportunista",
-      "corpo": "<div class=\"technique-header\"><h4>Oportunista</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">Ação Livre</span></div></div><p>Você pode como ação livre reduzir a PMA para -3, ao invés de -5, nesta rodada.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "5 Stamina · Ação Livre"
-    },
-    {
-      "id": "espadachim-quebrar-postura",
-      "tipo": "technique-card",
-      "nome": "Quebrar Postura",
-      "corpo": "<div class=\"technique-header\"><h4>Quebrar Postura</h4><div class=\"technique-cost\"><span class=\"stamina\">3 Stamina</span><span class=\"action\">Ação Livre</span></div></div><p>Ao acertar um alvo com a <strong>Marca do Duelo</strong>, ele perde sua reação até o fim da rodada. O alvo ainda pode bloquear ou retaliar, mas perde a reação logo em seguida se for acertado.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "3 Stamina · Ação Livre"
-    },
-    {
-      "id": "espadachim-ponto-fraco",
-      "tipo": "technique-card",
-      "nome": "Ponto Fraco",
-      "corpo": "<div class=\"technique-header\"><h4>Ponto Fraco</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">Passiva</span></div></div><p>Ao atacar um inimigo <em>Exposto</em>, você pode como uma ação livre gastar 5 de Stamina para manter a condição no inimigo, mesmo após atacar.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "5 Stamina · Passiva"
+      "custoTexto": "Ação de Descanso Curto"
     },
     {
       "id": "espadachim-passo-afiado",
@@ -368,40 +266,140 @@
       "custoTexto": "2 Stamina · Ação Livre"
     },
     {
-      "id": "espadachim-corta-luz",
+      "id": "espadachim-corte-diagonal",
       "tipo": "technique-card",
-      "nome": "Corta-Luz",
-      "corpo": "<div class=\"technique-header\"><h4>Corta-Luz</h4><div class=\"technique-cost\"><span class=\"stamina\">3 Stamina</span><span class=\"action\">Reação</span></div></div><p>Quando você errar um ataque, pode realizar um segundo ataque contra o mesmo alvo, com −2.</p>",
+      "nome": "Corte Diagonal",
+      "corpo": "<div class=\"technique-header\"><h4>Corte Diagonal</h4><div class=\"technique-cost\"><span class=\"stamina\">3 Stamina</span><span class=\"action\">Ação Livre</span></div></div><p>Seu próximo ataque tem +1/2/3 no acerto. Se seu próximo ataque acertar um inimigo com a <strong>Marca do Duelo</strong> adiciona <em><strong>Sangramento 1/2/3</strong></em>.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "3 Stamina · Ação Livre"
+    },
+    {
+      "id": "espadachim-quebrar-postura",
+      "tipo": "technique-card",
+      "nome": "Quebrar Postura",
+      "corpo": "<div class=\"technique-header\"><h4>Quebrar Postura</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">Ação Livre</span></div></div><p>Ao acertar um alvo com a <strong>Marca do Duelo</strong>, ele perde sua reação até o fim da rodada. O alvo não pode Defender ou Retaliar quaisquer próximos ataques nessa rodada após perder a reação.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "5 Stamina · Ação Livre"
+    },
+    {
+      "id": "espadachim-oportunista",
+      "tipo": "technique-card",
+      "nome": "Oportunista",
+      "corpo": "<div class=\"technique-header\"><h4>Oportunista</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">Ação Livre</span></div></div><p>Você pode, como ação livre, reduzir a PMA para -3, ao invés de -5, nesta rodada.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "5 Stamina · Ação Livre"
+    },
+    {
+      "id": "espadachim-adrenalina",
+      "tipo": "technique-card",
+      "nome": "Adrenalina",
+      "corpo": "<div class=\"technique-header\"><h4>Adrenalina</h4><div class=\"technique-cost\"><span class=\"action\">Passiva</span></div></div><p>Ao atacar um inimigo com a <strong>Marca do Duelo</strong> você ganha 1/2/3 de Stamina.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Passiva"
+    },
+    {
+      "id": "espadachim-peso-do-fracasso",
+      "tipo": "technique-card",
+      "nome": "Peso do Fracasso",
+      "corpo": "<div class=\"technique-header\"><h4>Peso do Fracasso</h4><div class=\"technique-cost\"><span class=\"action\">Passiva</span></div></div><p><em>Retaliar</em> um inimigo com a <strong>Marca do Duelo</strong> causa +1/2/3d6 de dano Cortante.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Passiva"
+    },
+    {
+      "id": "espadachim-esperanca",
+      "tipo": "technique-card",
+      "nome": "Esperança",
+      "corpo": "<div class=\"technique-header\"><h4>Esperança</h4><div class=\"technique-cost\"><span class=\"action\">Passiva</span></div></div><p>Ao estar com ≤ 50% Saúde, seus ataques contra a <strong>Marca do Duelo</strong> causam +1/2/3d4 de dano Cortante.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Passiva"
+    },
+    {
+      "id": "espadachim-ponto-fraco",
+      "tipo": "technique-card",
+      "nome": "Ponto Fraco",
+      "corpo": "<div class=\"technique-header\"><h4>Ponto Fraco</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">1 Ação</span></div></div><p>Ao atacar um inimigo <em>Exposto</em>, você pode, como 1 ação, gastar 5 de Stamina para manter a condição <em>Exposto</em> no inimigo, mesmo após atacar.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "5 Stamina · 1 Ação"
+    },
+    {
+      "id": "espadachim-respiro-do-espadachim",
+      "tipo": "technique-card",
+      "nome": "Respiro do Espadachim",
+      "corpo": "<div class=\"technique-header\"><h4>Respiro do Espadachim</h4><div class=\"technique-cost\"><span class=\"action\">2 Ações</span></div></div><p>Em combate, como 2 ações recupere <strong>Stamina</strong> igual ao seu Mod. de Constituição + 1/2/3d4 e receba +1/2/3 <em>Defender</em> até o início do seu próximo turno. 1x/descanso curto</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "2 Ações"
+    },
+    {
+      "id": "espadachim-lamina-rapida",
+      "tipo": "technique-card",
+      "nome": "Lâmina Rápida",
+      "corpo": "<div class=\"technique-header\"><h4>Lâmina Rápida</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">X Ação(ões)</span></div></div><p>Ataque duas vezes com o custo de ação padrão da arma. Esses ataques não podem receber <em>retaliação.</em> Esses ataques estão sujeitos a <em>PMA</em>.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "5 Stamina · X Ação(ões)"
+    },
+    {
+      "id": "espadachim-brecha",
+      "tipo": "technique-card",
+      "nome": "Brecha",
+      "corpo": "<div class=\"technique-header\"><h4>Brecha</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">1 Ação ou Ação Livre</span></div></div><p>Ao acertar um ataque em um alvo não <em>exposto</em>, pode aplicar <em>Exposto</em> como 1 <strong>Ação</strong> e 5 <strong>Stamina</strong>.<br>Ao acertar um ataque em um alvo já <em>exposto</em>, pode adicionar <em>Sangramento 1</em> como <strong>Ação Livre</strong>. 1x/turno</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "5 Stamina · 1 Ação ou Ação Livre"
+    },
+    {
+      "id": "espadachim-duelo-ate-a-morte",
+      "tipo": "technique-card",
+      "nome": "Duelo Até a Morte",
+      "corpo": "<div class=\"technique-header\"><h4>Duelo Até a Morte</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">3 Ações</span></div></div><p>Você foca toda sua concentração em um único alvo em até 9 m que esteja com <strong>a Marca do Duelo</strong>.<br>Enquanto o alvo estiver isolado por ao menos, 1,5 m de qualquer outro inimigo<br>você recebe os seguintes benefícios contra o inimigo com a <strong>Marca do Duelo:</strong><br>  • <strong>+1/2/3d8</strong> dano Cortante.<br>  • <strong>Vantagem</strong> ao <em>Atacar</em>.<br>Ao trocar o alvo da <strong>Marca do Duelo</strong>, você perde os efeitos e precisa utilizar essa <strong>Técnica</strong> novamente.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "5 Stamina · 3 Ações"
+    },
+    {
+      "id": "espadachim-bilhete-de-entrada",
+      "tipo": "technique-card",
+      "nome": "Bilhete de Entrada",
+      "corpo": "<div class=\"technique-header\"><h4>Bilhete de Entrada</h4><div class=\"technique-cost\"><span class=\"stamina\">3 Stamina</span><span class=\"action\">Reação</span></div></div><p>Quando um inimigo entrar no seu alcance: pode atacar imediatamente com −5.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
       "custoTexto": "3 Stamina · Reação"
     },
     {
-      "id": "espadachim-bilhete-de-entrada",
+      "id": "espadachim-corta-luz",
       "tipo": "technique-card",
-      "nome": "Bilhete de Entrada",
-      "corpo": "<div class=\"technique-header\"><h4>Bilhete de Entrada</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">Reação</span></div></div><p>Quando um inimigo entrar no seu alcance: pode atacar imediatamente com −5.</p>",
+      "nome": "Corta-Luz",
+      "corpo": "<div class=\"technique-header\"><h4>Corta-Luz</h4><div class=\"technique-cost\"><span class=\"stamina\">3 Stamina</span><span class=\"action\">Reação</span></div></div><p>Quando você errar um ataque, pode realizar um segundo ataque contra o mesmo alvo, com os mesmos modificadores −5.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "5 Stamina · Reação"
-    },
-    {
-      "id": "espadachim-brecha",
-      "tipo": "technique-card",
-      "nome": "Brecha",
-      "corpo": "<div class=\"technique-header\"><h4>Brecha</h4><div class=\"technique-cost\"><span class=\"stamina\">5 Stamina</span><span class=\"action\">1 Ação ou Passiva</span></div></div><p>Ao acertar um ataque em um alvo não <em>exposto</em>, pode aplicar <em>Exposto</em> como 1 ação.<br>Adicionalmente, se o alvo já estiver <em>exposto</em>, pode adicionar <em>Sangramento 1</em> como ação livre. (Max. 1 vez por turno)</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "5 Stamina · 1 Ação ou Passiva"
+      "custoTexto": "3 Stamina · Reação"
     },
     {
       "id": "espadachim-disciplina",
       "tipo": "marca-card",
       "nome": "Disciplina",
-      "corpo": "<h5>Disciplina</h5><p class=\"flavor\">\"Você é frio e age apenas quando necessário.\"</p><p>Você é friamente disciplinado e segue um conjunto de valores difíceis de quebrar.</p><ul><li>Para cada 5 combates onde a Marca do Duelo te atacou antes de você atacá-la, você ganha +1 permanentemente em <strong>Vontade</strong>. (Máx. +5)</li><li>Na primeira vez em cada combate que você sofre um ataque antes de ter atacado, recupere Stamina igual ao seu Mod. Constituição.</li></ul>",
+      "corpo": "<h5>Disciplina</h5><p class=\"flavor\">\"Você é frio e age apenas quando necessário.\"</p><p>Você é friamente disciplinado e segue um conjunto de valores difíceis de quebrar.</p><ul><li>Para cada 5 combates onde a Marca do Duelo te atacou antes de você atacá-la, ganhe +1 permanentemente em <em>Vontade</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</li><li>Na primeira vez em cada combate que você sofre um ataque antes de ter atacado, recupere Stamina igual ao seu Mod. Constituição.</li></ul>",
       "grupo": "marca",
       "ramo": "espadachim-ramo-do-guarda-lamina",
       "tier": null,
@@ -411,11 +409,31 @@
       "id": "espadachim-caca-fardos",
       "tipo": "marca-card",
       "nome": "Caça Fardos",
-      "corpo": "<h5>Caça Fardos</h5><p class=\"flavor\">\"Você busca criaturas indignas, e as assassina com prazer.\"</p><p>Você é naturalmente benevolente e busca punir criaturas bestiais/monstruosas.</p><ul><li>Para cada 5 criaturas monstruosas ou malignas que você matou, você ganha +1 permanentemente em <strong>Sobrevivência</strong>. (Máx. +5)</li><li>Você consegue localizar a <strong>Marca do Duelo</strong> em qualquer situação, mesmo que ela esteja <em>invisível</em> ou <em>escondida</em>.</li></ul>",
+      "corpo": "<h5>Caça Fardos</h5><p class=\"flavor\">\"Você busca criaturas indignas, e as assassina com prazer.\"</p><p>Você é naturalmente benevolente e busca punir criaturas bestiais/monstruosas.</p><ul><li>Para cada 5 criaturas monstruosas ou malignas que você matou, ganhe +1 permanentemente em <em>Religião</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</li><li>Você consegue localizar a <strong>Marca do Duelo</strong> em qualquer situação, mesmo que ela esteja <em>invisível</em> ou <em>escondida</em>.</li></ul>",
       "grupo": "marca",
       "ramo": "espadachim-ramo-do-guarda-lamina",
       "tier": null,
       "custoTexto": null
+    },
+    {
+      "id": "espadachim-duelista-intocavel",
+      "tipo": "tier-technique",
+      "nome": "Duelista Intocável",
+      "corpo": "<h5>Duelista Intocável</h5><p class=\"meta\">Passiva</p><ul><li>Você se torna <em>Treinado</em> em <em><strong>Defender</strong></em>. Se já for <em>Treinado</em>, se torna <em>Experiente</em> e assim por diante.</li><li>Enquanto não tiver realizado ataques nesta rodada, você ganha <strong>Vantagem</strong> em testes de <em>Defender.</em></li></ul>",
+      "grupo": "ramo",
+      "ramo": "espadachim-ramo-do-guarda-lamina",
+      "tier": 1,
+      "custoTexto": "Passiva"
+    },
+    {
+      "id": "espadachim-guardar-a-lamina",
+      "tipo": "tier-technique",
+      "nome": "Guardar a Lâmina",
+      "corpo": "<h5>Guardar a Lâmina</h5><p class=\"meta\">1 Ação · 2 Stamina</p><ul><li>Até o início do seu próximo turno você ganha as seguintes vantagens:<ul><li>+2 <em>Defender</em></li><li>Sua primeira rolagem de <em><strong>Defender</strong></em> não gasta reação.</li></ul></li></ul>",
+      "grupo": "ramo",
+      "ramo": "espadachim-ramo-do-guarda-lamina",
+      "tier": 1,
+      "custoTexto": "1 Ação · 2 Stamina"
     },
     {
       "id": "espadachim-parry-perfeito",
@@ -426,26 +444,6 @@
       "ramo": "espadachim-ramo-do-guarda-lamina",
       "tier": 1,
       "custoTexto": "Ação Livre · 3 Stamina"
-    },
-    {
-      "id": "espadachim-duelista-intocavel",
-      "tipo": "tier-technique",
-      "nome": "Duelista Intocável",
-      "corpo": "<h5>Duelista Intocável</h5><p class=\"meta\">Passiva</p><ul><li>Você se torna <em>Treinado</em> em <strong>Defender</strong>. Se já for <em>Treinado</em>, se torna <em>Experiente</em> e assim por diante.</li><li>Enquanto não tiver realizado ataques nesta rodada, você ganha +5 em testes de <em>Defender.</em></li><li>Você ignora todo Ar (Armadura) ao <strong>Retaliar</strong>.</li></ul>",
-      "grupo": "ramo",
-      "ramo": "espadachim-ramo-do-guarda-lamina",
-      "tier": 1,
-      "custoTexto": "Passiva"
-    },
-    {
-      "id": "espadachim-guardar-a-lamina",
-      "tipo": "tier-technique",
-      "nome": "Guardar a Lâmina",
-      "corpo": "<h5>Guardar a Lâmina</h5><p class=\"meta\">1 Ação · 2 Stamina</p><ul><li>Até o início do seu próximo turno você ganha as seguintes vantagens:<ul><li>+2 Defender</li><li>Sua primeira retaliação não gasta reação</li></ul></li></ul>",
-      "grupo": "ramo",
-      "ramo": "espadachim-ramo-do-guarda-lamina",
-      "tier": 1,
-      "custoTexto": "1 Ação · 2 Stamina"
     },
     {
       "id": "espadachim-contra-guarda",
@@ -461,7 +459,7 @@
       "id": "espadachim-inimigo-mortal",
       "tipo": "tier-technique",
       "nome": "Inimigo Mortal",
-      "corpo": "<h5>Inimigo Mortal</h5><p class=\"meta\">1 Ação · 5 Stamina</p><ul><li>Até o início do seu próximo turno, você pode retaliar <strong>a Marca do Duelo</strong> até <strong>2</strong> vezes sem gastar reação.</li></ul>",
+      "corpo": "<h5>Inimigo Mortal</h5><p class=\"meta\">1 Ação · 5 Stamina</p><ul><li>Até o início do seu próximo turno, você pode retaliar <strong>a Marca do Duelo</strong> até <strong>2</strong> vezes sem gastar reação,<br>através da técnica <strong>Parry Perfeito</strong> ou normalmente pela reação retaliar.</li></ul>",
       "grupo": "ramo",
       "ramo": "espadachim-ramo-do-guarda-lamina",
       "tier": 2,
@@ -471,7 +469,7 @@
       "id": "espadachim-sentenca-final",
       "tipo": "ultimate-card",
       "nome": "Sentença Final",
-      "corpo": "<h5>Sentença Final</h5><p class=\"meta\">1 Ação · 10 Stamina · 1x/Descanso Longo</p><p class=\"quote\">\"A morte chega para todos os pecadores\"</p><p>Escolha 1 inimigo que esteja com <strong>a Marca do Duelo.</strong> Você e o inimigo são transportados para um plano impossível.<br>A única saída é evidente. A morte de um dos dois:</p><div class=\"effect-list\"><ul><li>Você e <strong>a Marca do Duelo</strong> são arrancados do campo de batalha para <strong><em>o Plano Místico</em></strong> até a morte de um dos dois.</li><li>Enquanto neste plano, as suas <strong>retaliações</strong> não gastam reação.</li></ul></div><div class=\"ultimate-cost\"><h6>⚠️ O Custo</h6><ul><li>Sua espada foi danificada. Perca 2d10 de Éter.</li><li>A <strong><em>Trama</em></strong> decidiu o seu destino.</li></ul></div>",
+      "corpo": "<h5>Sentença Final</h5><p class=\"meta\">1 Ação · 10 Stamina · 1x/Descanso Longo</p><p class=\"quote\">\"A morte chega para todos os pecadores\"</p><p>Escolha 1 inimigo que esteja com <strong>a Marca do Duelo.</strong> Você e o inimigo são transportados para um plano impossível.<br>A única saída é evidente. A morte de um dos dois:</p><div class=\"effect-list\"><ul><li>Você e <strong>a Marca do Duelo</strong> são arrancados do campo de batalha para <em><strong>o Plano Místico</strong></em> até a morte de um dos dois.</li><li>Enquanto neste plano, as suas <strong>retaliações</strong> não gastam reação.</li></ul></div><div class=\"ultimate-cost\"><h6>⚠️ O Custo</h6><ul><li>Sua espada foi danificada. Perca 2d10 de Éter.</li><li>A <em><strong>Trama</strong></em> decidiu o seu destino.</li></ul></div>",
       "grupo": "ultimate",
       "ramo": "espadachim-ramo-do-guarda-lamina",
       "tier": 3,
@@ -481,7 +479,7 @@
       "id": "espadachim-nostalgia",
       "tipo": "marca-card",
       "nome": "Nostalgia",
-      "corpo": "<h5>Nostalgia</h5><p class=\"flavor\">\"Como eles ousam ter te desrespeitado?\"</p><p>Você é rancoroso em seu cerne, guarda mais magoas do que deveria.</p><ul><li>Para cada 5 criaturas que te causaram dano e que você matou, você ganha +1 permanentemente em <strong>Intimidação</strong>. (Máx. +5)</li><li>Ao sofrer dano de uma criatura enquanto não tiver uma Marca do Duelo ativa, ela recebe a Marca do Duelo automaticamente. Adicionalmente, ao sofrer dano de uma criatura pode adicionar <strong>a Marca do Duelo</strong> a ela como uma reação.</li></ul>",
+      "corpo": "<h5>Nostalgia</h5><p class=\"flavor\">\"Como eles ousam ter te desrespeitado?\"</p><p>Você é rancoroso em seu cerne, guarda mais magoas do que deveria.</p><ul><li>Para cada 5 criaturas que te causaram dano e que você matou, ganhe +1 permanentemente em <em>Intimidação</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</li><li>Ao sofrer dano de uma criatura enquanto não tiver uma Marca do Duelo ativa, ela recebe a Marca do Duelo automaticamente. Adicionalmente, ao sofrer dano de uma criatura pode adicionar <strong>a Marca do Duelo</strong> a ela como uma reação.</li></ul>",
       "grupo": "marca",
       "ramo": "espadachim-ramo-do-oprimido",
       "tier": null,
@@ -491,7 +489,7 @@
       "id": "espadachim-vinganca",
       "tipo": "marca-card",
       "nome": "Vingança",
-      "corpo": "<h5>Vingança</h5><p class=\"flavor\">\"Raiva. O único prazer que nunca te traiu.\"</p><p>Você não consegue se controlar em não se vingar quando é desrespeitado.</p><ul><li>Para cada 5 combates que você terminou com menos da metade da Saúde, você ganha +1 permanentemente em <strong>Fortitude</strong>. (Máx. +5)</li><li>Ao ser reduzido a menos de 25% da Saúde, seus ataques causam +2d6 de dano Cortante até o fim do combate.</li></ul>",
+      "corpo": "<h5>Vingança</h5><p class=\"flavor\">\"Raiva. O único prazer que nunca te traiu.\"</p><p>Você não consegue se controlar em não se vingar quando é desrespeitado.</p><ul><li>Para cada 5 combates que você terminou com menos da metade da Saúde, ganhe +1 permanentemente em <em>Fortitude</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</li><li>Ao ser reduzido a menos de 25% da Saúde, seus ataques causam +2d6 de dano Cortante até o fim do combate.</li></ul>",
       "grupo": "marca",
       "ramo": "espadachim-ramo-do-oprimido",
       "tier": null,
@@ -501,7 +499,7 @@
       "id": "espadachim-furia-do-verme",
       "tipo": "tier-technique",
       "nome": "Fúria do Verme",
-      "corpo": "<h5>Fúria do Verme</h5><p class=\"meta\">Passiva</p><ul><li>Você se torna <em>Treinado</em> em <strong>Atacar</strong>. Se já for <em>Treinado</em>, se torna <em>Experiente</em> e assim por diante.</li><li>Seus ataques corpo a corpo causam +1d6 de dano Cortante.</li><li>No fim do seu turno, se você atacou, receba 1d4 de dano Primordial (não reduzível).</li></ul>",
+      "corpo": "<h5>Fúria do Verme</h5><p class=\"meta\">Passiva</p><ul><li>Você se torna <em>Treinado</em> em <em><strong>Intimidação</strong></em>. Se já for <em>Treinado</em>, se torna <em>Experiente</em> e assim por diante.</li><li>Ao acertar um ataque corpo a corpo na <strong>Marca do Duelo</strong>, pode gastar Stamina para adicionar +1d6 de dano<br>a cada 3 Stamina gastos. Máximo de dados adicionais = Nível.</li></ul>",
       "grupo": "ramo",
       "ramo": "espadachim-ramo-do-oprimido",
       "tier": 1,
@@ -511,7 +509,7 @@
       "id": "espadachim-adrenalina-sanguinea",
       "tipo": "tier-technique",
       "nome": "Adrenalina Sanguínea",
-      "corpo": "<h5>Adrenalina Sanguínea</h5><p class=\"meta\">Passiva</p><ul><li>Quando a <strong>Marca do Duelo</strong> for morta por você:<ul><li>Ganhe 1 Ação.</li><li>Recupere (Nível)d6 de Saúde.</li></ul></li></ul>",
+      "corpo": "<h5>Adrenalina Sanguínea</h5><p class=\"meta\">Passiva</p><ul><li>Quando a <strong>Marca do Duelo</strong> for morta por você:<ul><li>Ganhe 1 Ação. 1x/Turno</li><li>Recupere 1/2/3d6 de Saúde.</li></ul></li></ul>",
       "grupo": "ramo",
       "ramo": "espadachim-ramo-do-oprimido",
       "tier": 1,
@@ -531,7 +529,7 @@
       "id": "espadachim-carne-rasgada",
       "tipo": "tier-technique",
       "nome": "Carne Rasgada",
-      "corpo": "<h5>Carne Rasgada</h5><p class=\"meta\">Passiva</p><ul><li>Ao estar com menos da metade da vida, você ganha os seguintes benefícios:<ul><li>Seus ataques contra <strong>a Marca do Duelo</strong> causam <strong>+2d6</strong> de dano Cortante.</li><li>Você tem <em>resistência</em> a dano <strong><em>Ordinário</em></strong> contra <strong>a Marca do Duelo</strong>.</li></ul></li></ul>",
+      "corpo": "<h5>Carne Rasgada</h5><p class=\"meta\">Passiva</p><ul><li>Ao estar com menos da metade da vida, você ganha os seguintes benefícios:<ul><li>Seus ataques contra <strong>a Marca do Duelo</strong> causam <strong>+2/3d6</strong> de dano Cortante.</li><li>Você tem <em>resistência</em> a dano <em><strong>Ordinário</strong></em> contra <strong>a Marca do Duelo</strong>.</li></ul></li></ul>",
       "grupo": "ramo",
       "ramo": "espadachim-ramo-do-oprimido",
       "tier": 2,
@@ -541,7 +539,7 @@
       "id": "espadachim-massacre",
       "tipo": "tier-technique",
       "nome": "Massacre",
-      "corpo": "<h5>Massacre</h5><p class=\"meta\">1 Ação · 5 Stamina</p><ul><li>Faça 2 ataques corpo a corpo contra <strong>a Marca do Duelo.</strong> Se ambos acertarem:<ul><li>Você causa +2d6 de dano Cortante</li><li>O alvo recebe <em>Sangramento 1</em>.</li></ul></li></ul>",
+      "corpo": "<h5>Massacre</h5><p class=\"meta\">1 Ação · 5 Stamina</p><ul><li>Faça 2 ataques corpo a corpo contra <strong>a Marca do Duelo</strong>. Esses ataques estão sujeitos a <em>PMA</em>. Se ambos acertarem:<ul><li>Você causa <strong>+2/3d6</strong> de dano Cortante</li><li>O alvo recebe <em>Sangramento 1</em>.</li></ul></li></ul>",
       "grupo": "ramo",
       "ramo": "espadachim-ramo-do-oprimido",
       "tier": 2,
@@ -551,7 +549,7 @@
       "id": "espadachim-cicatrizes",
       "tipo": "ultimate-card",
       "nome": "Cicatrizes",
-      "corpo": "<h5>Cicatrizes</h5><p class=\"meta\">1 Ação · 10 Stamina · 1x/Descanso Longo</p><p class=\"quote\">\"A dor, nunca foi sua inimiga. Mas sim, sua arma\"</p><p>Você entra em um estado epifânico onde você se desprende das amarras da dor por completo:</p><div class=\"effect-list\"><ul><li>Durante 3 rodadas você não pode ser reduzido abaixo de 1 de Saúde.</li></ul></div><div class=\"ultimate-cost\"><h6>⚠️ O Custo</h6><ul><li>Enquanto nesse estado, anote todo dano que receber. Ao fim das 3 rodadas, você o recebe como dano <strong>Primordial</strong>.</li><li>A <strong><em>Trama</em></strong> decidiu o seu destino.</li></ul></div>",
+      "corpo": "<h5>Cicatrizes</h5><p class=\"meta\">1 Ação · 10 Stamina · 1x/Descanso Longo</p><p class=\"quote\">\"A dor, nunca foi sua inimiga. Mas sim, sua arma\"</p><p>Você entra em um estado epifânico onde você se desprende das amarras da dor por completo:</p><div class=\"effect-list\"><ul><li>Durante 3 rodadas você não pode ser reduzido abaixo de 1 de Saúde.</li></ul></div><div class=\"ultimate-cost\"><h6>⚠️ O Custo</h6><ul><li>Enquanto nesse estado, anote todo dano que receber. Ao fim das 3 rodadas, você o recebe como dano <strong>Primordial</strong>.</li><li>A <em><strong>Trama</strong></em> decidiu o seu destino.</li></ul></div>",
       "grupo": "ultimate",
       "ramo": "espadachim-ramo-do-oprimido",
       "tier": 3,
@@ -561,7 +559,7 @@
       "id": "espadachim-coragem-liquida",
       "tipo": "marca-card",
       "nome": "Coragem Líquida",
-      "corpo": "<h5>Coragem Líquida</h5><p class=\"flavor\">\"Seu corpo tropeça, sua lâmina não… Ou talvez\"</p><p>Você fica corajoso ao estar Bêbado e estranhamente sem vergonha.</p><ul><li>Para cada 5 combates que você saiu vitorioso e esteve sob a condição <em>Bêbado</em>, você ganha +1 permanentemente em <strong>Movimento</strong>. (Máx. +5)</li><li>Uma vez por rodada, se você errar um ataque: pode rolar novamente como ação livre.<br>Porém, se errar de novo, fica <em>exposto</em>.</li></ul>",
+      "corpo": "<h5>Coragem Líquida</h5><p class=\"flavor\">\"Seu corpo tropeça, sua lâmina não… Ou talvez\"</p><p>Você fica corajoso ao estar <em>Bêbado</em> e estranhamente sem vergonha.</p><ul><li>Para cada 5 combates que você saiu vitorioso e esteve sob a condição <em>Bêbado</em>, ganhe +1 permanentemente em <em>Reflexos</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</li><li>Uma vez por rodada, se você errar um ataque: pode rolar novamente como ação livre.<br>Porém, se errar de novo, fica <em>exposto</em>.</li></ul>",
       "grupo": "marca",
       "ramo": "espadachim-ramo-do-exilado-bebado",
       "tier": null,
@@ -571,47 +569,47 @@
       "id": "espadachim-blefe-do-bebado",
       "tipo": "marca-card",
       "nome": "Blefe do Bêbado",
-      "corpo": "<h5>Blefe do Bêbado</h5><p class=\"flavor\">\"Você consegue extrapolar todos os limites e, às vezes, sair impune com isso.\"</p><p>Você nunca admite seu vício em bebidas e possui um sério problema com mentiras.</p><ul><li>Para cada 5 mentiras que você fez alguém acreditar, você ganha +1 permanentemente em <strong>Enganação</strong>. (Máx. +5)</li><li>Mentir lhe faz bem. Sempre que suceder em um teste de Enganação, recupere Mod. Constituição de Stamina.</li></ul>",
+      "corpo": "<h5>Blefe do Bêbado</h5><p class=\"flavor\">\"Você consegue extrapolar todos os limites e, às vezes, sair impune com isso.\"</p><p>Você nunca admite seu vício em bebidas e possui um sério problema com mentiras.</p><ul><li>Para cada 5 mentiras que você fez alguém acreditar, ganhe +1 permanentemente em <em>Enganação</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</li><li>Mentir lhe faz bem. Sempre que suceder em um teste de <em>Enganação</em>, recupere Mod. Constituição de Stamina.</li></ul>",
       "grupo": "marca",
       "ramo": "espadachim-ramo-do-exilado-bebado",
       "tier": null,
       "custoTexto": null
     },
     {
-      "id": "espadachim-golpe-torto",
-      "tipo": "tier-technique",
-      "nome": "Golpe Torto",
-      "corpo": "<h5>Golpe Torto</h5><p class=\"meta\">1 Ação · 3 Stamina</p><ul><li>Seu próximo ataque possui +2 Atacar, se acertar +3d6 de dano Cortante.<br>Se você errar, você fica <em>exposto</em>.</li></ul>",
-      "grupo": "ramo",
-      "ramo": "espadachim-ramo-do-exilado-bebado",
-      "tier": 1,
-      "custoTexto": "1 Ação · 3 Stamina"
-    },
-    {
-      "id": "espadachim-beber-ate-cair",
-      "tipo": "tier-technique",
-      "nome": "Beber até Cair",
-      "corpo": "<h5>Beber até Cair</h5><p class=\"meta\">1 Ação · 1 Item:Álcool</p><ul><li>Fique <em>Bêbado.</em> Adicionalmente, você ignora as adversidades da condição Bêbado descritas na tabela de Condições.<br>Os efeitos negativos concedidos por técnicas permanecem.</li></ul>",
-      "grupo": "ramo",
-      "ramo": "espadachim-ramo-do-exilado-bebado",
-      "tier": 1,
-      "custoTexto": "1 Ação · 1 Item:Álcool"
-    },
-    {
       "id": "espadachim-sorte-do-bebado",
       "tipo": "tier-technique",
       "nome": "Sorte do Bêbado",
-      "corpo": "<h5>Sorte do Bêbado</h5><p class=\"meta\">Passiva</p><ul><li>Você se torna <em>Treinado</em> em <strong>Qualquer Perícia</strong> à sua escolha. Se já for <em>Treinado</em>, se torna <em>Experiente</em> e assim por diante.</li><li>Enquanto Bêbado:<ul><li>Você tem margem de ameaça +1 em TODAS as rolagens.</li><li>+2 Atacar</li><li>+2 Evasão</li><li>Desvantagem em testes de resistência (Reflexos, Fortitude e Vontade).</li></ul></li></ul>",
+      "corpo": "<h5>Sorte do Bêbado</h5><p class=\"meta\">Passiva</p><ul><li>Você se torna <em>Treinado</em> em <em><strong>Qualquer Perícia</strong></em> à sua escolha. Se já for <em>Treinado</em>, se torna <em>Experiente</em> e assim por diante.</li><li>Enquanto <em>Bêbado</em>:<ul><li>Você tem margem de ameaça +1/2/3 em TODAS as rolagens, ou seja crita 19-20/18-20/17-20 em todas as perícias.</li><li>+1/2/3 Evasão</li></ul></li></ul>",
       "grupo": "ramo",
       "ramo": "espadachim-ramo-do-exilado-bebado",
       "tier": 1,
       "custoTexto": "Passiva"
     },
     {
+      "id": "espadachim-beber-ate-cair",
+      "tipo": "tier-technique",
+      "nome": "Beber até Cair",
+      "corpo": "<h5>Beber até Cair</h5><p class=\"meta\">3 Ações · 1 Item:Álcool ou 5 Stamina</p><ul><li>Fique <em>Bêbado.</em> Adicionalmente, você reduz as adversidades da condição <em>Bêbado</em> descritas na tabela de Condições, ao invés de <strong>desvantagem</strong> nas perícias citadas, você recebe -5 nelas enquanto <em>Bêbado</em>.</li></ul>",
+      "grupo": "ramo",
+      "ramo": "espadachim-ramo-do-exilado-bebado",
+      "tier": 1,
+      "custoTexto": "3 Ações · 1 Item:Álcool ou 5 Stamina"
+    },
+    {
+      "id": "espadachim-golpe-torto",
+      "tipo": "tier-technique",
+      "nome": "Golpe Torto",
+      "corpo": "<h5>Golpe Torto</h5><p class=\"meta\">1 Ação · 3 Stamina</p><ul><li>Seu próximo ataque possui +1/2/3 <em>Atacar</em>, se acertar causa +3/4/5d6 de dano Cortante.<br>Se você errar, você fica <em>Exposto</em>.</li></ul>",
+      "grupo": "ramo",
+      "ramo": "espadachim-ramo-do-exilado-bebado",
+      "tier": 1,
+      "custoTexto": "1 Ação · 3 Stamina"
+    },
+    {
       "id": "espadachim-trebado",
       "tipo": "tier-technique",
       "nome": "Trêbado",
-      "corpo": "<h5>Trêbado</h5><p class=\"meta\">Ação Livre · 5 Stamina</p><ul><li>Imediatamente após rolar um dado, você pode escolher gastar <strong>5</strong> de <strong>Stamina</strong> como ação livre<br>para rolar novamente esse mesmo <strong>teste de perícia.</strong> (<em>3x/descanso longo)</em></li></ul>",
+      "corpo": "<h5>Trêbado</h5><p class=\"meta\">Ação Livre · 5 Stamina</p><ul><li>Imediatamente após rolar um dado, você pode escolher gastar <strong>5</strong> de <strong>Stamina</strong> como ação livre<br>para rolar novamente esse mesmo <strong>teste de perícia.</strong> (<em>3x/descanso longo</em>)</li></ul>",
       "grupo": "ramo",
       "ramo": "espadachim-ramo-do-exilado-bebado",
       "tier": 2,
@@ -621,7 +619,7 @@
       "id": "espadachim-dobrar-a-aposta",
       "tipo": "tier-technique",
       "nome": "Dobrar a Aposta",
-      "corpo": "<h5>Dobrar a Aposta</h5><p class=\"meta\">Ação Livre · 3 Stamina</p><ul><li>Declare antes de atacar <strong>a Marca do Duelo</strong>.<ul><li>Se <strong>acertar</strong>:<ul><li>+4d6 de dano Cortante.</li></ul></li><li>Se <strong>errar</strong>:<ul><li>receba 2d6 de dano Primordial e fique <em>Exposto</em>.</li></ul></li></ul></li></ul>",
+      "corpo": "<h5>Dobrar a Aposta</h5><p class=\"meta\">Ação Livre · 3 Stamina</p><ul><li>Declare antes de atacar <strong>a Marca do Duelo</strong>.<ul><li>Se <strong>acertar</strong>:<ul><li>+4/6d6 de dano Cortante.</li></ul></li><li>Se <strong>errar</strong>:<ul><li>receba 2/4d6 de dano Primordial e fique <em>Exposto</em>.</li></ul></li></ul></li></ul>",
       "grupo": "ramo",
       "ramo": "espadachim-ramo-do-exilado-bebado",
       "tier": 2,
@@ -631,7 +629,7 @@
       "id": "espadachim-epifania",
       "tipo": "ultimate-card",
       "nome": "Epifania",
-      "corpo": "<h5>Epifania</h5><p class=\"meta\">1 Ação · 5 Stamina · 1x/Descanso Longo</p><p class=\"quote\">\"O corpo cambaleia, mas o destino tropeça junto\"</p><p>A bebida que antes corria em suas veias para te embebedar, agora lhe concede vidência sobre o futuro:</p><div class=\"effect-list\"><ul><li>Role 6d20 abertamente na mesa. Durante os próximos 10 minutos, toda rolagem sua usa esses dados à sua escolha.</li></ul></div><div class=\"ultimate-cost\"><h6>⚠️ O Custo</h6><ul><li>Você bebeu todo seu álcool. Perca 2d10 de Éter.</li><li>A <strong><em>Trama</em></strong> decidiu o seu destino.</li></ul></div>",
+      "corpo": "<h5>Epifania</h5><p class=\"meta\">1 Ação · 5 Stamina · 1x/Descanso Longo</p><p class=\"quote\">\"O corpo cambaleia, mas o destino tropeça junto\"</p><p>A bebida que antes corria em suas veias para te embebedar, agora lhe concede vidência sobre o futuro:</p><div class=\"effect-list\"><ul><li>Role 6d20 abertamente na mesa. Durante os próximos 10 minutos, toda rolagem sua usa esses dados à sua escolha.</li></ul></div><div class=\"ultimate-cost\"><h6>⚠️ O Custo</h6><ul><li>Você bebeu todo seu álcool. Perca 2d10 de Éter.</li><li>A <em><strong>Trama</strong></em> decidiu o seu destino.</li></ul></div>",
       "grupo": "ultimate",
       "ramo": "espadachim-ramo-do-exilado-bebado",
       "tier": 3,

@@ -309,8 +309,8 @@ BLOCOS_SISTEMA = {
         'Desvantagem: Role 2d20 e use o menor resultado.',
         'Vantagem e desvantagem não se acumulam',
         'elas se anulam e você rola normalmente',
-        'Crítico e falha crítica valem para o dado que você usou.',
-        'que usa dado próprio, role esse dado duas vezes',
+        'Na vantagem ou desvantagem, crítico e falha crítica valem apenas para dado que prevalece.',   # Notion 2026-12-04
+        'que usa dado(s) próprio(s), role esse(s) dado(s) duas vezes e escolha o resultado mais alto/mais baixo.',
     ],
     'D82 custo mínimo de magia': [
         'toda conjuração custa no mínimo 1 Éter',

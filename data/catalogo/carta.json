@@ -27,16 +27,6 @@
    "reqTexto": null
   },
   {
-   "id": "limiar-treinamento-focado",
-   "tipo": "carta",
-   "nome": "Treinamento Focado",
-   "icone": "🌍",
-   "resumo": "Escolha 2 perícias. Aumente 1 nível de treinamento nelas. (Essa carta sempre está no pool universal)",
-   "categoria": "universal",
-   "req": [],
-   "reqTexto": null
-  },
-  {
    "id": "limiar-reservas-profundas",
    "tipo": "carta",
    "nome": "Reservas Profundas",
@@ -82,6 +72,16 @@
    "nome": "Reflexos Aguçados",
    "icone": "🌍",
    "resumo": "Aumente 2 níveis de treinamento em Iniciativa",
+   "categoria": "universal",
+   "req": [],
+   "reqTexto": null
+  },
+  {
+   "id": "limiar-treinamento-focado",
+   "tipo": "carta",
+   "nome": "Treinamento Focado",
+   "icone": "🌍",
+   "resumo": "Escolha 2 perícias. Aumente 1 nível de treinamento nelas. (Essa carta sempre está no pool universal)",
    "categoria": "universal",
    "req": [],
    "reqTexto": null
@@ -316,7 +316,7 @@
    "tipo": "carta",
    "nome": "Passos do Vento",
    "icone": "🎯",
-   "resumo": "Seu movimento aumenta em +3 m. Você não provoca ataques de oportunidade. Adicionalmente, saltar custa 1 ação",
+   "resumo": "Seu movimento aumenta em +3 m. Você não provoca ataques de oportunidade. Adicionalmente, saltar custa 1 ação.",
    "categoria": "destreza",
    "req": [
     {
@@ -631,7 +631,7 @@
    "tipo": "carta",
    "nome": "Mente Tática",
    "icone": "📚",
-   "resumo": "Ao rolar qualquer perícia, você pode pagar 5 de Stamina para aumentar 1 nível de treinamento nela. (Acumulativo)",
+   "resumo": "Ao rolar qualquer perícia, você pode pagar 5 de Stamina para aumentar 1 nível de treinamento nela. (Acumulativo, até Lendário)",
    "categoria": "int",
    "req": [
     {
@@ -661,7 +661,7 @@
    "tipo": "carta",
    "nome": "Cérebro Enciclopédico",
    "icone": "📚",
-   "resumo": "Aumente 2 níveis de treinamento em Conhecimento. Adicionalmente, Você pode fazer testes de Conhecimento sobre qualquer tópico",
+   "resumo": "Aumente 2 níveis de treinamento em Conhecimento. Adicionalmente, Você pode fazer testes de Conhecimento sobre qualquer tópico.",
    "categoria": "int",
    "req": [
     {
@@ -676,7 +676,7 @@
    "tipo": "carta",
    "nome": "Comandante de Guerra",
    "icone": "📚",
-   "resumo": "Aumente 2 níveis de treinamento em Motivar. Você pode usar a perícia motivar no lugar de Convencer. Adicionalmente, 1x/rodada (1 ação): Um aliado em 9m ataca imediatamente como reação com +2 em Atacar.",
+   "resumo": "Aumente 2 níveis de treinamento em Motivar. Você pode usar a perícia motivar no lugar de Convencimento. Adicionalmente, 1x/rodada (1 ação): Um aliado em 9m ataca imediatamente como reação com +2 em Atacar.",
    "categoria": "int",
    "req": [
     {
@@ -841,7 +841,7 @@
    "tipo": "carta",
    "nome": "Empatia Transcendental",
    "icone": "🔮",
-   "resumo": "Aumente 2 níveis de treinamento em Intuição. Você pode sentir emoções ocultas e detectar se alguém esta mentindo automaticamente. Adicionalmente, você pode realizar testes de Intuição para qualquer interação",
+   "resumo": "Aumente 2 níveis de treinamento em Intuição. Você pode sentir emoções ocultas e detectar se alguém esta mentindo automaticamente. Adicionalmente, você pode realizar testes de Intuição para qualquer interação.",
    "categoria": "sab",
    "req": [
     {
@@ -1375,27 +1375,6 @@
    "reqTexto": "INT 22+"
   },
   {
-   "id": "limiar-mestre-teurgo-supremo",
-   "tipo": "carta",
-   "nome": "Mestre Teurgo Supremo",
-   "categoria": "rara",
-   "req": [
-    {
-     "attr": "INT",
-     "min": 22
-    },
-    {
-     "attr": "SAB",
-     "min": 18
-    },
-    {
-     "attr": "DES",
-     "min": 16
-    }
-   ],
-   "reqTexto": "INT 22+, SAB 18+, DES 16+"
-  },
-  {
    "id": "limiar-grande-eter",
    "tipo": "carta",
    "nome": "Grande Éter",
@@ -1507,6 +1486,48 @@
    "reqTexto": "SAB 18+, CON 14+"
   },
   {
+   "id": "limiar-mestre-teurgo-supremo",
+   "tipo": "carta",
+   "nome": "Mestre Teurgo Supremo",
+   "categoria": "rara",
+   "req": [
+    {
+     "attr": "INT",
+     "min": 22
+    },
+    {
+     "attr": "SAB",
+     "min": 18
+    },
+    {
+     "attr": "DES",
+     "min": 16
+    }
+   ],
+   "reqTexto": "INT 22+, SAB 18+, DES 16+"
+  },
+  {
+   "id": "limiar-tanque-absoluto",
+   "tipo": "carta",
+   "nome": "Tanque Absoluto",
+   "categoria": "rara",
+   "req": [
+    {
+     "attr": "FOR",
+     "min": 16
+    },
+    {
+     "attr": "CON",
+     "min": 16
+    },
+    {
+     "attr": "SAB",
+     "min": 16
+    }
+   ],
+   "reqTexto": "FOR 16+, CON 16+, SAB 16+"
+  },
+  {
    "id": "limiar-deus-da-guerra",
    "tipo": "carta",
    "nome": "Deus da Guerra",
@@ -1547,27 +1568,6 @@
     }
    ],
    "reqTexto": "INT 20+, SAB 20+, DES 16+"
-  },
-  {
-   "id": "limiar-tanque-absoluto",
-   "tipo": "carta",
-   "nome": "Tanque Absoluto",
-   "categoria": "rara",
-   "req": [
-    {
-     "attr": "FOR",
-     "min": 16
-    },
-    {
-     "attr": "CON",
-     "min": 16
-    },
-    {
-     "attr": "SAB",
-     "min": 16
-    }
-   ],
-   "reqTexto": "FOR 16+, CON 16+, SAB 16+"
   },
   {
    "id": "limiar-artista-marcial-supremo",

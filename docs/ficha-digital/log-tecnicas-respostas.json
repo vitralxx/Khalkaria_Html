@@ -520,26 +520,6 @@
    "statusRev0": "decisao",
    "revisao1": "D99: 1 vez por turno. O Batedor vai ser refeito inteiro (T8); esta leitura vale até o log do novo Batedor."
   },
-  "batedor-sexto-sentido": {
-   "status": "decisao",
-   "resposta": "O +2 entra na Evasão base (Passiva), e a Ativa sobe junto. Ação livre defensiva usável no turno de qualquer criatura (G2): \"durante esse turno\" é o turno em curso, de quem for. No próprio turno o efeito não serve para nada.",
-   "acao": "contrato/ficha: duração = turno em curso (qualquer criatura)",
-   "principio": "G2",
-   "perguntaPedro": null,
-   "paraQuem": "balanceamento",
-   "nome": "Sexto Sentido (habilidade de Instinto)",
-   "statusRev0": "decisao",
-   "revisao1": "D99: 1 vez por turno, em qualquer turno. O Batedor vai ser refeito inteiro (T8); esta leitura vale até o log do novo Batedor."
-  },
-  "batedor-recurso-instinto": {
-   "status": "pedroDecide",
-   "resposta": "O ganho e a perda do Instinto estão no rework do Batedor (D79, perguntas P1–P6 em aberto). Para o texto atual: Defender não é \"perícia com sucesso/falha\", porque não tem CD e o resultado é a Evasão. A esquiva conta pelo gatilho próprio (\"Ao esquivar\"), sem contar duas vezes.",
-   "acao": "ficha: Instinto manual (sem automação) até o rework",
-   "principio": null,
-   "perguntaPedro": "rework do Batedor (P1–P6)",
-   "paraQuem": "balanceamento",
-   "nome": "Instinto (ganho/perda por perícia)"
-  },
   "batedor-silencio": {
    "status": "decisao",
    "resposta": "(1) A ultimate dura até o fim do combate, como as irmãs (Senhor das Linhas, Suborno). A obsessão do custo segue o texto: dura até matar ou passar na Vontade. (2) O 1d6 de Éter é pago ao ativar, como todo \"O Custo\" de ultimate. (3) Cada marcação aplica Exposto, e remarcar na rodada seguinte reaplica. O Exposto sai no primeiro acerto, pela regra da condição. (4) Marcada à Morte é estado de classe (PD17): a palavra \"condição\" do texto é solta e não muda a regra.",
@@ -558,24 +538,6 @@
    "paraQuem": "balanceamento",
    "nome": "Cicatrizes da Jornada"
   },
-  "batedor-mapa-mental": {
-   "status": "decisao",
-   "resposta": "\"Seus benefícios\" = os do mapa tático do Desenhar Mapa de Combate: aliados não ficam Desprevenidos e Coordenação, Ponto Cego e Reposicionar ficam liberados, cada um com o próprio custo. Mapa Mental não exige ter o Desenhar: o esboço mental faz as vezes do mapa desenhado. A ficha lista os benefícios a partir do texto do Desenhar.",
-   "acao": "ficha: ao ativar, mostra as 3 sub-habilidades do Desenhar Mapa de Combate",
-   "principio": null,
-   "perguntaPedro": null,
-   "paraQuem": "balanceamento",
-   "nome": "Mapa Mental"
-  },
-  "batedor-golpe-instinto": {
-   "status": "decisao",
-   "resposta": "Vale o número: a margem cai 3 a partir da margem da arma. O \"(17-20)\" é o exemplo com margem 20; com margem 19, fica 16-20. Margem de crítico = Margem de Ameaça (G7).",
-   "acao": "ficha: margemDeAmeaca −3 no próximo ataque",
-   "principio": "G7",
-   "perguntaPedro": null,
-   "paraQuem": "balanceamento",
-   "nome": "Golpe Instinto (habilidade de Instinto)"
-  },
   "batedor-senhor-das-linhas": {
    "paraQuem": "pedro",
    "status": "pedroDecide",
@@ -587,37 +549,6 @@
    "statusRev0": "pedroDecide",
    "revisao1": "O Batedor vai ser refeito inteiro (T8); esta leitura vale até o log do novo Batedor."
   },
-  "batedor-desenhar-mapa-de-exploracao": {
-   "paraQuem": "pedro",
-   "status": "pedroDecide",
-   "resposta": "O \"-\" vazio está no Notion: faltou um 3º benefício? O mapa não é item do Bazar; a ficha o adiciona como item manual Incomum.",
-   "acao": "aguarda Pedro",
-   "principio": null,
-   "perguntaPedro": "T8",
-   "nome": "Desenhar Mapa de Exploração",
-   "statusRev0": "pedroDecide",
-   "revisao1": "O Batedor vai ser refeito inteiro (T8); esta leitura vale até o log do novo Batedor."
-  },
-  "batedor-artista-apaixonado": {
-   "paraQuem": "pedro",
-   "status": "pedroDecide",
-   "resposta": "\"Mercadoria Incomum\" muda o quê, se o mapa já é Incomum? Sugestão: vende pelo preço de Incomum do Bazar. Se não mudar nada, a técnica sai ou ganha outro efeito.",
-   "acao": "aguarda Pedro",
-   "principio": null,
-   "perguntaPedro": "T8",
-   "nome": "Artista Apaixonado",
-   "statusRev0": "pedroDecide",
-   "revisao1": "O Batedor vai ser refeito inteiro (T8); esta leitura vale até o log do novo Batedor."
-  },
-  "batedor-lingua-prateada": {
-   "status": "decisao",
-   "resposta": "O treino em Convencimento é passivo e sem custo. A 1 Ação e os 2 Stamina pagam o uso ativo, o teste de Convencimento com o comerciante; se passar, 25% de desconto em um item (G12).",
-   "acao": "ficha: treino fixo; botão de uso com custo",
-   "principio": "G12",
-   "perguntaPedro": null,
-   "paraQuem": "balanceamento",
-   "nome": "Língua Prateada"
-  },
   "batedor-cobra": {
    "status": "resolvido",
    "resposta": "Dois usos. Criar venenos no descanso (até 2 no curto, 5 no longo, 5 Sins cada) não custa Stamina. Aplicar na arma ou munição custa 1 Ação e 2 Stamina. A Fortitude é contra a sua CD (D57: a CD é sempre a do portador; Batedor 10 + DES + SAB). \"Envenenada\" = Envenenamento. O texto não diz quanto dura a dose; provisório: vale até o primeiro acerto.",
@@ -628,15 +559,6 @@
    "nome": "Cobra",
    "statusRev0": "decisao",
    "revisao1": "D116: confirmado. O Batedor vai ser refeito inteiro (T8); esta leitura vale até o log do novo Batedor."
-  },
-  "batedor-agiota": {
-   "paraQuem": "site",
-   "status": "doAgenteDeHtml",
-   "resposta": "Concordo: \"Endividado\" é efeito da técnica (como Marcado, PD17), não condição.",
-   "acao": "site",
-   "principio": null,
-   "perguntaPedro": null,
-   "nome": "Agiota"
   },
   "brutalista-muralha-viva": {
    "paraQuem": "pedro",
@@ -701,15 +623,6 @@
    "nome": "Resistência Adaptável",
    "statusRev0": "decisao",
    "revisao1": "D99: a troca de tipo como ação livre vale 1 vez por turno."
-  },
-  "brutalista-formacao-de-combate": {
-   "status": "decisao",
-   "resposta": "Os degraus somam: 3 aliados dão +2 +1 = +3 Atacar, e em Degolar 4 aliados dão +1 +1d6 +1d6. \"+1,5 Movimento\" são +1,5 m no Movimento derivado. \"Executa uma criatura\" = a reduz a 0 de Saúde, não a propriedade de arma Executar. \"1 ação grátis\" = 1 ação extra na hora, e isso é de mesa. Você conta na contagem de aliados.",
-   "acao": "ficha: soma cumulativa por degrau",
-   "principio": null,
-   "perguntaPedro": null,
-   "paraQuem": "balanceamento",
-   "nome": "Formação de Combate"
   },
   "brutalista-a-ultima-parede": {
    "status": "decisao",

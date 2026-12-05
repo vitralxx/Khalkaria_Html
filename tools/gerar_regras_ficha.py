@@ -346,7 +346,11 @@ NOME_ATTR = {'força': 'FOR', 'forca': 'FOR', 'destreza': 'DES', 'des': 'DES', '
 
 
 def formula_de_bloco(txt):
-    s = txt.replace('×', '*').replace('Nível', 'nivel').replace('−', '-')
+    s = txt.replace('×', '*').replace('÷', '/').replace('Nível', 'nivel').replace('−', '-')
+    # "5 + (Mod. SAB ÷ 2), arredondado pra baixo" (Artilheiro, Notion 2026-12): a conta inteira vai ao piso
+    m = re.match(r'^(.*?),\s*arredondad[oa] p(?:a)?ra baixo\.?\s*$', s)
+    if m:
+        s = f'floor({m.group(1).strip()})'
     s = re.sub(r'\[?\s*Mod\.\s*(\w+)\s+OU\s+Mod\.\s*(\w+)\s*\]?',
                lambda m: f'escolha(mod.{NOME_ATTR[m.group(1).lower()]},mod.{NOME_ATTR[m.group(2).lower()]})', s)
     s = re.sub(r'Mod\.\s*(\w+)', lambda m: f'mod.{NOME_ATTR[m.group(1).lower()]}', s)
@@ -461,6 +465,12 @@ class Compilador:
                       'SAB': 'Sabedoria'},
         }
 
+    # Decisão do Pedro que o Notion (data/pericias.json) já tem e o contrato do balanceamento ainda não: vale o
+    # Notion até o contrato alcançar. Quando o contrato bater, o gerador avisa e a linha sai daqui.
+    ADIANTADAS = {
+        'motivar': 'D185 (Pedro, 2026-11-26): Motivar é Sabedoria ou Força; o contrato rev. 13 ainda diz só SAB',
+    }
+
     def pericias_(self):
         site = {p['slug']: p for p in self.pericias['pericias']}
         contrato = self.c['pericias']
@@ -474,8 +484,14 @@ class Compilador:
             s = site[p['id']]
             modo_c = p.get('modo') or ('dado' if p.get('dadoPorGrau') else 'fixo')
             if modo_site[s['modo']] != modo_c or sorted(s['atributos']) != sorted(p['atributos']):
-                raise Falha(f'perícia {p["id"]}: contrato ({modo_c}, {p["atributos"]}) x data/pericias.json '
-                            f'({s["modo"]}, {s["atributos"]})')
+                if p['id'] not in self.ADIANTADAS:
+                    raise Falha(f'perícia {p["id"]}: contrato ({modo_c}, {p["atributos"]}) x data/pericias.json '
+                                f'({s["modo"]}, {s["atributos"]})')
+                print(f'  aviso: perícia {p["id"]} pelo Notion, não pelo contrato: {self.ADIANTADAS[p["id"]]}')
+                modo_c = modo_site[s['modo']]
+                p = dict(p, atributos=list(s['atributos']), modo=modo_c)
+            elif p['id'] in self.ADIANTADAS:
+                print(f'  aviso: perícia {p["id"]}: o contrato já bate com o Notion; tire-a de ADIANTADAS')
             st = status_em(self.c, ['pericias', i]) or 'canonico'   # confirmada por data/pericias.json
             fo = self.fo('pericias', i) if status_em(self.c, ['pericias', i]) else 'data/pericias.json'
             x = {'id': p['id'], 'nome': s['nome'], 'atributos': p['atributos'], 'modo': modo_c,
@@ -547,11 +563,29 @@ class Compilador:
                 return 'semStatus'
         return 'canonico'
 
+    # Classe que o Notion já mudou e o contrato ainda não (mesma lógica das ADIANTADAS das perícias).
+    CLASSES_ADIANTADAS = {
+        'batedor': 'Batedor final do Notion (2026-11-26): V/G/R 3/8/4 e CD 10 + DES + (SAB ou INT); '
+                   'o contrato rev. 13 ainda tem 4/7/4 e 10 + DES + SAB',
+        'artilheiro': 'Artilheiro do Notion (2026-12): Concentração máxima 5 + (Mod. SAB ÷ 2), arredondado para baixo; '
+                      'o contrato rev. 13 ainda tem 3 + Mod. SAB',
+    }
+
     def classes_(self):
         out = {}
         for chave in CLASSES:
             cc = self.c['classes'][chave]
             b = self.classes[chave]
+            if chave in self.CLASSES_ADIANTADAS:
+                termos_b = ' + '.join(f'escolha(mod.{t[0]},mod.{t[1]})' if len(t) > 1 else f'mod.{t[0]}'
+                                      for t in b['cd']['termos'])
+                formula_b = f'{b["cd"]["base"]} + {termos_b}'
+                if (cc['V'], cc['G'], cc['R']) != (b['V'], b['G'], b['R']) or \
+                        not mesmo_valor(ast(cc['cd']['formula'], 'x', 'x'), ast(formula_b, 'x', 'x')):
+                    print(f'  aviso: classe {chave} pelo Notion, não pelo contrato: {self.CLASSES_ADIANTADAS[chave]}')
+                    cc = dict(cc, V=b['V'], G=b['G'], R=b['R'], cd=dict(cc['cd'], formula=formula_b))
+                else:
+                    print(f'  aviso: classe {chave}: o contrato já bate com o Notion; tire-a de CLASSES_ADIANTADAS')
             if (cc['V'], cc['G'], cc['R']) != (b['V'], b['G'], b['R']):
                 raise Falha(f'classe {chave}: V/G/R do contrato {cc["V"], cc["G"], cc["R"]} x bloco '
                             f'{b["V"], b["G"], b["R"]}')
@@ -579,7 +613,10 @@ class Compilador:
                 if mb is None:
                     raise Falha(f'classe {chave}: medidor {rc["id"]} do contrato sem par no bloco')
                 if not mesmo_valor(ast(rc['max'], 'x', 'x'), ast(formula_de_bloco(mb['max']), 'x', 'x')):
-                    raise Falha(f'classe {chave}: máximo de {rc["id"]} ({rc["max"]}) x bloco ({mb["max"]})')
+                    if chave not in self.CLASSES_ADIANTADAS:
+                        raise Falha(f'classe {chave}: máximo de {rc["id"]} ({rc["max"]}) x bloco ({mb["max"]})')
+                    print(f'  aviso: máximo de {chave}.{rc["id"]} pelo Notion ({mb["max"]}), não pelo contrato ({rc["max"]})')
+                    rc = dict(rc, max=formula_de_bloco(mb['max']))
                 st_m = st_m or 'canonico'            # confirmado pelo bloco
                 x['medidores'].append({'id': rc['id'], 'nome': rc['nome'],
                                        'max': ast(rc['max'], st_m, self.fo('classes', chave, 'recursos', i, 'max')),

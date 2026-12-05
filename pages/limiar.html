@@ -7,9 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/tokens.css?v=e634c6c1" data-tokens>
-    <link rel="stylesheet" href="../css/style.css?v=e634c6c1">
-    <link rel="stylesheet" href="../css/componentes.css?v=e634c6c1" data-componentes>
+    <link rel="stylesheet" href="../css/tokens.css?v=3f82aa79" data-tokens>
+    <link rel="stylesheet" href="../css/style.css?v=3f82aa79">
+    <link rel="stylesheet" href="../css/componentes.css?v=3f82aa79" data-componentes>
     <style>
         /* ============================================
            LIMIAR - ESTILOS ESPECIAIS
@@ -649,7 +649,7 @@
 
         </style>
     <script data-nav-boot>(function(){try{var s=JSON.parse(localStorage.getItem('khalkaria_nav')||'{}'),h=document.documentElement;if(s.trilho)h.setAttribute('data-nav','trilho');if(s.fechados&&s.fechados.length)h.setAttribute('data-nav-fechados',s.fechados.join(' '))}catch(e){}var m='',r=false;try{m=localStorage.getItem('khalkaria_movimento')}catch(e){}r=m==='reduzido';if(!r&&m!=='normal')try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}document.documentElement.setAttribute('data-movimento',r?'reduzido':'normal');var p=false;try{p=!(typeof KH_VIRADA!=='undefined'&&KH_VIRADA===false)&&!!localStorage}catch(e){}if(!p)try{p=localStorage.getItem('khalkaria_ficha_previa')==='1'}catch(e){}if(!p)try{var q=/[?&]ficha=([^&#]*)/.exec(location.search);p=!!q&&decodeURIComponent(q[1])==='v3'}catch(e){}if(p){var d='trilho';document.documentElement.setAttribute('data-ficha-previa','');try{if(localStorage.getItem('khalkaria_ficha3_dock')==='aberto')d='aberto'}catch(e){}document.documentElement.setAttribute('data-ficha3',d)}})()</script>
-    <link rel="stylesheet" href="../css/ficha.css?v=e634c6c1" data-ficha-css>
+    <link rel="stylesheet" href="../css/ficha.css?v=3f82aa79" data-ficha-css>
 </head>
 <body>
     <!-- Efeitos de corrupção -->
@@ -779,6 +779,7 @@
                     <p>Quando você avança de nível, duas coisas acontecem:</p>
                     <p><strong>1. Bênção Imediata dos Atributos:</strong> Você recebe <strong>+2 pontos de atributo</strong> instantaneamente. Distribua esses 2 pontos como quiser entre seus atributos (FOR, DES, CON, INT, SAB).</p>
                     <p><strong>Lembre-se:</strong> Modificadores de atributo aumentam a cada 2 pontos.</p>
+                    <div class="rule-box"><p>⚠️ <strong>Atributos acima de 20:</strong> para levar um atributo acima de 20, você precisa de 2 pontos de atributo para aumentar 1 ponto. Ex.: subir de 20 para 21 custa 2 pontos. Vale para os pontos de nível, a 6ª carta e qualquer outra fonte de pontos de atributo.</p></div>
                     <p><strong>2. Revelação das Cartas do Limiar:</strong> O Limiar se abre. <strong>5 cartas</strong> aparecem diante de você, sorteadas com base nos seus atributos atuais. Adicionalmente, uma <strong>6ª carta especial</strong> também aparece: <strong>+2 Atributo Adicional</strong>.</p>
                 </div>
 
@@ -877,11 +878,6 @@
             <div class="catalog-card-name">Pernas Incansáveis</div>
             <div class="catalog-card-effect">+3m de movimento permanente. Adicionalmente, Acelerar ganha +1,5 m.</div>
         </div>
-        <div class="catalog-card cat-universal" data-kf-tipo="carta" data-kf-id="limiar-treinamento-focado" data-prever="carta:limiar-treinamento-focado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Treinamento Focado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-            <div class="catalog-card-icon">🌍</div>
-            <div class="catalog-card-name">Treinamento Focado</div>
-            <div class="catalog-card-effect">Escolha 2 perícias. Aumente 1 nível de treinamento nelas. (Essa carta sempre está no pool universal)</div>
-        </div>
         <div class="catalog-card cat-universal" data-kf-tipo="carta" data-kf-id="limiar-reservas-profundas" data-prever="carta:limiar-reservas-profundas"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Reservas Profundas"></button><span class="ent-alca" hidden aria-hidden="true"></span>
             <div class="catalog-card-icon">🌍</div>
             <div class="catalog-card-name">Reservas Profundas</div>
@@ -906,6 +902,11 @@
             <div class="catalog-card-icon">🌍</div>
             <div class="catalog-card-name">Reflexos Aguçados</div>
             <div class="catalog-card-effect">Aumente 2 níveis de treinamento em Iniciativa</div>
+        </div>
+        <div class="catalog-card cat-universal" data-kf-tipo="carta" data-kf-id="limiar-treinamento-focado" data-prever="carta:limiar-treinamento-focado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Treinamento Focado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+            <div class="catalog-card-icon">🌍</div>
+            <div class="catalog-card-name">Treinamento Focado</div>
+            <div class="catalog-card-effect">Escolha 2 perícias. Aumente 1 nível de treinamento nelas. (Essa carta sempre está no pool universal)</div>
         </div>
                 </div>
             </div>
@@ -1023,7 +1024,7 @@
             <div class="catalog-card-icon">🎯</div>
             <div class="catalog-card-req">DES 16+</div>
             <div class="catalog-card-name">Passos do Vento</div>
-            <div class="catalog-card-effect">Seu movimento aumenta em +3 m. Você não provoca ataques de oportunidade. Adicionalmente, saltar custa 1 ação</div>
+            <div class="catalog-card-effect">Seu movimento aumenta em +3 m. Você não provoca ataques de oportunidade. Adicionalmente, saltar custa 1 ação.</div>
         </div>
         <div class="catalog-card cat-destreza" data-kf-tipo="carta" data-kf-id="limiar-paciencia" data-prever="carta:limiar-paciencia"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Paciência"></button><span class="ent-alca" hidden aria-hidden="true"></span>
             <div class="catalog-card-icon">🎯</div>
@@ -1171,7 +1172,7 @@
             <div class="catalog-card-icon">📚</div>
             <div class="catalog-card-req">INT 16+</div>
             <div class="catalog-card-name">Mente Tática</div>
-            <div class="catalog-card-effect">Ao rolar qualquer perícia, você pode pagar 5 de Stamina para aumentar 1 nível de treinamento nela. (Acumulativo)</div>
+            <div class="catalog-card-effect">Ao rolar qualquer perícia, você pode pagar 5 de Stamina para aumentar 1 nível de treinamento nela. (Acumulativo, até Lendário)</div>
         </div>
         <div class="catalog-card cat-int" data-kf-tipo="carta" data-kf-id="limiar-olhos-analiticos" data-prever="carta:limiar-olhos-analiticos"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Olhos Analíticos"></button><span class="ent-alca" hidden aria-hidden="true"></span>
             <div class="catalog-card-icon">📚</div>
@@ -1183,13 +1184,13 @@
             <div class="catalog-card-icon">📚</div>
             <div class="catalog-card-req">INT 16+</div>
             <div class="catalog-card-name">Cérebro Enciclopédico</div>
-            <div class="catalog-card-effect">Aumente 2 níveis de treinamento em Conhecimento. Adicionalmente, Você pode fazer testes de Conhecimento sobre qualquer tópico</div>
+            <div class="catalog-card-effect">Aumente 2 níveis de treinamento em Conhecimento. Adicionalmente, Você pode fazer testes de Conhecimento sobre qualquer tópico.</div>
         </div>
         <div class="catalog-card cat-int" data-kf-tipo="carta" data-kf-id="limiar-comandante-de-guerra" data-prever="carta:limiar-comandante-de-guerra"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Comandante de Guerra"></button><span class="ent-alca" hidden aria-hidden="true"></span>
             <div class="catalog-card-icon">📚</div>
             <div class="catalog-card-req">INT 16+</div>
             <div class="catalog-card-name">Comandante de Guerra</div>
-            <div class="catalog-card-effect">Aumente 2 níveis de treinamento em Motivar. Você pode usar a perícia motivar no lugar de Convencer. Adicionalmente, 1x/rodada (1 ação): Um aliado em 9m ataca imediatamente como reação com +2 em Atacar.</div>
+            <div class="catalog-card-effect">Aumente 2 níveis de treinamento em Motivar. Você pode usar a perícia motivar no lugar de Convencimento. Adicionalmente, 1x/rodada (1 ação): Um aliado em 9m ataca imediatamente como reação com +2 em Atacar.</div>
         </div>
         <div class="catalog-card cat-int" data-kf-tipo="carta" data-kf-id="limiar-contra-magica-instintiva" data-prever="carta:limiar-contra-magica-instintiva"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Contra-Mágica Instintiva"></button><span class="ent-alca" hidden aria-hidden="true"></span>
             <div class="catalog-card-icon">📚</div>
@@ -1266,7 +1267,7 @@
             <div class="catalog-card-icon">🔮</div>
             <div class="catalog-card-req">SAB 16+</div>
             <div class="catalog-card-name">Empatia Transcendental</div>
-            <div class="catalog-card-effect">Aumente 2 níveis de treinamento em Intuição. Você pode sentir emoções ocultas e detectar se alguém esta mentindo automaticamente. Adicionalmente, você pode realizar testes de Intuição para qualquer interação</div>
+            <div class="catalog-card-effect">Aumente 2 níveis de treinamento em Intuição. Você pode sentir emoções ocultas e detectar se alguém esta mentindo automaticamente. Adicionalmente, você pode realizar testes de Intuição para qualquer interação.</div>
         </div>
         <div class="catalog-card cat-sab" data-kf-tipo="carta" data-kf-id="limiar-rastreador-sobrenatural" data-prever="carta:limiar-rastreador-sobrenatural"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Rastreador Sobrenatural"></button><span class="ent-alca" hidden aria-hidden="true"></span>
             <div class="catalog-card-icon">🔮</div>
@@ -1453,11 +1454,6 @@
             <div class="catalog-card-req">INT 22+</div>
             <div class="catalog-card-name">Cérebro Transcendente</div>
         </div>
-        <div class="catalog-card cat-rara" data-kf-tipo="carta" data-kf-id="limiar-mestre-teurgo-supremo" data-prever="carta:limiar-mestre-teurgo-supremo"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Mestre Teurgo Supremo"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-            <div class="catalog-card-icon">⭐</div>
-            <div class="catalog-card-req">INT 22+, SAB 18+, DES 16+</div>
-            <div class="catalog-card-name">Mestre Teurgo Supremo</div>
-        </div>
         <div class="catalog-card cat-rara" data-kf-tipo="carta" data-kf-id="limiar-grande-eter" data-prever="carta:limiar-grande-eter"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Grande Éter"></button><span class="ent-alca" hidden aria-hidden="true"></span>
             <div class="catalog-card-icon">⭐</div>
             <div class="catalog-card-req">INT 22+, SAB 18+</div>
@@ -1493,6 +1489,16 @@
             <div class="catalog-card-req">SAB 18+, CON 14+</div>
             <div class="catalog-card-name">Santuário Intocável</div>
         </div>
+        <div class="catalog-card cat-rara" data-kf-tipo="carta" data-kf-id="limiar-mestre-teurgo-supremo" data-prever="carta:limiar-mestre-teurgo-supremo"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Mestre Teurgo Supremo"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+            <div class="catalog-card-icon">⭐</div>
+            <div class="catalog-card-req">INT 22+, SAB 18+, DES 16+</div>
+            <div class="catalog-card-name">Mestre Teurgo Supremo</div>
+        </div>
+        <div class="catalog-card cat-rara" data-kf-tipo="carta" data-kf-id="limiar-tanque-absoluto" data-prever="carta:limiar-tanque-absoluto"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Tanque Absoluto"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+            <div class="catalog-card-icon">⭐</div>
+            <div class="catalog-card-req">FOR 16+, CON 16+, SAB 16+</div>
+            <div class="catalog-card-name">Tanque Absoluto</div>
+        </div>
         <div class="catalog-card cat-rara" data-kf-tipo="carta" data-kf-id="limiar-deus-da-guerra" data-prever="carta:limiar-deus-da-guerra"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Deus da Guerra"></button><span class="ent-alca" hidden aria-hidden="true"></span>
             <div class="catalog-card-icon">⭐</div>
             <div class="catalog-card-req">FOR 18+, DES 18+, CON 18+</div>
@@ -1502,11 +1508,6 @@
             <div class="catalog-card-icon">⭐</div>
             <div class="catalog-card-req">INT 20+, SAB 20+, DES 16+</div>
             <div class="catalog-card-name">Onisciência de Mundarak</div>
-        </div>
-        <div class="catalog-card cat-rara" data-kf-tipo="carta" data-kf-id="limiar-tanque-absoluto" data-prever="carta:limiar-tanque-absoluto"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Tanque Absoluto"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-            <div class="catalog-card-icon">⭐</div>
-            <div class="catalog-card-req">FOR 16+, CON 16+, SAB 16+</div>
-            <div class="catalog-card-name">Tanque Absoluto</div>
         </div>
         <div class="catalog-card cat-rara" data-kf-tipo="carta" data-kf-id="limiar-artista-marcial-supremo" data-prever="carta:limiar-artista-marcial-supremo"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Artista Marcial Supremo"></button><span class="ent-alca" hidden aria-hidden="true"></span>
             <div class="catalog-card-icon">⭐</div>
@@ -1901,17 +1902,6 @@
                         <p class="dor-card-desc">Você enxerga perfeitamente no escuro até 18m.</p>
                     </div>
                     
-                    <div class="beneficio-abismo-card" data-kf-tipo="beneficio" data-kf-id="abismo-pele-morta" data-prever="beneficio:abismo-pele-morta"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Pele Morta"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <div class="dor-card-header">
-                            <div class="dor-icon beneficio-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
-                            <div class="dor-card-info">
-                                <h4 class="dor-card-title" style="color: #4ade80;">Pele Morta</h4>
-                                <span class="dor-card-cost spend">2 Dor</span>
-                            </div>
-                        </div>
-                        <p class="dor-card-desc">Você não sangra e é incombustível. Imune a <em>Sangramento</em> e <em>Em Chamas</em>.</p>
-                    </div>
-                    
                     <div class="beneficio-abismo-card" data-kf-tipo="beneficio" data-kf-id="abismo-olhar-do-vazio" data-prever="beneficio:abismo-olhar-do-vazio"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Olhar do Vazio"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                         <div class="dor-card-header">
                             <div class="dor-icon beneficio-icon"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/><circle cx="12" cy="12" r="2"/></svg></div>
@@ -1921,6 +1911,17 @@
                             </div>
                         </div>
                         <p class="dor-card-desc">Força uma criatura que te veja a contemplar o vazio, Vontade contra seu CD ou fica <em>Paralisada</em> por 1 rodada. (1x/Descanso Longo)</p>
+                    </div>
+                    
+                    <div class="beneficio-abismo-card" data-kf-tipo="beneficio" data-kf-id="abismo-pele-morta" data-prever="beneficio:abismo-pele-morta"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Pele Morta"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <div class="dor-card-header">
+                            <div class="dor-icon beneficio-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+                            <div class="dor-card-info">
+                                <h4 class="dor-card-title" style="color: #4ade80;">Pele Morta</h4>
+                                <span class="dor-card-cost spend">2 Dor</span>
+                            </div>
+                        </div>
+                        <p class="dor-card-desc">Você não sangra e é incombustível. Imune a <em>Sangramento</em> e <em>Em Chamas</em>.</p>
                     </div>
                     
                     <div class="beneficio-abismo-card" data-kf-tipo="beneficio" data-kf-id="abismo-bencao-de-poder" data-prever="beneficio:abismo-bencao-de-poder"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Benção de Poder"></button><span class="ent-alca" hidden aria-hidden="true"></span>
@@ -1989,6 +1990,17 @@
                         <p class="dor-card-desc">Ao tocar uma criatura morta, você pode absorver um fragmento de conhecimento: ganhe 1 nível de Treinamento temporário em 1 perícia que ela tinha por 24h.</p>
                     </div>
                     
+                    <div class="beneficio-abismo-card" data-kf-tipo="beneficio" data-kf-id="abismo-guardiao-da-morte" data-prever="beneficio:abismo-guardiao-da-morte"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Guardião da Morte"></button><span class="ent-alca" hidden aria-hidden="true"></span>
+                        <div class="dor-card-header">
+                            <div class="dor-icon beneficio-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+                            <div class="dor-card-info">
+                                <h4 class="dor-card-title" style="color: #4ade80;">Guardião da Morte</h4>
+                                <span class="dor-card-cost spend">3 Dor</span>
+                            </div>
+                        </div>
+                        <p class="dor-card-desc">Quando um aliado em 9m seria reduzido a 0 Saúde, você pode usar sua reação para transferir o dano para você. 1x/descanso longo.</p>
+                    </div>
+                    
                     <div class="beneficio-abismo-card" data-kf-tipo="beneficio" data-kf-id="abismo-translocacao" data-prever="beneficio:abismo-translocacao"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Translocação"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                         <div class="dor-card-header">
                             <div class="dor-icon beneficio-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></div>
@@ -2020,17 +2032,6 @@
                             </div>
                         </div>
                         <p class="dor-card-desc">Você recupera 2d6 Saúde ao comer carne de criaturas que acabou de matar e consegue ver memórias da vida desta criatura.</p>
-                    </div>
-                    
-                    <div class="beneficio-abismo-card" data-kf-tipo="beneficio" data-kf-id="abismo-guardiao-da-morte" data-prever="beneficio:abismo-guardiao-da-morte"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Guardião da Morte"></button><span class="ent-alca" hidden aria-hidden="true"></span>
-                        <div class="dor-card-header">
-                            <div class="dor-icon beneficio-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
-                            <div class="dor-card-info">
-                                <h4 class="dor-card-title" style="color: #4ade80;">Guardião da Morte</h4>
-                                <span class="dor-card-cost spend">3 Dor</span>
-                            </div>
-                        </div>
-                        <p class="dor-card-desc">Quando um aliado em 9m seria reduzido a 0 Saúde, você pode usar sua reação para transferir o dano para você. 1x/descanso longo.</p>
                     </div>
                     
                     <div class="beneficio-abismo-card" data-kf-tipo="beneficio" data-kf-id="abismo-devorador-de-magos" data-prever="beneficio:abismo-devorador-de-magos"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Devorador de Magos"></button><span class="ent-alca" hidden aria-hidden="true"></span>
@@ -2155,8 +2156,8 @@
     
     <button class="back-to-top" id="backToTop" title="Voltar ao topo">↑</button>
     
-    <script src="../js/kh-ui.js?v=e634c6c1" data-kh-ui></script>
-    <script src="../js/main.js?v=e634c6c1"></script>
+    <script src="../js/kh-ui.js?v=3f82aa79" data-kh-ui></script>
+    <script src="../js/main.js?v=3f82aa79"></script>
     <script>
         // Botão voltar ao topo
         const backToTop = document.getElementById('backToTop');
@@ -2224,7 +2225,7 @@
         }
         animateTree();
     </script>
-    <script src="../js/utils.js?v=e634c6c1"></script>
-    <script src="../js/nav.js?v=e634c6c1" data-nav-js></script>
+    <script src="../js/utils.js?v=3f82aa79"></script>
+    <script src="../js/nav.js?v=3f82aa79" data-nav-js></script>
 </body>
 </html>

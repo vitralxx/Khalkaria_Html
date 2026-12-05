@@ -51,13 +51,14 @@
       },
       "escolha": {
         "quantidade": "1 + Mod. Inteligência",
-        "opcoesTexto": "Ofício (Alquimia), Ofício (Engenharia), Ofício (Ferraria), Místico, Medicina",
+        "opcoesTexto": "Ofício (Engenharia), Ofício (Ferraria), Investigação, Místico, Medicina, Crime",
         "opcoes": [
-          "oficio-alquimia",
           "oficio-engenharia",
           "oficio-ferraria",
+          "investigacao",
           "mistico",
-          "medicina"
+          "medicina",
+          "crime"
         ],
         "numero": {
           "base": 1,
@@ -83,7 +84,7 @@
       "linhas": [
         [
           "1",
-          "4 Técnicas"
+          "4 Técnicas, 1° Campo (1/2/3)"
         ],
         [
           "2",
@@ -91,7 +92,7 @@
         ],
         [
           "3",
-          "6 Técnicas, 1 Marca"
+          "6 Técnicas, 1 Marca, 2° Campo (1/2/3)"
         ],
         [
           "4",
@@ -99,7 +100,7 @@
         ],
         [
           "5",
-          "8 Técnicas, Técnica de Ramo (Tier 1, 2 e 3), 3 Marcas"
+          "8 Técnicas, Técnica de Ramo (Tier 1, 2 e 3), 3 Marcas, 3° Campo (1/2/3)"
         ]
       ]
     },
@@ -151,7 +152,7 @@
         "<strong>Tempo Padrão:</strong> 10 minutos.",
         "<strong>Criação em Lote:</strong> Criando com 10 minutos, pode aproveitar e criar múltiplos itens de uma vez.",
         "<strong>Durabilidade:</strong> Itens criados duram até o próximo descanso longo, depois perdem seus efeitos ou apresentam falhas.",
-        "<strong>Desmanche:</strong> Você pode reverter itens produzidos por você, ganhando seus reagentes de volta.",
+        "<strong>Desmanche:</strong> Você pode reverter itens produzidos por você, ganhando de volta os reagentes gastos nele.",
         "<strong>Teste de Alquimia:</strong> Ao criar qualquer item, role um teste de Ofício(Alquimia), ao suceder o CD do item escolhido você o fabrica com sucesso.<br>Em caso de falha, você perde os reagentes e não cria o item."
       ]
     },
@@ -179,10 +180,10 @@
       }
     ],
     "ramosTexto": [
-      "Os ramos são caminhos, características únicas do seu personagem. Diferente das técnicas, são <strong>irreversíveis</strong>.",
+      "Os ramos são caminhos, características únicas do seu personagem, diferente das técnicas, são <strong>irreversíveis</strong>.",
       "<strong>Marcas de Ramo:</strong> Que construiu ao longo da sua vida, moldando sua PERSONALIDADE.",
       "<strong>Técnicas de Ramo:</strong> Que aprendeu ao longo do seu treinamento definindo seu ESTILO DE AGIR.",
-      "É extremamente aceitável que você <strong>misture os 3 ramos</strong>. Ao longo da criação você escolherá: <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5)."
+      "É extremamente aceitável que você <strong>misture os 3 ramos</strong>, respeitando a exclusividade do ramo a cada tier. Ao longo da criação do seu personagem você escolherá: <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5)."
     ],
     "ramosRegra": {
       "marcas": 3,
@@ -231,6 +232,10 @@
         "usos": "1x/Descanso Longo"
       }
     ],
+    "tier3": {
+      "aviso": "As ultimates de Khalkaria, ainda não são definitivas, o conteúdo a seguir pode, e provavelmente vai, conter técnicas desatualizadas e números absurdos. <strong>Kha</strong> agradece pela compreensão.",
+      "regra": "O Tier 3 provê Ultimates, que só podem ser utilizadas 1 vez por descanso longo."
+    },
     "itensAlquimicos": [
       {
         "nome": "🧪 Nível 1",
@@ -242,7 +247,7 @@
               {
                 "id": "alquimista-bomba-de-luz",
                 "nome": "Bomba de Luz",
-                "efeito": "Arremesso 9m. Flash 6m raio. Reflexo ou <em>Cego</em> 1 rodada.",
+                "efeito": "Arremesso 9m. Flash 6m raio. Reflexos ou <em>Cego</em> 1 rodada.",
                 "reagentes": "1",
                 "cd": "8"
               },
@@ -256,7 +261,7 @@
               {
                 "id": "alquimista-fogo-alquimico",
                 "nome": "Fogo Alquímico",
-                "efeito": "Arremesso 9m. 2d6 Fogo em área 1,5m. Reflexo para metade do dano. Queima +1d6 próxima rodada.",
+                "efeito": "Arremesso 9m. 2d6 Fogo em área 1,5m. Reflexos para metade do dano. Queima +1d6 próxima rodada.",
                 "reagentes": "2",
                 "cd": "10"
               },
@@ -448,7 +453,7 @@
               {
                 "id": "alquimista-tinta-de-cegueira",
                 "nome": "Tinta de Cegueira",
-                "efeito": "Arremesso 4,5m. Reflexo ou <em>Cego</em> 2 rodadas.",
+                "efeito": "Arremesso 4,5m. Reflexos ou <em>Cego</em> 2 rodadas.",
                 "reagentes": "2",
                 "cd": "12"
               }
@@ -502,7 +507,7 @@
             ]
           },
           {
-            "nome": "Elixires e Óleos",
+            "nome": "Elixir e Óleo",
             "itens": [
               {
                 "id": "alquimista-elixir-de-forca",
@@ -528,7 +533,7 @@
               {
                 "id": "alquimista-oleo-flamejante",
                 "nome": "Óleo Flamejante",
-                "efeito": "Arma: próximos 3 ataques +1d6 Fogo. Duração 1 min.",
+                "efeito": "Arma: próximos 3 ataques +1d6 Fogo. Duração 1 Min.",
                 "reagentes": "2",
                 "cd": "12"
               },
@@ -542,14 +547,14 @@
               {
                 "id": "alquimista-oleo-corrosivo",
                 "nome": "Óleo Corrosivo",
-                "efeito": "Arma: próximos 3 ataques ignoram 5 Armadura. Duração 1 min.",
+                "efeito": "Arma: próximos 3 ataques ignoram 5 Armadura. Duração 1 Min.",
                 "reagentes": "2",
                 "cd": "12"
               },
               {
                 "id": "alquimista-couro-liquido",
                 "nome": "Couro Líquido",
-                "efeito": "+2 Armadura (Ar) Natural. Duração 10 min.",
+                "efeito": "+2 Armadura (Ar) Natural. Duração 10 Min.",
                 "reagentes": "3",
                 "cd": "14"
               },
@@ -680,14 +685,14 @@
               {
                 "id": "alquimista-napalm-alquimico",
                 "nome": "Napalm Alquímico",
-                "efeito": "Arremesso 9m. 3d6 Fogo em área 3m, Reflexo para metade. Queima <strong>2d6/turno por 3 rodadas</strong>. Água não apaga.",
+                "efeito": "Arremesso 9m. 3d6 Fogo em área 3m, Reflexos para metade. Queima <strong>2d6/turno por 3 rodadas</strong>. Água não apaga.",
                 "reagentes": "4",
                 "cd": "16"
               },
               {
                 "id": "alquimista-bomba-de-fragmentacao",
                 "nome": "Bomba de Fragmentação",
-                "efeito": "Arremesso 9m. 4d6 Perfurante em 4,5m raio. Reflexo para metade.",
+                "efeito": "Arremesso 9m. 4d6 Perfurante em 4,5m raio. Reflexos para metade.",
                 "reagentes": "4",
                 "cd": "16"
               },
@@ -926,7 +931,7 @@
               {
                 "id": "alquimista-bomba-de-plasma",
                 "nome": "Bomba de Plasma",
-                "efeito": "Arremesso 12m. 6d6 Fogo + 6d6 Elétrico em 6m raio. Reflexo para metade. Ignora Resistência a Fogo.",
+                "efeito": "Arremesso 12m. 6d6 Fogo + 6d6 Elétrico em 6m raio. Reflexos para metade. Ignora Resistência a Fogo.",
                 "reagentes": "8",
                 "cd": "20"
               },
@@ -940,14 +945,14 @@
               {
                 "id": "alquimista-bomba-gravitacional",
                 "nome": "Bomba Gravitacional",
-                "efeito": "Arremesso 9m. Cria zona de gravidade intensa 6m raio por 3 rodadas. Criaturas: <strong>Movimento reduzido pela metade</strong>, -4 Reflexo, voar impossível, 2d6 Contundente/turno.",
+                "efeito": "Arremesso 9m. Cria zona de gravidade intensa 6m raio por 3 rodadas. Criaturas: <strong>Movimento reduzido pela metade</strong>, -4 Reflexos, voar impossível, 2d6 Contundente/turno.",
                 "reagentes": "10",
                 "cd": "22"
               },
               {
                 "id": "alquimista-fogo-negro",
                 "nome": "Fogo Negro",
-                "efeito": "Arremesso 9m. 4d10 Fogo + 4d10 Necrótico em 3m. Reflexo para metade. Chamas negras. Cura é impossível na área por 1 min.",
+                "efeito": "Arremesso 9m. 4d10 Fogo + 4d10 Necrótico em 3m. Reflexos para metade. Chamas negras. Cura é impossível na área por 1 min.",
                 "reagentes": "10",
                 "cd": "22"
               },
@@ -1053,7 +1058,7 @@
               {
                 "id": "alquimista-bomba-temporal",
                 "nome": "Bomba Temporal",
-                "efeito": "Área 6m. Criaturas afetadas: <em>Lento 2</em> (-2 Ação/turno, -6 m movimento, sem reação, -4 Reflexo) por 3 rodadas. Vontade nega.",
+                "efeito": "Área 6m. Criaturas afetadas: <em>Lento 2</em> (-2 Ação/turno, -6 m movimento, sem reação, -4 Reflexos) por 3 rodadas. Vontade nega.",
                 "reagentes": "12",
                 "cd": "22"
               },
@@ -1197,11 +1202,11 @@
       "id": "alquimista-producao-em-massa",
       "tipo": "technique-card",
       "nome": "Produção em Massa",
-      "corpo": "<h4>Produção em Massa</h4><span class=\"tech-meta\">1 Ação • 5 Stamina/Item</span><p>Ao criar um item alquímico, pode gastar 5 de Stamina para criar +1 desse mesmo item sem reagentes adicionais. Máx. itens adicionais = Nível. Itens criados por Produção em Massa não podem ser vendidos pois são de baixa qualidade. <span style=\"color: var(--text-muted);\">← betovenon.</span></p>",
+      "corpo": "<h4>Produção em Massa</h4><span class=\"tech-meta\">Ação Livre • 5 Stamina/Item</span><p>Ao criar um item alquímico, pode gastar 5 de Stamina para criar +1 desse mesmo item sem reagentes adicionais, porém com +2 na CD de Alquimia. Máx. itens adicionais = Nível. Itens criados por Produção em Massa não podem ser vendidos pois são de baixa qualidade. <span style=\"color: var(--text-muted);\">← betovenon.</span></p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "1 Ação • 5 Stamina/Item"
+      "custoTexto": "Ação Livre • 5 Stamina/Item"
     },
     {
       "id": "alquimista-alquimia-de-combate",
@@ -1214,20 +1219,10 @@
       "custoTexto": "1 Ação • 2 Stamina"
     },
     {
-      "id": "alquimista-forcar-invencao",
-      "tipo": "technique-card",
-      "nome": "Forçar Invenção",
-      "corpo": "<h4>Forçar Invenção</h4><span class=\"tech-meta\">Reação • 3 Stamina</span><p>Ao falhar um teste de Ofício(Alquimia), pode rolar novamente, em caso de uma segunda falha sua invenção explode e causa 1d6+Mod. Inteligência de dano Elemental.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "Reação • 3 Stamina"
-    },
-    {
       "id": "alquimista-arremessador",
       "tipo": "technique-card",
       "nome": "Arremessador",
-      "corpo": "<h4>Arremessador</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Pode rolar <em>Atacar</em> com +1 Treinamento ao arremessar objetos. Adicionalmente, pode arremessar +3 m além do normal.</p>",
+      "corpo": "<h4>Arremessador</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Pode rolar <em>Atacar</em> com Vantagem ao arremessar objetos. Adicionalmente, pode arremessar +3 m além do normal.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -1237,7 +1232,7 @@
       "id": "alquimista-economista",
       "tipo": "technique-card",
       "nome": "Economista",
-      "corpo": "<h4>Economista</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Ao criar um item alquímico, você gasta -1 Reagente (mínimo 1).</p>",
+      "corpo": "<h4>Economista</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Ao criar um item alquímico, você gasta -1/-2/-3 Reagente (mínimo 1).</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -1247,27 +1242,37 @@
       "id": "alquimista-conserva",
       "tipo": "technique-card",
       "nome": "Conserva",
-      "corpo": "<h4>Conserva</h4><span class=\"tech-meta\">1 Min • 5 Stamina</span><p>Ao criar um item alquímico, você pode cria-lo de forma que não estrague em descansos longos.</p>",
+      "corpo": "<h4>Conserva</h4><span class=\"tech-meta\">+10 Min. • 5 Stamina</span><p>Ao criar um item alquímico, você pode criá-lo de forma que não estrague em descansos longos. Você leva +10 minutos para fabricar esse item. Você pode manter conservados no máximo (Mod. Int) itens alquímicos.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "1 Min • 5 Stamina"
+      "custoTexto": "+10 Min. • 5 Stamina"
     },
     {
       "id": "alquimista-ferramentas-improvisadas",
       "tipo": "technique-card",
       "nome": "Ferramentas Improvisadas",
-      "corpo": "<h4>Ferramentas Improvisadas</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Você pode manipular fechaduras, desarmar armadilhas e outras ações mecânicas com ferramentas feitas sob necessidade, pode rolar ofício(Alquimia) com +1 Treinamento nesses casos.</p>",
+      "corpo": "<h4>Ferramentas Improvisadas</h4><span class=\"tech-meta\">1 Ação • 3 Stamina</span><p>Você pode manipular fechaduras, desarmar armadilhas e outras ações mecânicas com ferramentas feitas sob necessidade, pode rolar <em>crime</em> com <strong>Vantagem</strong> nesses casos.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "1 Ação • 2 Stamina"
+      "custoTexto": "1 Ação • 3 Stamina"
+    },
+    {
+      "id": "alquimista-forcar-invencao",
+      "tipo": "technique-card",
+      "nome": "Forçar Invenção",
+      "corpo": "<h4>Forçar Invenção</h4><span class=\"tech-meta\">Reação • 3 Stamina</span><p>Ao falhar um teste de Ofício(Alquimia), pode rolar novamente, em caso de uma segunda falha sua invenção explode e causa (Nível)d6+Mod. Inteligência de dano Elemental.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Reação • 3 Stamina"
     },
     {
       "id": "alquimista-concentrar-se",
       "tipo": "technique-card",
       "nome": "Concentrar-se",
-      "corpo": "<h4>Concentrar-se</h4><span class=\"tech-meta\">Passiva</span><p>Ao criar itens alquímico em 10 minutos(Tempo Padrão), a CD de todos os itens reduzem em -2.</p>",
+      "corpo": "<h4>Concentrar-se</h4><span class=\"tech-meta\">Passiva</span><p>Ao criar itens alquímicos em 10 minutos(Tempo Padrão), a CD de todos os itens reduzem em -2.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -1337,7 +1342,7 @@
       "id": "alquimista-pai-de-pet",
       "tipo": "marca-card",
       "nome": "Pai de Pet",
-      "corpo": "<div class=\"marca-header artificer\"><h4>Pai de Pet</h4><div class=\"quote\">\"Meus constructos morreriam por mim e, ao serem reconstruídos, morreriam de novo!\"</div></div><div class=\"marca-body\"><p>Você tem um certo afeto pelos seus constructos… afeto até demais.</p><div class=\"marca-effect\"><p>Toda vez que um constructo seu sobreviver a um combate, ganha +1 permanente em Místico.<br>Ao chegar em +5, essa habilidade fica supérflua</p></div><div class=\"marca-effect\"><p>Efeitos e buffs aplicados em você também afetam seu constructo ativo (e vice-versa).<br>Ao recuperar Stamina ou Éter, o constructo recupera, em vez disso, Saúde.</p></div></div>",
+      "corpo": "<div class=\"marca-header artificer\"><h4>Pai de Pet</h4><div class=\"quote\">\"Meus constructos, morreriam por mim e, ao serem reconstruídos, morreriam de novo!\"</div></div><div class=\"marca-body\"><p>Você tem um certo afeto pelos seus constructos… afeto até demais.</p><div class=\"marca-effect\"><p>A cada 5 vezes que um constructo seu sobreviver a um combate, ganhe +1 permanentemente em Intuição.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Efeitos e buffs positivos aplicados em você também afetam seu constructo ativo (e vice-versa).<br>Ao recuperar Stamina ou Éter, o constructo recupera o equivalente em Saúde.</p></div></div>",
       "grupo": "marca",
       "ramo": "alquimista-ramo-do-artificer",
       "tier": null,
@@ -1347,7 +1352,7 @@
       "id": "alquimista-sobrecarga",
       "tipo": "marca-card",
       "nome": "Sobrecarga",
-      "corpo": "<div class=\"marca-header artificer\"><h4>Sobrecarga</h4><div class=\"quote\">\"O frasco aguenta… Provavelmente.\"</div></div><div class=\"marca-body\"><p>Você sente prazer em tirar o máximo de suas invenções, mesmo quando isso significa sobrecarrega-las.</p><div class=\"marca-effect\"><p>Ao usar um Cartucho Arcano, você pode gastar +2 Reagentes para conjurar a magia com um dos seguintes efeitos:</p><ul><li>Potência: A magia tem intensidade <em>Forçada</em> automaticamente.</li><li>Modificar: Você pode escolher 1 modulação grátis da escola de magia respectiva da magia.</li></ul></div><div class=\"marca-effect\"><p>Ao tirar 1 em testes de <em>místico</em> criando cartuchos, ele explode em você causando 1d6 de Dano de Força e você perde 2d4 de éter.</p></div></div>",
+      "corpo": "<div class=\"marca-header artificer\"><h4>Sobrecarga</h4><div class=\"quote\">\"O frasco aguenta… Provavelmente.\"</div></div><div class=\"marca-body\"><p>Você sente prazer em tirar o máximo de suas invenções, mesmo quando isso significa sobrecarrega-las.</p><div class=\"marca-effect\"><p>Para cada 3 invenções forçadas sucedidas, ganhe +1 permanentemente em Conhecimento.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao criar um Cartucho Arcano, você pode gastar +2 Reagentes para criar um cartucho que conjure a magia com um dos seguintes efeitos:</p><ul><li><strong>Potência</strong>: A magia tem intensidade <em>Forçada</em> automaticamente.</li><li><strong>Modificar</strong>: Você pode escolher 1 modulação grátis da escola de magia respectiva da magia.</li></ul></div><div class=\"marca-effect\"><p>Ao tirar 1 em testes de <em>místico</em> criando cartuchos, ele explode em você causando 1d6 de Dano de Força e você perde 2d4 de éter.</p></div></div>",
       "grupo": "marca",
       "ramo": "alquimista-ramo-do-artificer",
       "tier": null,
@@ -1357,7 +1362,7 @@
       "id": "alquimista-piromaniaco",
       "tipo": "marca-card",
       "nome": "Piromaníaco",
-      "corpo": "<div class=\"marca-header bombardeiro\"><h4>Piromaníaco</h4><div class=\"quote\">\"Cada explosão me ensina a fazer outra maior.\"</div></div><div class=\"marca-body\"><p>Você sente prazer em explodir objetos ou criaturas e vê-los queimar.</p><div class=\"marca-effect\"><p>Para cada 10 criaturas que você derrotou com itens alquímicos, ganha +1 permanente em Atacar.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao derrotar uma criatura com um item alquímico, recupera 1 Reagente.</p></div></div>",
+      "corpo": "<div class=\"marca-header bombardeiro\"><h4>Piromaníaco</h4><div class=\"quote\">\"Cada explosão me ensina a fazer outra maior.\"</div></div><div class=\"marca-body\"><p>Você sente prazer em explodir objetos ou criaturas e vê-los queimar.</p><div class=\"marca-effect\"><p>Para cada 10 criaturas que você derrotou com itens alquímicos, ganhe +1 permanentemente em <em>Atacar</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao derrotar uma criatura com um item alquímico, recupera 1 Reagente.</p></div></div>",
       "grupo": "marca",
       "ramo": "alquimista-ramo-do-bombardeiro",
       "tier": null,
@@ -1367,7 +1372,7 @@
       "id": "alquimista-preciosismo",
       "tipo": "marca-card",
       "nome": "Preciosismo",
-      "corpo": "<div class=\"marca-header bombardeiro\"><h4>Preciosismo</h4><div class=\"quote\">\"Minhas invenções, extremamente calibradas.\"</div></div><div class=\"marca-body\"><p>Você é extremamente metódico e organizado, seus experimentos são friamente calculados.</p><div class=\"marca-effect\"><p>Uma vez por descanso longo, você pode causar o dano máximo de um Item alquímico que você criou e arremessou.</p></div><div class=\"marca-effect\"><p>Itens alquímicos que você cria têm +2 CD nos testes de resistência.</p></div></div>",
+      "corpo": "<div class=\"marca-header bombardeiro\"><h4>Preciosismo</h4><div class=\"quote\">\"Minhas invenções, extremamente calibradas.\"</div></div><div class=\"marca-body\"><p>Você é extremamente metódico e organizado, seus experimentos são friamente calculados.</p><div class=\"marca-effect\"><p>Para cada 5 itens de CD 18 ou mais que você fabricou, ganhe +1 permanentemente em Ofício(Alquimia).<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Uma vez por descanso longo, você pode causar o dano máximo de um Item alquímico que você criou.</p></div></div>",
       "grupo": "marca",
       "ramo": "alquimista-ramo-do-bombardeiro",
       "tier": null,
@@ -1377,7 +1382,7 @@
       "id": "alquimista-curandeiro-incansavel",
       "tipo": "marca-card",
       "nome": "Curandeiro Incansável",
-      "corpo": "<div class=\"marca-header boticario\"><h4>Curandeiro Incansável</h4><div class=\"quote\">\"Ninguém morre no meu turno.\"</div></div><div class=\"marca-body\"><p>Você tem um senso de dever em curar criaturas.</p><div class=\"marca-effect\"><p>Para cada 5 Criaturas que você retirou a condição <em>Morrendo</em>, ganha +1 permanente em Medicina.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao curar uma criatura que estava <em>Morrendo</em> e remover a condição, ela e você também recuperam 2d6 de Stamina.</p></div></div>",
+      "corpo": "<div class=\"marca-header boticario\"><h4>Curandeiro Incansável</h4><div class=\"quote\">\"Ninguém morre no meu turno.\"</div></div><div class=\"marca-body\"><p>Você tem um senso de dever em curar criaturas.</p><div class=\"marca-effect\"><p>Para cada 5 Criaturas que você retirou a condição <em>Morrendo</em>, ganhe +1 permanentemente em <em>Medicina</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao curar uma criatura que estava <em>Morrendo</em> e remover a condição, ela e você também recuperam 2d6 de Stamina.</p></div></div>",
       "grupo": "marca",
       "ramo": "alquimista-ramo-do-boticario",
       "tier": null,
@@ -1387,7 +1392,7 @@
       "id": "alquimista-mixologista",
       "tipo": "marca-card",
       "nome": "Mixologista",
-      "corpo": "<div class=\"marca-header boticario\"><h4>Mixologista</h4><div class=\"quote\">\"Uma poção é boa. Duas poções juntas? Arte.\"</div></div><div class=\"marca-body\"><p>Você sente prazer em consumir e apreciar substâncias e combinações de substâncias novas.</p><div class=\"marca-effect\"><p>Você pode combinar 2 poções ou elixires de buff diferentes em um único frasco (custo +2 Reagentes).<br>O consumidor recebe ambos os efeitos.<br>Você não pode combinar poções ou elixires iguais.</p></div><div class=\"marca-effect\"><p>Aliados que consumirem suas misturas também recuperam 1d4 de Stamina.</p></div></div>",
+      "corpo": "<div class=\"marca-header boticario\"><h4>Mixologista</h4><div class=\"quote\">\"Uma poção é boa. Duas poções juntas? Arte.\"</div></div><div class=\"marca-body\"><p>Você sente prazer em consumir e apreciar substâncias e combinações de substâncias novas.</p><div class=\"marca-effect\"><p>Para cada 5 misturas diferentes que você criou, ganhe +1 permanentemente em Convencimento.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Você pode combinar 2 poções ou elixires de buff diferentes em um único frasco (custo +2 Reagentes).<br>O consumidor recebe ambos os efeitos.<br>Você não pode combinar poções ou elixires iguais.</p></div><div class=\"marca-effect\"><p>Aliados que consumirem suas misturas também recuperam 1d4 de Stamina.</p></div></div>",
       "grupo": "marca",
       "ramo": "alquimista-ramo-do-boticario",
       "tier": null,
@@ -1407,7 +1412,7 @@
       "id": "alquimista-cartucho-arcano",
       "tipo": "tech-card",
       "nome": "Cartucho Arcano",
-      "corpo": "<div class=\"tech-card-header artificer\"><h4>Cartucho Arcano</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><p>Você desenvolveu um método de aprisionar magias em recipientes alquímicos.</p><ul><li>Novo Item Alquímico: Cartucho Arcano<ul><li>Tempo de Criação: 10 min, age como craft de item alquímico</li><li>Custo de Criação: Reagentes iguais ao custo base de Éter da magia (mínimo 1)</li><li>Magias Disponíveis: Você conhece 1 magia + Mod. Inteligência(min. 1) do seu nível ou menor, após isso você ganha +1 magia por nível.</li><li>CD da criação: Você rola Místico ao criar Cartuchos Arcanos, o CD da criação é 10 + o custo base de Éter da magia. Cartuchos de magia de Nível 5 exigem Foco Primordial para serem criados.</li><li>Usar Cartucho: Qualquer criatura pode conjurar a magia infundida no cartucho, porém usa seus atributos como base dos CDs e ataques da magia respeitando, também, o custo de ações da magia.</li><li>Limite: Você pode sustentar até (Nível + Mod. Inteligência) de cartuchos ao mesmo tempo. Perdem seus efeitos após um descanso longo.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header artificer\"><h4>Cartucho Arcano</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><p>Você desenvolveu um método de aprisionar magias em recipientes alquímicos.</p><ul><li>Novo Item Alquímico: Cartucho Arcano<ul><li>Tempo de Criação: 10 min, age como craft de item alquímico</li><li>Custo de Criação: Reagentes iguais ao custo base de Éter da magia (mínimo 1)</li><li>Magias Disponíveis: Você conhece 1 magia + Mod. Inteligência(min. 1) do seu nível ou menor, após isso você ganha +1 magia por nível.</li><li>CD da criação: Você rola Místico ao criar Cartuchos Arcanos, o CD da criação é 10 + o custo base de Éter da magia. Cartuchos de magia de Nível 5 exigem Foco Primordial para serem criados.</li><li>Usar Cartucho: Qualquer criatura pode conjurar a magia infundida no cartucho, porém usa seus atributos como base dos CDs e ataques da magia respeitando, também, o custo de ações da magia.</li><li>Limite: Você pode sustentar até (Nível + Mod. Inteligência) de cartuchos ao mesmo tempo. Os cartuchos perdem seus efeitos após um descanso longo.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-artificer",
       "tier": 1,
@@ -1417,7 +1422,7 @@
       "id": "alquimista-constructo-menor",
       "tipo": "tech-card",
       "nome": "Constructo Menor",
-      "corpo": "<div class=\"tech-card-header artificer\"><h4>Constructo Menor</h4><span class=\"cost\">3 Ações, 3 Éter + 4 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Você cria um pequeno constructo alquímico (Minúsculo) que dura até o próximo descanso longo ou até ser destruído.</li></ul><div class=\"constructo-stats\"><span><strong>Estatísticas:</strong></span><span><strong>10 Saúde</strong></span><span class=\"sep\">, </span><span><strong>Evasão 12</strong></span><span class=\"sep\">, </span><span><strong>Movimento 9m</strong></span><span class=\"sep\">, </span><span><strong>2 Ações por turno (pode voar ou escalar)</strong></span><span class=\"sep\">.</span></div><ul><li>O constructo pode:<ul><li>Atacar: 1 Ação, 1d20+Mod. Inteligência, Dano: 1d6+Mod. Inteligência</li><li>Carregar até 5 Equipamentos e 20 Bugigangas.</li><li>Espionar e Reportar telepaticamente oque ouve em até 100 m.</li><li>Entregar itens ou poções a aliados como uma reação.</li><li>Detonar: 2 Ações, Explode causando 2d6 de dano Elemental em 3 m de raio.</li></ul></li><li>Você pode ter apenas 1 constructo por vez.</li><li>Ao ser destruído, você pode saquear 2 reagentes do Constructo Menor.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header artificer\"><h4>Constructo Menor</h4><span class=\"cost\">3 Ações, 3 Éter + 4 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Você cria um pequeno constructo alquímico (Pequeno) que dura até o próximo descanso longo ou até ser destruído.</li></ul><div class=\"constructo-stats\"><span><strong>Estatísticas:</strong></span><span><strong>10 Saúde</strong></span><span class=\"sep\">, </span><span><strong>Evasão Passiva 12</strong></span><span class=\"sep\">, </span><span><strong>Movimento 9m</strong></span><span class=\"sep\">, </span><span><strong>2 Ações por turno e age no seu turno</strong></span><span class=\"sep\">.</span></div><ul><li>O constructo pode:<ul><li>Atacar: 1 Ação, 1d20+Mod. Inteligência, Dano: 1d6+Mod. Inteligência</li><li>Carregar até 5 Equipamentos e 20 Bugigangas.</li><li>Espionar e Reportar telepaticamente o que ouve em até 100 m.</li><li>Entregar itens ou poções a aliados como uma ação.</li><li>Detonar: 2 Ações, Explode causando 3d6+Mod.Int de dano Elemental em 3 m de raio.</li></ul></li><li>Você pode ter apenas 1 constructo por vez.</li><li>O constructo não tem Reação e usa Evasão Passiva permanente.</li><li>Ao ser destruído, você pode saquear 2 reagentes do Constructo Menor.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-artificer",
       "tier": 1,
@@ -1427,7 +1432,7 @@
       "id": "alquimista-bombardeiro",
       "tipo": "tech-card",
       "nome": "Bombardeiro",
-      "corpo": "<div class=\"tech-card-header bombardeiro\"><h4>Bombardeiro</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Atacar</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Seus itens alquímicos ofensivos (granadas, bombas e arremessáveis) são fabricados com +1d6 de dano.</li><li>Os itens Ofensivos, Óleos e Venenos custam -1 reagentes e tem -2 CD para serem fabricados.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header bombardeiro\"><h4>Bombardeiro</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Atacar</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Seus itens alquímicos ofensivos (granadas, bombas e arremessáveis) são fabricados com +1/2/3d6 de dano de Fogo.</li><li>Os itens Ofensivos, Óleos e Venenos custam -1 reagentes e tem -2 CD para serem fabricados.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-bombardeiro",
       "tier": 1,
@@ -1437,7 +1442,7 @@
       "id": "alquimista-toxinas-potentes",
       "tipo": "tech-card",
       "nome": "Toxinas Potentes",
-      "corpo": "<div class=\"tech-card-header bombardeiro\"><h4>Toxinas Potentes</h4><span class=\"cost\">1 Ação, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Ao uso, infunda óleo em uma arma já infundida por um veneno ou vice versa. Você aplica os 2 bônus de dano e efeitos de cada substância ao ataque.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header bombardeiro\"><h4>Toxinas Potentes</h4><span class=\"cost\">1 Ação, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Ao uso, infunda óleo em uma arma já infundida por um veneno ou vice versa. Você aplica os 2 bônus de dano e efeitos de cada substância ao ataque, porém reduz a duração da infusão em -2 Ataques.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-bombardeiro",
       "tier": 1,
@@ -1447,17 +1452,17 @@
       "id": "alquimista-enxurrada-de-alquimicos",
       "tipo": "tech-card",
       "nome": "Enxurrada de Alquímicos",
-      "corpo": "<div class=\"tech-card-header bombardeiro\"><h4>Enxurrada de Alquímicos</h4><span class=\"cost\">2 Ações, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você arremessa até 3 itens alquímicos ofensivos simultaneamente, cada item pode atingir um alvo diferente ou o mesmo alvo respeitando seu alcance máximo e rolando Atacar para cada arremesso. Você deve ter os itens preparados de antemão.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header bombardeiro\"><h4>Enxurrada de Alquímicos</h4><span class=\"cost\">3 Ações, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você arremessa até 3 itens alquímicos simultaneamente, cada item pode atingir um alvo diferente ou o mesmo alvo respeitando seu alcance máximo e rolando <em>Atacar</em> para cada arremesso. Você deve ter os itens preparados de antemão.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-bombardeiro",
       "tier": 1,
-      "custoTexto": "2 Ações, 5 Stamina"
+      "custoTexto": "3 Ações, 5 Stamina"
     },
     {
       "id": "alquimista-anatomista",
       "tipo": "tech-card",
       "nome": "Anatomista",
-      "corpo": "<div class=\"tech-card-header boticario\"><h4>Anatomista</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Medicina</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Poções de cura que você cria curam +2d4 adicional.</li><li>Os itens Curativos e Elixires custam -1 Reagentes e tem -2 CD para serem fabricados.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header boticario\"><h4>Anatomista</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Medicina</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Poções de cura que você cria curam +1/2/3d4 adicional.</li><li>Os itens Curativos e Elixires custam -1 Reagentes e tem -2 CD para serem fabricados.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-boticario",
       "tier": 1,
@@ -1467,37 +1472,37 @@
       "id": "alquimista-elixir-especial",
       "tipo": "tech-card",
       "nome": "Elixir Especial",
-      "corpo": "<div class=\"tech-card-header boticario\"><h4>Elixir Especial</h4><span class=\"cost\">1 Ação, 3 Stamina, 1 Reagente por alvo</span></div><div class=\"tech-card-body\"><ul><li>Você prepara e administra um elixir especial entre você e seus aliados à distância de toque, pagando 1 reagente por alvo.</li><li>Escolha um dos 3 efeitos que todos recebem por 1 minuto:<ul><li><strong>Vigor:</strong> +2 em Atacar e +1d6 de dano em Ataques.</li><li><strong>Proteção:</strong> +2 em Defender e +2 Armadura(Ar) natural.</li><li><strong>Velocidade:</strong> +3m Movimento e não causa ataques de oportunidade.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header boticario\"><h4>Elixir Especial</h4><span class=\"cost\">1 Ação, 3 Stamina, 2 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Você prepara e administra um elixir especial para uma criatura à distância de toque, gastando 2 reagentes no processo.</li><li>Escolha um dos 3 elixires que você aplica à criatura:<ul><li><strong>Elixir do Foco:</strong> Vantagem em <em>Atacar</em> por 1 rodada.</li><li><strong>Elixir da Premonição:</strong> Recupera a reação do alvo.</li><li><strong>Elixir da Rapidez:</strong> O alvo se Movimenta como ação livre em seu turno, ao invés de 1 ação.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-boticario",
       "tier": 1,
-      "custoTexto": "1 Ação, 3 Stamina, 1 Reagente por alvo"
+      "custoTexto": "1 Ação, 3 Stamina, 2 Reagentes"
     },
     {
       "id": "alquimista-tonico-cruel",
       "tipo": "tech-card",
       "nome": "Tônico Cruel",
-      "corpo": "<div class=\"tech-card-header boticario\"><h4>Tônico Cruel</h4><span class=\"cost\">1 Ação, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Escolha uma criatura em até 9m. Ela deve fazer um teste de Fortitude:<ul><li>Em caso de falha, escolha um efeito que dura por 1 rodada:<ul><li><strong>Letargia:</strong> -2 em Atacar e Defender.</li><li><strong>Fraqueza:</strong> -3m de Movimento e não pode usar Reações.</li><li><strong>Vulnerabilidade:</strong> Perde 2 de Armadura e tem Desvantagem em Fortitude.</li></ul></li><li>Ao falhar contra uma criatura, você não pode usar esta habilidade contra a mesma criatura neste combate.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header boticario\"><h4>Tônico Cruel</h4><span class=\"cost\">1 Ação, 3 Stamina, 2 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Escolha uma criatura em até 9m. Ela deve fazer um teste de <em>Fortitude</em> contra a sua CD:<ul><li>Em caso de falha, escolha um dos 3 <strong>Tônicos</strong> que você aplica à criatura:<ul><li><strong>Tônico da Letargia:</strong> <strong>Desvantagem</strong> em <em>Atacar</em> por 1 rodada.</li><li><strong>Tônico da Exposição:</strong> O alvo fica <em>Desprevenido</em>.</li><li><strong>Tônico da Insegurança:</strong> O alvo tem <strong>Desvantagem</strong> em Testes de Resistência por 1 rodada.</li></ul></li><li>Quando uma criatura sucede, você não pode usar esta habilidade contra a mesma criatura neste combate.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-boticario",
       "tier": 1,
-      "custoTexto": "1 Ação, 3 Stamina"
+      "custoTexto": "1 Ação, 3 Stamina, 2 Reagentes"
     },
     {
-      "id": "alquimista-runas-de-protecao",
+      "id": "alquimista-runas-misticas",
       "tipo": "tech-card",
-      "nome": "Runas de Proteção",
-      "corpo": "<div class=\"tech-card-header artificer\"><h4>Runas de Proteção</h4><span class=\"cost\">1 Ação, 2 Éter</span></div><div class=\"tech-card-body\"><ul><li>Você inscreve runas protetoras em uma criatura ou objeto tocado. Dura 1 hora ou até ser consumido.<ul><li>A criatura protegida pode ativar as runas como Reação quando sofrer dano:<ul><li>Absorção: Reduz o dano em 2d8+Mod. Inteligência</li><li>Retaliação: O atacante sofre 1d8 de dano Místico.</li></ul></li></ul></li><li>Você pode manter um total igual ao seu Mod. de Inteligência de Runas ativas simultaneamente.</li></ul></div>",
+      "nome": "Runas Místicas",
+      "corpo": "<div class=\"tech-card-header artificer\"><h4>Runas Místicas</h4><span class=\"cost\">1 Ação, 5 Stamina, 6 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Você inscreve runas místicas em uma criatura ou objeto tocado, gastando 5 Stamina e 2 Reagentes; A criatura involuntária rola Vontade contra a sua CD. Dura a cena ou até ser utilizada 3 vezes.<ul><li>Você pode delegar comandos à criatura sintonizada, gastando 1 Ação no seu turno enquanto ela estiver com a runa inscrita:<ul><li><strong>Translocar:</strong> Você teletransporta a criatura em até 6 m, a partir dela.</li><li><strong>Condicionar:</strong> Você adiciona <em>Atordoado</em> à criatura, caso a criatura esteja <em>Atordoada</em>, você remove a condição.</li><li><strong>Revigorar:</strong> Você concede 1/2d8+Mod.Int Saúde Temporária à criatura.</li><li><strong>Repelir:</strong> Todos os alvos em até 1,5 m da criatura fazem <em>Fortitude</em> ou são empurradas 3 m + 1,5 a cada 5 pontos sobrepujantes e recebem <em>2/3d6+Mod Int</em> de dano Trovejante ou metade disso caso sucedam.</li></ul></li></ul></li><li>Você pode manter um total igual ao seu Mod. de Inteligência de Runas ativas simultaneamente.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-artificer",
       "tier": 2,
-      "custoTexto": "1 Ação, 2 Éter"
+      "custoTexto": "1 Ação, 5 Stamina, 6 Reagentes"
     },
     {
       "id": "alquimista-constructo-de-combate",
       "tipo": "tech-card",
       "nome": "Constructo de Combate",
-      "corpo": "<div class=\"tech-card-header artificer\"><h4>Constructo de Combate</h4><span class=\"cost\">3 Ações, 5 Éter + 6 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Você cria um constructo alquímico aprimorado (Pequeno) que dura até o próximo descanso longo ou até ser destruído.<div class=\"constructo-stats\"><span>Estatísticas:</span><span><strong>25 Saúde</strong></span><span class=\"sep\">, </span><span><strong>Evasão 14</strong></span><span class=\"sep\">, </span><span><strong>Armadura(Ar) 2</strong></span><span class=\"sep\">, </span><span><strong>Movimento 9 m</strong></span><span class=\"sep\">, </span><span><strong>3 ações por turno (pode voar ou escalar)</strong></span></div><ul><li>O Constructo pode:<ul><li>Atacar: 1 ação, 1d20+Mod. Inteligência + SEU treinamento em <em>Atacar</em>, Dano: 2d6+Mod. Inteligência Elemental(Escolha o tipo ao criar)</li><li>Escudo: 1 ação, um aliado a distância de toque ganha +2 Defender até o inicio do próximo turno do constructo.</li><li>Carregar: Até 10 Equipamentos e 30 Bugigangas.</li><li>Reparar: 1 Ação, cura 1d8 Saúde a sí (Max. 2x por descanso curto)</li><li>Espionar e Reportar telepaticamente o que vê/ouve em até 200 m.</li><li>Detonar: 3 Ações, explode causando 4d6 de dano Elemental em 4,5 m de raio, Reflexo para metade.</li></ul></li><li>Você só pode ter 1 constructo ativo por vez.</li><li>Ao ser destruído, você pode saquear 3 reagentes do Constructo de Combate.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header artificer\"><h4>Constructo de Combate</h4><span class=\"cost\">3 Ações, 5 Éter + 6 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Você cria um constructo alquímico aprimorado (Médio) que dura até o próximo descanso longo ou até ser destruído.<div class=\"constructo-stats\"><span>Estatísticas:</span><span><strong>25 Saúde</strong></span><span class=\"sep\">, </span><span><strong>Evasão Passiva 14</strong></span><span class=\"sep\">, </span><span><strong>Resistência a Ordinário</strong></span><span class=\"sep\">, </span><span><strong>Movimento 9 m</strong></span><span class=\"sep\">, </span><span><strong>3 ações por turno e age no seu turno.</strong></span></div><ul><li>O Constructo pode:<ul><li>Atacar: 1 ação, 1d20+Mod. Inteligência + SEU treinamento em <em>Atacar</em>, Dano: 2d6+Mod. Inteligência Elemental(Escolha o tipo ao criar)</li><li>Escudo: 1 ação, um aliado a distância de toque ganha <strong>Vantagem</strong> em <em>Defender</em> até o inicio do próximo turno do constructo.</li><li>Carregar: Até 10 Equipamentos e 40 Bugigangas.</li><li>Reparar: 1 Ação, cura 1d8+Mod.Int Saúde a si (Máx. 2x por descanso curto)</li><li>Espionar e Reportar telepaticamente o que vê/ouve em até 200 m.</li><li>Detonar: 3 Ações, explode causando 4d8+Mod.Int de dano Elemental em 4,5 m de raio, <em>Reflexos</em> para metade.</li></ul></li><li>Você só pode ter 1 constructo ativo por vez.</li><li>O constructo não tem Reação e usa Evasão Passiva permanente.</li><li>Ao ser destruído, você pode saquear 2 reagentes do Constructo de Combate.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-artificer",
       "tier": 2,
@@ -1517,7 +1522,7 @@
       "id": "alquimista-zona-da-morte",
       "tipo": "tech-card",
       "nome": "Zona da Morte",
-      "corpo": "<div class=\"tech-card-header bombardeiro\"><h4>Zona da Morte</h4><span class=\"cost\">2 Ações, 4 Stamina, 3 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Você prepara uma área de 4,5 m de raio em até 9 m com substâncias Elementais ou Biológicas:<ul><li>Criaturas que entram ou começam o turno na área sofrem 2d6 de dano (Elemental ou Biológico) a sua escolha.</li><li>Você pode Detonar as substâncias como 1 ação:<ul><li>Todas as criaturas na área sofrem 4d6 de dano, Reflexo para metade.</li><li>A zona da morte se dissipa.</li></ul></li><li>A zona dura 3 Turnos ou até ser detonada e você pode ter apenas 1 Zona da Morte ativa por vez.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header bombardeiro\"><h4>Zona da Morte</h4><span class=\"cost\">2 Ações, 4 Stamina, 3 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Você prepara uma área de 4,5 m de raio em até 9 m com substâncias Elementais ou Biológicas:<ul><li>Criaturas não aliadas que entram ou começam o turno na área sofrem 2d6+Mod.Int de dano (Elemental ou Biológico) a sua escolha.</li><li>Você pode Detonar as substâncias como 1 ação:<ul><li>Todas as criaturas na área sofrem 4d6+Mod.Int de dano, <em>Reflexos</em> para metade.</li><li>A zona da morte se dissipa.</li></ul></li><li>A zona dura 3 Turnos ou até ser detonada e você pode ter apenas 1 Zona da Morte ativa por vez.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-bombardeiro",
       "tier": 2,
@@ -1527,27 +1532,27 @@
       "id": "alquimista-transfusao-vital",
       "tipo": "tech-card",
       "nome": "Transfusão Vital",
-      "corpo": "<div class=\"tech-card-header boticario\"><h4>Transfusão Vital</h4><span class=\"cost\">2 Ações, 3 Stamina</span></div><div class=\"tech-card-body\"><p>Você aprendeu a manipular a vitalidade entre você e outras criaturas. Ao utilizar, escolha uma das ações a seguir:</p><ul><li>Cura uma criatura em alcance de toque em 2d6+Mod. Int, porém você perde 1d6 de Saúde.</li><li>Você ataca uma criatura com uma seringa de toxinas, causando 2d8+Mod. Int, ao acertar, injeta a seringa de volta em você recuperando Saúde igual ao dano causado.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header boticario\"><h4>Transfusão Vital</h4><span class=\"cost\">2 Ações, 5 Stamina</span></div><div class=\"tech-card-body\"><p>Você aprendeu a manipular a vitalidade entre você e outras criaturas. Ao utilizar, escolha uma das ações a seguir:</p><ul><li>Imediatamente remove a condição <em>morrendo</em> de uma criatura à alcance de toque, ela fica com 1 de saúde, porém você perde 2d6 de Saúde.</li><li>Você ataca uma criatura com uma seringa de toxinas, causando 2d8+Mod. Int, ao acertar, injeta a seringa de volta em você recuperando Saúde igual ao dano causado.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-boticario",
       "tier": 2,
-      "custoTexto": "2 Ações, 3 Stamina"
+      "custoTexto": "2 Ações, 5 Stamina"
     },
     {
-      "id": "alquimista-gas-especial",
+      "id": "alquimista-telemedicina",
       "tipo": "tech-card",
-      "nome": "Gás Especial",
-      "corpo": "<div class=\"tech-card-header boticario\"><h4>Gás Especial</h4><span class=\"cost\">2 Ações, 3 Stamina, 4 Reagentes</span></div><div class=\"tech-card-body\"><ul><li>Você ativa ejetores de gás que inundam um raio de 4,5 m em volta de você de um Gás Especial. Você possui uma mascara que filtra as substâncias danosas e pode prover a qualquer criatura uma copia dessa mascara:<ul><li>Criaturas sem Mascara de Filtro:<ul><li>Criaturas que começam o turno ou entram na área devem fazer um teste de Fortitude ou ficam <em>Enjoados</em> até saírem da área. Se a criatura já estiver enjoada, ela recebe 2d6+Mod. Int de dano Biológico.</li></ul></li><li>Criaturas com Mascara de Filtro<ul><li>Criaturas que começam o turno ou entram na área recuperam 1d6+Mod. Inteligência de Saúde por Turno enquanto estiverem na área.</li></ul></li></ul></li><li>A nuvem se move com você e você pode manter essa técnica ativa contanto que pague a Stamina novamente toda rodada enquanto o Gás estiver ativo.</li></ul></div>",
+      "nome": "Telemedicina",
+      "corpo": "<div class=\"tech-card-header boticario\"><h4>Telemedicina</h4><span class=\"cost\">Reação, 3 Stamina, 4 Reagentes</span></div><div class=\"tech-card-body\"><p>Uma vez por rodada, quando você ou um aliado em até 9 m for fazer um teste de resistência, ou receber (ou começar o turno com) <em>Envenenamento</em>, <em>Enjoado</em> ou <em>Sangramento</em>, você dispara nele um dardo de antídoto (não rola <em>Atacar</em>). Escolha um dos 2 <strong>Antídotos</strong>:</p><ul><li><strong>Antídoto da Firmeza:</strong> <strong>Vantagem</strong> nesse teste de resistência.</li><li><strong>Antídoto da Purga:</strong> remove a condição.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "alquimista-ramo-do-boticario",
       "tier": 2,
-      "custoTexto": "2 Ações, 3 Stamina, 4 Reagentes"
+      "custoTexto": "Reação, 3 Stamina, 4 Reagentes"
     },
     {
       "id": "alquimista-tita",
       "tipo": "ultimate-card",
       "nome": "⚙️ Titã",
-      "corpo": "<div class=\"ultimate-header artificer\"><h4>⚙️ Titã</h4><div><span class=\"ultimate-badge\">ULTIMATE</span><span style=\"margin-left: 0.5rem; color: var(--text-muted); font-size: 0.85rem;\">3 Ações, 8 Éter + 10 Reagentes</span></div></div><div class=\"ultimate-quote\">\"Levante-se, minha criação.\"</div><div class=\"ultimate-body\"><ul><li>Você invoca um constructo colossal (Grande) que dura até o fim do combate ou até ser destruído.<div class=\"constructo-stats\"><span>Estatísticas:</span><span><strong>50 Saúde</strong></span><span class=\"sep\">, </span><span><strong>Evasão 14</strong></span><span class=\"sep\">, </span><span><strong>Armadura(Ar) 5</strong></span><span class=\"sep\">, </span><span><strong>Movimento 6 m</strong></span><span class=\"sep\">, </span><span><strong>4 Ações por turno</strong></span></div><ul><li>O Titã pode:<ul><li>Esmagar: 2 Ações, alcance 3m, 4d10 + Mod. Int de dano Contundente. Ao acertar, alvos médios ou menores devem suceder em um teste de Fortitude ou ficam <em>caídos</em>.</li><li>Rajada Arcana: 1 Ação, linha de 12 m, 3d8 de dano Elemental, Reflexo para metade.</li><li>Escudo: 1 Ação, todos os aliados em 4,5 m Ganham +3 defender até o próximo turno do Titã.</li><li>Avalanche: 3 Ações, avança 12 m em linha reta. Criaturas no caminho que falharem em um teste de Fortitude sofrem 3d10 Contundente, ficam Caídas e podem ser empurradas até 3 m.</li></ul></li></ul></li></ul><div class=\"ultimate-cost\"><h5>💀 O Custo</h5><ul><li>Você não pode usar éter para nenhum outro propósito enquanto o Titã existir.</li><li>Se o titã for destruído por um inimigo, você sofre 2d6 de dano Psíquico e ganha Exaustão 1.</li></ul></div></div>",
+      "corpo": "<div class=\"ultimate-header artificer\"><h4>⚙️ Titã</h4><div><span class=\"ultimate-badge\">ULTIMATE</span><span style=\"margin-left: 0.5rem; color: var(--text-muted); font-size: 0.85rem;\">3 Ações, 8 Éter + 10 Reagentes</span></div></div><div class=\"ultimate-quote\">\"Levante-se, minha criação.\"</div><div class=\"ultimate-body\"><ul><li>Você invoca um constructo colossal (Grande) que dura até o fim do combate ou até ser destruído.<div class=\"constructo-stats\"><span>Estatísticas:</span><span><strong>50 Saúde</strong></span><span class=\"sep\">, </span><span><strong>Evasão 14</strong></span><span class=\"sep\">, </span><span><strong>Armadura(Ar) 5</strong></span><span class=\"sep\">, </span><span><strong>Movimento 6 m</strong></span><span class=\"sep\">, </span><span><strong>4 Ações por turno</strong></span></div><ul><li>O Titã pode:<ul><li>Esmagar: 2 Ações, alcance 3m, 4d10 + Mod. Int de dano Contundente. Ao acertar, alvos médios ou menores devem suceder em um teste de Fortitude ou ficam <em>caídos</em>.</li><li>Rajada Arcana: 1 Ação, linha de 12 m, 3d8 de dano Elemental, <em>Reflexos</em> para metade.</li><li>Escudo: 1 Ação, todos os aliados em 4,5 m Ganham +3 defender até o próximo turno do Titã.</li><li>Avalanche: 3 Ações, avança 12 m em linha reta. Criaturas no caminho que falharem em um teste de Fortitude sofrem 3d10 Contundente, ficam Caídas e podem ser empurradas até 3 m.</li></ul></li></ul></li></ul><div class=\"ultimate-cost\"><h5>💀 O Custo</h5><ul><li>Você não pode usar éter para nenhum outro propósito enquanto o Titã existir.</li><li>Se o titã for destruído por um inimigo, você sofre 2d6 de dano Psíquico e ganha Exaustão 1.</li></ul></div></div>",
       "grupo": "ultimate",
       "ramo": "alquimista-ramo-do-artificer",
       "tier": 3,

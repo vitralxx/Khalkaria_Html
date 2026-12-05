@@ -126,7 +126,7 @@
       "tipo": "trait-card",
       "opentag": "<div class=\"trait-card\">",
       "nome": "Amado",
-      "corpo": "\n                <h4>Amado</h4>\n                <ul>\n                    <li>Você pode tentar encantar uma criatura com sua aparência eloquente. Como 1 ação, uma criatura em até 9m deve fazer um teste de Vontade contra sua CD ou fica <em>Enfeitiçada</em>.</li>\n                    <li>A criatura fica enfeitiçada até passar no teste de Vontade no final de cada turno dela ou você atacar ela.</li>\n                    <li>Grutos tem vantagem no teste de resistência dessa característica.</li>\n                    <li>Você tem +2 em interação social(qualquer) contra criaturas que gostam de você.</li>\n                </ul>\n            "
+      "corpo": "\n                <h4>Amado</h4>\n                <p>Você pode tentar encantar uma criatura com sua aparência eloquente, como 1 ação, uma criatura em até 9 m deve fazer um teste de Vontade contra sua CD ou fica <em>Enfeitiçada</em>. A criatura fica enfeitiçada até passar no teste de Vontade no final de cada turno dela ou ao você atacá-la. Grutos tem vantagem no teste de resistência dessa característica. Adicionalmente, Você tem +2 em interação social(qualquer) contra criaturas que gostem de você.</p>\n            "
     },
     {
       "id": "dryad-florescura",

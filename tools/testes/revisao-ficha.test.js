@@ -60,7 +60,8 @@ const nucleo = (x, editar) => FA.criar({ prefixo: 'fp' }).paineis(x.res(), { dad
 test('03 §10: a escolha do maior atributo não tem selo; a dica diz "usa o maior entre…"; trocar à mão e desfazer (espião)', () => {
   const x = ensaio();
   let nos = x.nos();
-  ['movimento', 'convencimento', 'intimidacao', 'enganacao'].forEach((p) => {
+  // as 5 perícias de dois atributos (Motivar é SAB ou FOR desde a D185)
+  ['movimento', 'convencimento', 'intimidacao', 'enganacao', 'motivar'].forEach((p) => {
     assert.deepEqual(nos['pericia.' + p + '.total'].selos, [], p + ' sem selo');
     assert.equal(nos['pericia.' + p + '.total'].escolha.trocado, false);
   });
@@ -87,7 +88,14 @@ test('03 §10: a escolha do maior atributo não tem selo; a dica diz "usa o maio
   assert.ok(nos['recurso.stamina.max'].termos.some((t) => t.motivo === 'usa Mod.FOR (escolhido)'));
   assert.ok(x.arm.desfazer(x.id).ok);
   assert.deepEqual(x.ficha().identidade.escolhas, {});
-  // a CD do Batedor não tem escolha: recusa; a do Espadachim tem (DES ou FOR)
+  nos = x.nos();
+  assert.equal(nos['pericia.motivar.total'].escolha.motivo, 'usa o maior entre Mod.SAB e Mod.FOR');
+  // a CD do Batedor final tem escolha (SAB ou INT): outro atributo recusa, com as opções; a do
+  // Artilheiro não tem escolha: recusa; a do Espadachim tem (DES ou FOR)
+  assert.deepEqual(ED.attrsTroca(x.ficha(), 'cd'), ['SAB', 'INT']);
+  assert.equal(nos.cd.escolha.motivo, 'usa o maior entre Mod.SAB e Mod.INT');
+  assert.equal(ED.mudancas(x.ficha(), 'troca.cd', 'DES').erro, 'Atributo da CD: escolha SAB ou INT.');
+  edita(x, 'identidade.classe', 'classe-artilheiro');
   assert.equal(ED.mudancas(x.ficha(), 'troca.cd', 'DES').erro, 'Atributo da CD: não há escolha de atributo aqui.');
   edita(x, 'identidade.classe', 'classe-espadachim');
   assert.deepEqual(ED.attrsTroca(x.ficha(), 'cd'), ['DES', 'FOR']);
@@ -97,16 +105,20 @@ test('03 §10: a escolha do maior atributo não tem selo; a dica diz "usa o maio
   soPrefixo(x.ss, 'escolha do atributo');
 });
 
-test('03 §10: no Ensaio, o seletor do atributo (padrão "maior (X)") nas 4 perícias, na Stamina, no Éter e na CD com escolha; fora dele, a sigla', () => {
+test('03 §10: no Ensaio, o seletor do atributo (padrão "maior (X)") nas 5 perícias, na Stamina, no Éter e na CD com escolha; fora dele, a sigla', () => {
   const x = ensaio();
   let h = nucleo(x, 'pagina');
   // o MESMO componente (.kh-troca, KhTroca) em perícia, Stamina, Éter e CD
   assert.match(h, /<span class="kh-troca" data-troca="pericia\.movimento"><select class="ke-ed ke-ed-sel ke-ed-attr" data-ed="troca\.pericia\.movimento"[^>]*aria-label="Atributo de Movimento"[^>]*><option value="" selected>maior \(DES\)<\/option><option value="FOR">FOR<\/option><option value="DES">DES<\/option><\/select><\/span>/);
-  ['convencimento', 'intimidacao', 'enganacao'].forEach((p) => assert.match(h, new RegExp('data-ed="troca\\.pericia\\.' + p + '"')));
-  assert.equal((h.match(/data-ed="troca\.pericia\./g) || []).length, 4, 'só as de dois atributos');
+  ['convencimento', 'intimidacao', 'enganacao', 'motivar'].forEach((p) => assert.match(h, new RegExp('data-ed="troca\\.pericia\\.' + p + '"')));
+  assert.equal((h.match(/data-ed="troca\.pericia\./g) || []).length, 5, 'só as de dois atributos (Motivar: SAB ou FOR, D185)');
+  assert.match(h, /data-ed="troca\.pericia\.motivar"[^>]*aria-label="Atributo de Motivar"[^>]*><option value="" selected>maior \(SAB\)<\/option><option value="SAB">SAB<\/option><option value="FOR">FOR<\/option>/);
   assert.match(h, /class="fp-par kh-troca-l"><span class="fp-rot">Atributo<\/span><span class="kh-troca" data-troca="recurso\.stamina"><select[^>]*data-ed="troca\.recurso\.stamina"[^>]*>.*?maior \(DES\)/);
   assert.match(h, /data-ed="troca\.recurso\.eter"[^>]*>.*?maior \(SAB\)/);
-  assert.doesNotMatch(h, /data-ed="troca\.cd"/, 'a CD do Batedor não tem escolha');
+  // a CD do Batedor final tem escolha (SAB ou INT); a do Artilheiro, não
+  assert.match(h, /<span class="kh-troca" data-troca="cd"><select[^>]*data-ed="troca\.cd"[^>]*aria-label="Atributo da CD"[^>]*><option value="" selected>maior \(SAB\)<\/option><option value="SAB">SAB<\/option><option value="INT">INT<\/option>/);
+  edita(x, 'identidade.classe', 'classe-artilheiro');
+  assert.doesNotMatch(nucleo(x, 'pagina'), /data-ed="troca\.cd"/, 'a CD do Artilheiro não tem escolha');
   // a dica do atributo da perícia
   assert.match(h, /class="fp-per-at" title="usa o maior entre Mod\.FOR e Mod\.DES"/);
   // trocado: o guardado selecionado, e o padrão ainda diz qual é o maior
@@ -123,7 +135,7 @@ test('03 §10: no Ensaio, o seletor do atributo (padrão "maior (X)") nas 4 per�
   assert.match(so, /<span class="fp-per-at" title="usa Mod\.FOR \(escolhido\)"><span class="kh-troca kh-troca-fixa" data-troca="pericia\.movimento" title="usa Mod\.FOR \(escolhido\)">FOR <span class="kh-troca-marca">escolhido<\/span><\/span><\/span>/);
   assert.match(so, /<span class="kh-troca" data-troca="recurso\.stamina" title="usa o maior entre Mod\.FOR e Mod\.DES">DES<\/span>/);
   assert.match(so, /data-troca="cd" title="usa o maior entre Mod\.DES e Mod\.FOR">/);
-  ['movimento', 'convencimento', 'intimidacao', 'enganacao'].forEach((p) => {
+  ['movimento', 'convencimento', 'intimidacao', 'enganacao', 'motivar'].forEach((p) => {
     const seg = so.slice(so.indexOf('data-campo="pericia-' + p + '"'));
     assert.doesNotMatch(seg.slice(0, seg.indexOf('data-campo="pericia-', 10)), /fp-selo-decisaoPedro/, p);
   });
@@ -232,10 +244,10 @@ test('auditoria B: trocar a classe avisa o que ficou (técnicas, marca, ultimate
   const x = ensaio();
   const antes = x.ficha();
   const daBatedor = (f) => f.entradas.filter((e) => /^batedor-/.test(e.id || '')).map((e) => e.id);
-  assert.deepEqual(daBatedor(antes), ['batedor-oportunista', 'batedor-atento', 'batedor-cicatrizes-da-jornada', 'batedor-silencio']);
+  assert.deepEqual(daBatedor(antes), ['batedor-ocultar-se', 'batedor-bote', 'batedor-cicatrizes-da-jornada', 'batedor-silencio']);
   const g = edita(x, 'identidade.classe', 'classe-monge');
   assert.deepEqual(g.restos, { campo: 'classe', anterior: { id: 'classe-batedor', nome: 'Batedor' } });
-  assert.match(g.aviso, /Ficaram da classe anterior \(Batedor\): Oportunista \(técnica\), Atento \(técnica\), Cicatrizes da Jornada \(marca\), Silêncio \(ultimate\), o Recurso de Classe \(atual 2, Instinto\)\.$/);
+  assert.match(g.aviso, /Ficaram da classe anterior \(Batedor\): Ocultar-se \(técnica\), Bote \(técnica\), Cicatrizes da Jornada \(marca\), Silêncio \(ultimate\), o Recurso de Classe \(atual 2, Instinto\)\.$/);
   assert.equal(daBatedor(x.ficha()).length, 4, 'nunca remove calado');
   assert.deepEqual(x.ficha().recursos.classe, antes.recursos.classe);
   // o que ficou, de novo pela ficha de agora; remover num passo só

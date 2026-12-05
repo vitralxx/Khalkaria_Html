@@ -90,7 +90,7 @@
       "linhas": [
         [
           "1",
-          "4 Técnicas"
+          "4 Técnicas, 1° Campo (1/2/3)"
         ],
         [
           "2",
@@ -98,7 +98,7 @@
         ],
         [
           "3",
-          "6 Técnicas, 1 Marca"
+          "6 Técnicas, 1 Marca, 2° Campo (1/2/3)"
         ],
         [
           "4",
@@ -106,7 +106,7 @@
         ],
         [
           "5",
-          "8 Técnicas, Técnica de Ramo (Tier 1, 2 e 3), 3 Marcas"
+          "8 Técnicas, Técnica de Ramo (Tier 1, 2 e 3), 3 Marcas, 3° Campo (1/2/3)"
         ]
       ]
     },
@@ -123,19 +123,19 @@
       "ganhos": [
         {
           "rotulo": "⚔️ Acerto:",
-          "texto": "Acertar um ataque corpo a corpo → +1 Fluxo : Max 2x por rodada"
+          "texto": "Acertar um ataque corpo a corpo → +1 Fluxo : Max 1x por rodada"
         },
         {
           "rotulo": "🛡️ Defender-se:",
-          "texto": "Esquivar ou Bloquear um ataque → +1 Fluxo : Max 1x por rodada"
+          "texto": "Esquivar, Bloquear ou Retaliar(<em>criticamente</em>) um ataque → +1 Fluxo : Max 1x por rodada"
         },
         {
           "rotulo": "💫 Condição:",
-          "texto": "Adicionar qualquer condição a um inimigo → +1 Fluxo"
+          "texto": "Adicionar qualquer condição a um inimigo → +1 Fluxo : Max 1x por rodada"
         },
         {
           "rotulo": "🏃 Mover-se:",
-          "texto": "→ +1 Fluxo : Max 1x por rodada"
+          "texto": "Utilizar a ação de movimentar-se → +1 Fluxo : Max 1x por rodada"
         }
       ],
       "regras": [
@@ -209,10 +209,10 @@
       }
     ],
     "ramosTexto": [
-      "Os ramos são caminhos, características únicas do seu personagem. Diferente das técnicas, são <strong>irreversíveis</strong>.",
+      "Os ramos são caminhos, características únicas do seu personagem, diferente das técnicas, são <strong>irreversíveis</strong>.",
       "<strong>Marcas de Ramo:</strong> Que construiu ao longo da sua vida, moldando sua PERSONALIDADE.",
       "<strong>Técnicas de Ramo:</strong> Que aprendeu ao longo do seu treinamento definindo seu ESTILO DE AGIR.",
-      "É extremamente aceitável que você <strong>misture os 3 ramos</strong>. Ao longo da criação você escolherá: <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5)."
+      "É extremamente aceitável que você <strong>misture os 3 ramos</strong>, respeitando a exclusividade do ramo a cada tier. Ao longo da criação do seu personagem você escolherá: <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5)."
     ],
     "ramosRegra": {
       "marcas": 3,
@@ -260,18 +260,32 @@
         "nivel": 5,
         "usos": "1x/Descanso Longo"
       }
-    ]
+    ],
+    "tier3": {
+      "aviso": "As ultimates de Khalkaria, ainda não são definitivas, o conteúdo a seguir pode, e provavelmente vai, conter técnicas desatualizadas e números absurdos. <strong>Kha</strong> agradece pela compreensão.",
+      "regra": "O Tier 3 provê Ultimates, que só podem ser utilizadas 1 vez por descanso longo."
+    }
   },
   "cards": [
     {
       "id": "monge-evasivo",
       "tipo": "technique-card",
       "nome": "Evasivo",
-      "corpo": "<h4>Evasivo</h4><span class=\"tech-meta\">Passiva • 1-5 Fluxo</span><p>Adicione seu Fluxo a sua evasão, tanto ativa quanto passiva.</p>",
+      "corpo": "<h4>Evasivo</h4><span class=\"tech-meta\">Passiva • 1-5 Fluxo</span><p>Adicione metade do seu Fluxo (arredondado para baixo) à sua evasão passiva.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
       "custoTexto": "Passiva • 1-5 Fluxo"
+    },
+    {
+      "id": "monge-respiracao-do-monge",
+      "tipo": "technique-card",
+      "nome": "Respiração do Monge",
+      "corpo": "<h4>Respiração do Monge</h4><span class=\"tech-meta\">Passiva • 2 Fluxo</span><p>Recupera 1/2/3d4 de Stamina toda rodada que não atacar ninguém. Só funciona em combate.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Passiva • 2 Fluxo"
     },
     {
       "id": "monge-passo-do-vento",
@@ -287,17 +301,7 @@
       "id": "monge-palma-pura",
       "tipo": "technique-card",
       "nome": "Palma Pura",
-      "corpo": "<h4>Palma Pura</h4><span class=\"tech-meta\">Passiva • 3 Fluxo</span><p>Seus ataques desarmados ignoram Armadura(Ar).</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "Passiva • 3 Fluxo"
-    },
-    {
-      "id": "monge-respiracao-do-monge",
-      "tipo": "technique-card",
-      "nome": "Respiração do Monge",
-      "corpo": "<h4>Respiração do Monge</h4><span class=\"tech-meta\">Passiva • 3 Fluxo</span><p>Recupera Níveld4 de Stamina toda rodada que não atacar ninguém. Só funciona em combate.</p>",
+      "corpo": "<h4>Palma Pura</h4><span class=\"tech-meta\">Passiva • 3 Fluxo</span><p>Seus ataques desarmados ignoram resistência a dano <strong>Ordinário</strong>.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -307,7 +311,17 @@
       "id": "monge-explosao",
       "tipo": "technique-card",
       "nome": "Explosão",
-      "corpo": "<h4>Explosão</h4><span class=\"tech-meta\">Passiva • 4 Fluxo</span><p>Seu movimento é dobrado.</p>",
+      "corpo": "<h4>Explosão</h4><span class=\"tech-meta\">Passiva • 4 Fluxo</span><p>Seu movimento aumenta em <strong>6 m</strong>. Disparada aumenta em <strong>3 m</strong>.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Passiva • 4 Fluxo"
+    },
+    {
+      "id": "monge-andar-nas-paredes",
+      "tipo": "technique-card",
+      "nome": "Andar nas Paredes",
+      "corpo": "<h4>Andar nas Paredes</h4><span class=\"tech-meta\">Passiva • 4 Fluxo</span><p>Você pode se mover em superfícies verticais como se fosse chão. Se terminar o turno na parede, cai.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -317,17 +331,7 @@
       "id": "monge-silencio-interior",
       "tipo": "technique-card",
       "nome": "Silêncio Interior",
-      "corpo": "<h4>Silêncio Interior</h4><span class=\"tech-meta\">Passiva • 5 Fluxo</span><p>Você tem vantagem em todos os testes de resistência (Reflexos, Fortitude e Vontade).</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "Passiva • 5 Fluxo"
-    },
-    {
-      "id": "monge-andar-nas-paredes",
-      "tipo": "technique-card",
-      "nome": "Andar nas Paredes",
-      "corpo": "<h4>Andar nas Paredes</h4><span class=\"tech-meta\">Passiva • 5 Fluxo</span><p>Você pode se mover em superfícies verticais como se fosse chão. Se terminar o turno na parede, cai.</p>",
+      "corpo": "<h4>Silêncio Interior</h4><span class=\"tech-meta\">Passiva • 5 Fluxo</span><p>Você tem <strong>vantagem</strong> em todos os testes de resistência (<em>Reflexos</em>, <em>Fortitude</em> e <em>Vontade</em>).</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -347,17 +351,17 @@
       "id": "monge-transcendencia",
       "tipo": "technique-card",
       "nome": "Transcendência",
-      "corpo": "<h4>Transcendência</h4><span class=\"tech-meta\">Ação Livre • 5 Stamina • 5 Saúde</span><p>Como ação livre, gaste 5 de Stamina e 5 de Saúde, durante essa rodada a regra de Penalidade de Multi-Ataque (PMA) não se aplica a você.</p>",
+      "corpo": "<h4>Transcendência</h4><span class=\"tech-meta\">Ação Livre • 5 Stamina, 5 Saúde, 5 Fluxo</span><p>Como ação livre, gaste 5 de Stamina e 5 de Saúde, durante essa rodada a regra de Penalidade de Multi-Ataque (PMA) não se aplica a você.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "Ação Livre • 5 Stamina • 5 Saúde"
+      "custoTexto": "Ação Livre • 5 Stamina, 5 Saúde, 5 Fluxo"
     },
     {
       "id": "monge-golpe-sequencial",
       "tipo": "technique-card",
       "nome": "Golpe Sequencial",
-      "corpo": "<h4>Golpe Sequencial</h4><span class=\"tech-meta\">Ação Livre • 5 Stamina, 1 Fluxo</span><p>Ao usar a ação atacar e acertar um ataque desarmado, pode fazer outro ataque imediatamente contra o mesmo alvo.</p>",
+      "corpo": "<h4>Golpe Sequencial</h4><span class=\"tech-meta\">Ação Livre • 5 Stamina, 1 Fluxo</span><p>Ao usar a ação atacar e acertar um ataque desarmado, pode fazer outro ataque imediatamente contra o mesmo alvo. Esses ataques estão sujeitos a <em>PMA</em>. Você perde 1 de Fluxo após o ataque. 1x/turno</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -367,21 +371,21 @@
       "id": "monge-danca-do-monge",
       "tipo": "technique-card",
       "nome": "Dança do Monge",
-      "corpo": "<h4>Dança do Monge</h4><span class=\"tech-meta\">1 Ação • 5 Stamina, 3 Fluxo</span><p>Faça 3 ataques desarmados contra um ou mais alvos em alcance. 1x/Rodada</p>",
+      "corpo": "<h4>Dança do Monge</h4><span class=\"tech-meta\">2 Ações • 5 Stamina, 3 Fluxo</span><p>Faça 3 ataques desarmados contra um ou mais alvos em alcance. Esses ataques estão sujeitos a <em>PMA</em>. Você perde 2 de Fluxo após os ataques.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "1 Ação • 5 Stamina, 3 Fluxo"
+      "custoTexto": "2 Ações • 5 Stamina, 3 Fluxo"
     },
     {
       "id": "monge-purificar",
       "tipo": "technique-card",
       "nome": "Purificar",
-      "corpo": "<h4>Purificar</h4><span class=\"tech-meta\">1 Ação • 4 Stamina</span><p>Remova uma condição mágica ou não-mágica de si mesmo ou de uma criatura tocada.</p>",
+      "corpo": "<h4>Purificar</h4><span class=\"tech-meta\">2 Ações • 4 Stamina, 2 Fluxo</span><p>Remova uma condição mística ou não-mística de si mesmo ou de uma criatura tocada.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "1 Ação • 4 Stamina"
+      "custoTexto": "2 Ações • 4 Stamina, 2 Fluxo"
     },
     {
       "id": "monge-golpe-das-mazelas",
@@ -407,7 +411,7 @@
       "id": "monge-apanhar-projetil",
       "tipo": "technique-card",
       "nome": "Apanhar Projétil",
-      "corpo": "<h4>Apanhar Projétil</h4><span class=\"tech-meta\">Reação</span><p>Ao ser atingido por um ataque à distância, reduza o dano em Níveld10 + Mod. Des. Se reduzir a 0, você pegou o projétil. Pode arremessar de volta ao atacante em um mesmo movimento. Você pode utilizar essa técnica qualquer projétil, porém arremessá-lo de volta depende que seja sólido e leve o suficiente.</p>",
+      "corpo": "<h4>Apanhar Projétil</h4><span class=\"tech-meta\">Reação</span><p>Ao ser atingido por um ataque à distância, reduza o dano em (Nível)d10 + Mod. Des. Se reduzir a 0, você pegou o projétil. Pode arremessar de volta ao atacante em um mesmo movimento. Você pode utilizar essa técnica com qualquer projétil, porém arremessá-lo de volta exige que o projétil seja sólido e leve o suficiente.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -417,7 +421,7 @@
       "id": "monge-busca-pela-perfeicao",
       "tipo": "marca-card",
       "nome": "Busca Pela Perfeição",
-      "corpo": "<div class=\"marca-header punho\"><h4>Busca Pela Perfeição</h4><div class=\"quote\">\"Você treina enquanto outros dormem. Treina enquanto outros comem. Treina enquanto outros vivem.\"</div></div><div class=\"marca-body\"><p>Você é obcecado com a perfeição técnica. Você se critica constantemente e tem dificuldade em aceitar \"bom o suficiente\".</p><div class=\"marca-effect\"><p>Para cada 5 combates onde você acertou +3 ataques no mesmo turno, você ganha +1 permanentemente em <em>Atacar</em>.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao errar 2 ataques consecutivos, o próximo possui Vantagem.</p></div></div>",
+      "corpo": "<div class=\"marca-header punho\"><h4>Busca Pela Perfeição</h4><div class=\"quote\">\"Você treina enquanto outros dormem. Treina enquanto outros comem. Treina enquanto outros vivem.\"</div></div><div class=\"marca-body\"><p>Você é obcecado com a perfeição técnica. Você se critica constantemente e tem dificuldade em aceitar \"bom o suficiente\".</p><div class=\"marca-effect\"><p>Para cada 5 combates onde você acertou +3 ataques no mesmo turno, ganhe +1 permanentemente em <em>Reflexos</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao errar 2 ataques consecutivos, o próximo possui <strong>Vantagem</strong>.</p></div></div>",
       "grupo": "marca",
       "ramo": "monge-ramo-do-punho",
       "tier": null,
@@ -427,7 +431,7 @@
       "id": "monge-codigo-do-monge",
       "tipo": "marca-card",
       "nome": "Código do Monge",
-      "corpo": "<div class=\"marca-header punho\"><h4>Código do Monge</h4><div class=\"quote\">\"Há honra no combate. Sem ela, somos apenas animais.\"</div></div><div class=\"marca-body\"><p>Você segue um código rígido de conduta marcial. Quebrar seu código te causa tormento.</p><div class=\"marca-effect\"><p>Ao derrotar um inimigo onde apenas você causou dano a ele e apenas ele causou dano a você, você recupera 5 Stamina e 1 Éter.</p></div><div class=\"marca-effect\"><p>Você tem +2 em testes de Vontade que te fazem agir contra sua índole.</p></div><div class=\"marca-effect\"><p>Se você quebrar seu código, você perde 2 de éter e tem -2 atacar até o próximo descanso curto, exemplos de quebra a seguir:</p><ul><li>Atacar um alvo indefeso, inconsciente ou inocente.</li><li>Assassinar criaturas humanoides sem necessidade.</li></ul></div></div>",
+      "corpo": "<div class=\"marca-header punho\"><h4>Código do Monge</h4><div class=\"quote\">\"Há honra no combate. Sem ela, somos apenas animais.\"</div></div><div class=\"marca-body\"><p>Você segue um código rígido de conduta marcial. Quebrar seu código te causa tormento.</p><div class=\"marca-effect\"><p>Para cada 5 vezes que você derrotar um inimigo onde apenas você causou dano a ele, ganhe +1 permanentemente em <em>Religião</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Você tem +2 em testes de <em>Vontade</em> que te fazem agir contra sua índole.</p></div><div class=\"marca-effect\"><p>Se você quebrar seu código, você perde 1d10+(Nível) de éter e tem <strong>desvantagem</strong> ao <em>atacar</em> até o próximo descanso longo, exemplos de quebra a seguir:</p><ul><li>Atacar um alvo indefeso, <em>inconsciente</em> ou inocente.</li><li>Assassinar criaturas humanoides sem necessidade.</li></ul></div></div>",
       "grupo": "marca",
       "ramo": "monge-ramo-do-punho",
       "tier": null,
@@ -437,7 +441,7 @@
       "id": "monge-apatico",
       "tipo": "marca-card",
       "nome": "Apático",
-      "corpo": "<div class=\"marca-header vazio\"><h4>Apático</h4><div class=\"quote\">\"Você não sente mais. Não realmente. As emoções são ecos distantes de uma vida passada.\"</div></div><div class=\"marca-body\"><p>O contato com o Vazio corroeu suas emoções. Você raramente demonstra alegria, tristeza ou raiva.</p><div class=\"marca-effect\"><p>Para cada 5 criaturas que você deixou <em>Amedrontada</em>, ganha +1 permanente em <em>Vontade</em>.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Você é imune a condições que são causadas por emoções (Enfeitiçado e Amedrontado).</p></div></div>",
+      "corpo": "<div class=\"marca-header vazio\"><h4>Apático</h4><div class=\"quote\">\"Você não sente mais. Não realmente. As emoções são ecos distantes de uma vida passada.\"</div></div><div class=\"marca-body\"><p>O contato com o Vazio corroeu suas emoções. Você raramente demonstra alegria, tristeza ou raiva.</p><div class=\"marca-effect\"><p>Para cada 5 criaturas que você deixou <em>Amedrontada</em>, ganhe +1 permanentemente em <em>Vontade</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Você é imune a condições que são causadas por emoções (<em>Enfeitiçado</em> e <em>Amedrontado</em>).</p></div></div>",
       "grupo": "marca",
       "ramo": "monge-ramo-do-vazio",
       "tier": null,
@@ -447,7 +451,7 @@
       "id": "monge-sussurros-constantes",
       "tipo": "marca-card",
       "nome": "Sussurros Constantes",
-      "corpo": "<div class=\"marca-header vazio\"><h4>Sussurros Constantes</h4><div class=\"quote\">\"Ele fala com você. Nos sonhos. Nas sombras. No silêncio entre batimentos do coração.\"</div></div><div class=\"marca-body\"><p>Algo do Abismo notou você e agora sussurra em sua mente. Você nunca sabe quando está pensando sozinho ou sendo guiado.</p><div class=\"marca-effect\"><p>Uma vez por descanso longo, você pode \"consultar o Abismo\": o Mestre te dá uma informação críptica mas útil sobre a situação atual.</p></div><div class=\"marca-effect\"><p>Ao ficar com 0 de Éter, ao invés de ficar <em>Oco</em>, você pode aceitar um <em>Pacto Sombrio</em>: recupere metade do seu Éter máximo, mas o Mestre escolhe uma consequência.</p></div><div class=\"marca-effect\"><p>Você tem Vantagem em Místico para identificar criaturas ou magia relacionadas ao Abismo.</p></div></div>",
+      "corpo": "<div class=\"marca-header vazio\"><h4>Sussurros Constantes</h4><div class=\"quote\">\"Ele fala com você. Nos sonhos. Nas sombras. No silêncio entre batimentos do coração.\"</div></div><div class=\"marca-body\"><p>Algo do Abismo notou você e agora sussurra em sua mente. Você nunca sabe quando está pensando sozinho ou sendo guiado.</p><div class=\"marca-effect\"><p>Para cada 5 testes de <em>místico</em> sucedidos relacionados ao abismo, ganhe +1 permanentemente em <em>Investigação</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Uma vez por descanso longo, você pode \"consultar o Abismo\": o Mestre te dá uma informação críptica mas útil sobre a situação atual.</p></div><div class=\"marca-effect\"><p>Você tem <strong>Vantagem</strong> em <em>Místico</em> para identificar criaturas ou misticidades relacionadas ao Abismo.</p></div></div>",
       "grupo": "marca",
       "ramo": "monge-ramo-do-vazio",
       "tier": null,
@@ -457,7 +461,7 @@
       "id": "monge-irmao-da-floresta",
       "tipo": "marca-card",
       "nome": "Irmão da Floresta",
-      "corpo": "<div class=\"marca-header naturalista\"><h4>Irmão da Floresta</h4><div class=\"quote\">\"Você prefere a companhia de animais. Eles não mentem. Não traem. Não julgam.\"</div></div><div class=\"marca-body\"><p>Você formou uma conexão profunda com o mundo animal. Sente-se desconfortável em cidades, ansioso em multidões humanas.</p><div class=\"marca-effect\"><p>Para cada 5 vezes que você invocar um Companheiro Primal, você ganha +1 permanente em <em>Sobrevivência</em>.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Animais não-hostis não te atacam a menos que provocados. Você pode se aproximar de bestas selvagens sem teste.</p></div><div class=\"marca-effect\"><p>Quando algum Companheiro Primal morre, você entra em <em>Luto Selvagem</em>: +2 Atacar e +1d6 dano por 2 rodadas.</p></div></div>",
+      "corpo": "<div class=\"marca-header naturalista\"><h4>Irmão da Floresta</h4><div class=\"quote\">\"Você prefere a companhia de animais. Eles não mentem. Não traem. Não julgam.\"</div></div><div class=\"marca-body\"><p>Você formou uma conexão profunda com o mundo animal. Sente-se desconfortável em cidades, ansioso em multidões humanas.</p><div class=\"marca-effect\"><p>Para cada 5 vezes que você invocar um Companheiro Primal, ganhe +1 permanentemente em <em>Sobrevivência</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Animais não-hostis não te atacam a menos que provocados. Você pode se aproximar de bestas selvagens sem teste.</p></div><div class=\"marca-effect\"><p>Quando algum Companheiro Primal morre, você entra em <em>Luto Selvagem</em>: +2/4 <em>Atacar</em> e +1/2d6 dano até o fim do combate.</p></div></div>",
       "grupo": "marca",
       "ramo": "monge-ramo-do-naturalista",
       "tier": null,
@@ -467,7 +471,7 @@
       "id": "monge-ciclo-da-vida",
       "tipo": "marca-card",
       "nome": "Ciclo da Vida",
-      "corpo": "<div class=\"marca-header naturalista\"><h4>Ciclo da Vida</h4><div class=\"quote\">\"Morte não é o fim. É transformação. Você entende isso melhor que qualquer um.\"</div></div><div class=\"marca-body\"><p>Você compreende o ciclo natural de vida e morte. Para você, tudo retorna à natureza eventualmente.</p><div class=\"marca-effect\"><p>Ao estar adjacente a uma criatura que morreu neste turno, você instintivamente absorve sua energia vital,<br>recuperando 1d6 de Saúde ou 1d4 de Stamina.</p></div><div class=\"marca-effect\"><p>Você pode realizar um ritual de 1 minuto em uma criatura morta para devolve-la a natureza, você ganha 1 de Éter ao faze-lo.</p></div><div class=\"marca-effect\"><p>Você tem +2 em <em>Medicina</em>.</p></div></div>",
+      "corpo": "<div class=\"marca-header naturalista\"><h4>Ciclo da Vida</h4><div class=\"quote\">\"Morte não é o fim. É transformação. Você entende isso melhor que qualquer um.\"</div></div><div class=\"marca-body\"><p>Você compreende o ciclo natural de vida e morte. Para você, tudo retorna à natureza eventualmente.</p><div class=\"marca-effect\"><p>Para cada 5 vezes que você realizar um ritual de 1 minuto em uma criatura morta por você para devolvê-la à natureza, ganhe +1 permanentemente em <em>Medicina</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao estar adjacente a uma criatura que morreu neste turno, você instintivamente absorve sua energia vital,<br>recuperando 1d6 de Saúde ou 1d4 de Stamina como ação livre.</p></div></div>",
       "grupo": "marca",
       "ramo": "monge-ramo-do-naturalista",
       "tier": null,
@@ -477,7 +481,7 @@
       "id": "monge-punho-perfeito",
       "tipo": "tech-card",
       "nome": "Punho Perfeito",
-      "corpo": "<div class=\"tech-card-header punho\"><h4>Punho Perfeito</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em Atacar. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Seus ataques desarmados causam +1d6 de dano Contundente.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header punho\"><h4>Punho Perfeito</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Vontade</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Seus ataques desarmados causam +1/2/3d4 de dano Contundente.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-punho",
       "tier": 1,
@@ -487,7 +491,7 @@
       "id": "monge-fluxo-marcial",
       "tipo": "tech-card",
       "nome": "Fluxo Marcial",
-      "corpo": "<div class=\"tech-card-header punho\"><h4>Fluxo Marcial</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao acertar dois ataques desarmados no mesmo turno contra o mesmo alvo, o terceiro ataque neste turno tem Vantagem.</li><li>Você ganha +1 Fluxo adicional ao acertar um ataque desarmado.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header punho\"><h4>Fluxo Marcial</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você aumenta sua reserva máxima de Fluxo em +1, ficando com máx. <strong>6</strong> de Fluxo.</li><li>Você ganha +1 Fluxo adicional ao acertar um ataque desarmado, ignorando o Máx. 1 Fluxo / rodada.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-punho",
       "tier": 1,
@@ -497,7 +501,7 @@
       "id": "monge-cadeia-de-golpes",
       "tipo": "tech-card",
       "nome": "Cadeia de Golpes",
-      "corpo": "<div class=\"tech-card-header punho\"><h4>Cadeia de Golpes</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao derrubar uma criatura a 0 Saúde com um ataque desarmado, você pode gastar 3 de Stamina para imediatamente se mover até <strong>3m</strong> e fazer outro ataque desarmado contra um alvo diferente como Ação Livre.</li><li>Esse efeito pode encadear até 2 vezes por turno.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header punho\"><h4>Cadeia de Golpes</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao derrubar uma criatura a 0 Saúde com um ataque desarmado, você pode gastar 3 de Stamina para imediatamente se mover até <strong>3m</strong> e fazer outro ataque desarmado contra um alvo diferente como Ação Livre.</li><li>Esse efeito pode encadear até 1/2/3 vezes por turno.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-punho",
       "tier": 1,
@@ -507,7 +511,7 @@
       "id": "monge-toque-da-dor",
       "tipo": "tech-card",
       "nome": "Toque da Dor",
-      "corpo": "<div class=\"tech-card-header vazio\"><h4>Toque da Dor</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Místico</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Seus ataques desarmados causam dano Necrótico ao invés de Contundente (você pode trocar entre os dois tipos em um descanso curto).</li><li>Você cura 1 de Saúde ao acertar um ataque corpo a corpo desarmado.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header vazio\"><h4>Toque da Dor</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Místico</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Seus ataques desarmados causam dano Necrótico ao invés de Contundente (você pode trocar entre os dois tipos em um descanso curto).</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-vazio",
       "tier": 1,
@@ -517,7 +521,7 @@
       "id": "monge-fluxo-invertido",
       "tipo": "tech-card",
       "nome": "Fluxo Invertido",
-      "corpo": "<div class=\"tech-card-header vazio\"><h4>Fluxo Invertido</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você ganha fluxo de formas diferentes:<ul><li>+1 Fluxo ao receber dano (em vez de perder todo o Fluxo)</li><li>+2 Fluxo ao falhar em teste de resistência</li><li>+3 fluxo ao ver um aliado cair para 0 Saúde</li></ul></li><li>Ao atingir 5 de Fluxo, você emana uma aura de 1,5 m: Inimigos que começam o turno na aura sofrem 1d6 de dano Necrótico e devem suceder em um teste de Vontade(CD 10+Mod. Sab + Mod. Des) ou ficam Desorientados.</li><li>Você ainda ganha fluxo das formas normais.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header vazio\"><h4>Fluxo Invertido</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você pode ganhar fluxo de formas diferentes. Você ainda ganha fluxo das formas normais.:<ul><li>+1 Fluxo ao receber dano (em vez de perder todo o Fluxo)</li><li>+2 Fluxo ao falhar em teste de resistência</li><li>+3 Fluxo ao ver um aliado cair para 0 Saúde</li></ul></li><li>Ao atingir 5 de Fluxo, você emana uma aura de 1,5 m: Inimigos que começam o turno na aura sofrem 1/2/3d6 de dano Necrótico e devem suceder em um teste de <em>Vontade</em>(CD 10+Mod. Sab + Mod. Des) ou ficam <em>Desorientados</em>. Inimigos que sucederem nesse teste de resistência ficam imunes até o fim de combate desse efeito.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-vazio",
       "tier": 1,
@@ -527,7 +531,7 @@
       "id": "monge-forma-do-vazio",
       "tipo": "tech-card",
       "nome": "Forma do Vazio",
-      "corpo": "<div class=\"tech-card-header vazio\"><h4>Forma do Vazio</h4><span class=\"cost\">1 Ação, 3 Stamina, 5 Fluxo</span></div><div class=\"tech-card-body\"><ul><li>Até o inicio do seu próximo turno:<ul><li>Você fica Parcialmente Intangível: Ataques físicos (de arma e desarmados) têm 50% de chance de falhar contra você.<br>(Role 1d10 → ≤5 = Acerta)</li><li>Você pode se mover através de criaturas e objetos finos(Até 10 cm), caso termine seu turno dentro de outro corpo é expulso e recebe 2d6 de dano de Força.</li><li>Você recebe +5 em testes de furtividade.</li></ul></li><li>Ao sair da forma, criaturas em até 1,5 m devem fazer Vontade ou ficam Desorientados.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header vazio\"><h4>Forma do Vazio</h4><span class=\"cost\">1 Ação, 3 Stamina, 5 Fluxo</span></div><div class=\"tech-card-body\"><ul><li>Até o inicio do seu próximo turno:<ul><li>Você fica Parcialmente Intangível: Ataques físicos (de arma e desarmados) têm 50% de chance de falhar contra você.<br>(Role 1d10 → ≤5 = Acerta)</li><li>Você pode se mover através de criaturas e objetos finos(Até 10 cm), caso termine seu turno dentro de outro corpo é expulso e recebe (Nível)d6 de dano de Força.</li><li>Você recebe +5 em testes de furtividade.</li></ul></li><li>Ao sair da forma, criaturas em até 1,5 m devem fazer <em>Vontade</em> ou ficam <em>Amedrontadas</em>.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-vazio",
       "tier": 1,
@@ -537,7 +541,7 @@
       "id": "monge-comunhao-selvagem",
       "tipo": "tech-card",
       "nome": "Comunhão Selvagem",
-      "corpo": "<div class=\"tech-card-header naturalista\"><h4>Comunhão Selvagem</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Sobrevivência</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Você pode se comunicar telepaticamente com animais em até 30 m.</li><li>Ao estar em ambiente natural você tem +2 na perícia <em>atacar</em>.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header naturalista\"><h4>Comunhão Selvagem</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Sobrevivência</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Você pode se comunicar telepaticamente com animais em até 30 m.</li><li>Enquanto seu Companheiro Primal estiver vivo, você copia os seguintes status dele, caso forem maior que os seus:<ul><li>Dano do Ataque Desarmado</li><li>Evasão Passiva</li><li>Movimento</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-naturalista",
       "tier": 1,
@@ -547,7 +551,7 @@
       "id": "monge-companheiro-primal",
       "tipo": "tech-card",
       "nome": "Companheiro Primal",
-      "corpo": "<div class=\"tech-card-header naturalista\"><h4>Companheiro Primal</h4><span class=\"cost\">2 Ações, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você invoca um espírito animal menor que se manifesta como um Companheiro Primal. Ele dura até o fim do combate ou até ser destruído. Escolha a forma ao invocar:<div class=\"companion-grid\"><div class=\"companion-card\"><h5>🐺 Lobo<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Médio</span><span class=\"sep\">,</span><span>15 HP</span><span class=\"sep\">, </span><span>Evasão 13</span><span class=\"sep\">, </span><span>Mov 12m</span><span class=\"sep\">. </span></div><p>Ataque: 1d8+Des(Cortante). Ao acertar, o alvo fica Marcado (você tem +2 Atacar contra ele).</p></div><div class=\"companion-card\"><h5>🐻 Urso<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Médio</span><span class=\"sep\">, </span><span>25 HP</span><span class=\"sep\">, </span><span>Evasão 11</span><span class=\"sep\">, </span><span>Mov 9m</span><span class=\"sep\">, </span><span>Ar 2</span><span class=\"sep\">. </span></div><p>Ataque: 1d10+For(Cortante). Pode usar Reação para interceptar ataques contra você(1,5 m), o urso recebe o dano.</p></div><div class=\"companion-card\"><h5>🦅 Falcão<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Pequeno</span><span class=\"sep\">, </span><span>10 HP</span><span class=\"sep\">, </span><span>Evasão 15</span><span class=\"sep\">, </span><span>Mov 18m (voo)</span><span class=\"sep\">. </span></div><p>Ataque: 1d6+Des(Perfurante). Você vê através dos olhos dele. Ataques causam Sangramento 1.</p></div></div></li><li>O Companheiro age no seu turno, tem 2 Ações, evasão passiva permanente e usa seu bônus de Atacar.</li><li>Você só pode ter 1 Companheiro Primal ativo por vez e pode invocá-lo fora de combate por 5 minutos.</li><li>Ao ser destruído, o companheiro em questão fica indisponível até o próximo descanso curto.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header naturalista\"><h4>Companheiro Primal</h4><span class=\"cost\">2 Ações, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você invoca um espírito animal menor que se manifesta como um Companheiro Primal. Ele dura até o fim do combate ou até ser destruído. Escolha a forma ao invocar:<div class=\"companion-grid\"><div class=\"companion-card\"><h5>🐺 Lobo<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Médio</span><span class=\"sep\">,</span><span>15 HP</span><span class=\"sep\">, </span><span>Evasão 13</span><span class=\"sep\">, </span><span>Mov 12m</span><span class=\"sep\">. </span></div><p>Dano: 1d8+Des(Cortante). Ao acertar, o alvo fica Marcado (você tem +2 <em>Atacar</em> contra ele).</p></div><div class=\"companion-card\"><h5>🐻 Urso<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Médio</span><span class=\"sep\">, </span><span>25 HP</span><span class=\"sep\">, </span><span>Evasão 11</span><span class=\"sep\">, </span><span>Mov 9m</span><span class=\"sep\">, </span><span>Ar 2</span><span class=\"sep\">. </span></div><p>Dano: 1d10+For(Cortante). Pode usar Reação para interceptar ataques contra você(1,5 m), o urso recebe o dano.</p></div><div class=\"companion-card\"><h5>🦅 Falcão<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Pequeno</span><span class=\"sep\">, </span><span>10 HP</span><span class=\"sep\">, </span><span>Evasão 15</span><span class=\"sep\">, </span><span>Mov 18m (voo)</span><span class=\"sep\">. </span></div><p>Dano: 1d6+Des(Perfurante). Você vê através dos olhos dele. Ataques causam <em>Sangramento 1</em>.</p></div></div></li><li>O Companheiro age no seu turno, tem 2 Ações, evasão passiva permanente e usa seu bônus de <em>Atacar</em>.</li><li>Você só pode ter 1 Companheiro Primal ativo por vez e pode invocá-lo fora de combate por 5 minutos, após isso ele se dissipa, porém ainda pode ser invocado.</li><li>Ao ser destruído, o companheiro em questão fica indisponível até o próximo descanso curto. Você ainda pode invocar companheiros não derrotados.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-naturalista",
       "tier": 1,
@@ -567,7 +571,7 @@
       "id": "monge-precisao-letal",
       "tipo": "tech-card",
       "nome": "Precisão Letal",
-      "corpo": "<div class=\"tech-card-header punho\"><h4>Precisão Letal</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Seus ataques desarmados tem crítico em 19-20.</li><li>No crítico, teste de Vontade ou escolha um dos efeitos a seguir para aplicar no alvo:<ul><li><strong>Atordoar:</strong> Alvo fica <em>Atordoado</em>.</li><li><strong>Sangrar:</strong> Alvo recebe <em>Sangramento 2</em>.</li><li><strong>Derrubar:</strong> Alvo fica <em>Caído</em>.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header punho\"><h4>Precisão Letal</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Seus ataques desarmados ganham +1 Margem de Ameaça.</li><li>No crítico, teste de Vontade ou escolha um dos efeitos a seguir para aplicar no alvo:<ul><li><strong>Atordoar:</strong> Alvo fica <em>Atordoado</em>.</li><li><strong>Sangrar:</strong> Alvo recebe <em>Sangramento 2</em>.</li><li><strong>Derrubar:</strong> Alvo fica <em>Caído</em>.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-punho",
       "tier": 2,
@@ -577,7 +581,7 @@
       "id": "monge-concentracao-do-mestre",
       "tipo": "tech-card",
       "nome": "Concentração do Mestre",
-      "corpo": "<div class=\"tech-card-header punho\"><h4>Concentração do Mestre</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Seu fluxo, só reseta após 2 rodadas sem ganhar fluxo.</li><li>Ao receber dano, pode negar a perda de fluxo uma quantidade de vezes igual ao seu Mod. de Sabedoria/Descanso Longo.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header punho\"><h4>Concentração do Mestre</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Seu fluxo, só reseta após 2 rodadas sem ganhar fluxo.</li><li>Ao receber dano, pode negar a perda de fluxo 1x/2x/Descanso Longo.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-punho",
       "tier": 2,
@@ -587,17 +591,17 @@
       "id": "monge-o-terror",
       "tipo": "tech-card",
       "nome": "O Terror",
-      "corpo": "<div class=\"tech-card-header vazio\"><h4>O Terror</h4><span class=\"cost\">1 Ação, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Ao acertar um ataque, pode exigir um teste de Vontade ou o alvo fica <em>Amedrontado.</em></li><li>A cada criatura amedrontada no seu campo de visão, você ganha 1 de fluxo permanente(Que não pode ser perdido),<br>até a criatura se livrar dessa condição.</li><li>Ao atacar uma criatura <em>Amedrontada</em>, o ataque causa +1d8 de dano Necrótico.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header vazio\"><h4>O Terror</h4><span class=\"cost\">Ação Livre, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Ao acertar um ataque, pode exigir um teste de <em>Vontade</em> ou o alvo fica <em>Amedrontado</em> até suceder no teste.</li><li>A cada criatura <em>amedrontada</em> no seu campo de visão, você ganha 1 de fluxo permanente(Que não pode ser perdido),<br>até a criatura se livrar dessa condição.</li><li>Ao atacar uma criatura <em>Amedrontada</em>, o ataque causa +1/2d8 de dano Necrótico.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-vazio",
       "tier": 2,
-      "custoTexto": "1 Ação, 2 Stamina"
+      "custoTexto": "Ação Livre, 2 Stamina"
     },
     {
       "id": "monge-portal-do-abismo",
       "tipo": "tech-card",
       "nome": "Portal do Abismo",
-      "corpo": "<div class=\"tech-card-header vazio\"><h4>Portal do Abismo</h4><span class=\"cost\">2 Ações, 4 Stamina, 3 Fluxo</span></div><div class=\"tech-card-body\"><ul><li>Crie um portal com ponto de entrada de onde você está, até qualquer lugar em até 15 m.</li><li>Você e aliados se teletransportam normalmente entre os portais.</li><li>Inimigos que se teletransportarem devem suceder em um teste de Vontade<br>ou sofrem 2d6 de Dano Necrótico e ficam <em>Amedrontados</em>.</li><li>O portal dura 3 Rodadas, você pode ter apenas 1 portal ativo por vez.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header vazio\"><h4>Portal do Abismo</h4><span class=\"cost\">2 Ações, 4 Stamina, 3 Fluxo</span></div><div class=\"tech-card-body\"><ul><li>Crie um portal com ponto de entrada de onde você está, até qualquer lugar em até 15 m.</li><li>Você e aliados se teletransportam normalmente entre os portais.</li><li>Inimigos que se teletransportarem devem suceder em um teste de Vontade<br>ou sofrem 2/3d10 de Dano Necrótico e ficam <em>Amedrontados</em>.</li><li>O portal dura 3 Rodadas, você pode ter apenas 1 portal ativo por vez.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-vazio",
       "tier": 2,
@@ -607,21 +611,21 @@
       "id": "monge-companheiro-primal-ii",
       "tipo": "tech-card",
       "nome": "Companheiro Primal II",
-      "corpo": "<div class=\"tech-card-header naturalista\"><h4>Companheiro Primal II</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você invoca um espírito animal maior que se manifesta como um companheiro primal. Ele dura até o fim do combate ou até ser destruído. Escolha a forma ao invocar:<div class=\"companion-grid\"><div class=\"companion-card\"><h5>🐺 Lobo Sanguíneo<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Médio</span><span class=\"sep\">, </span><span>25 HP</span><span class=\"sep\">, </span><span>Evasão 15</span><span class=\"sep\">, </span><span>Mov 12m</span><span class=\"sep\">, </span></div><p>Ataque: Mod. Des + 2, Dano: 2d6+Des(Cortante). Ao acertar, o alvo fica <em>Exposto</em>.</p></div><div class=\"companion-card\"><h5>🐻 Urso Colossal<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Grande</span><span class=\"sep\">, </span><span>35 HP</span><span class=\"sep\">, </span><span>Evasão 13</span><span class=\"sep\">, </span><span>Mov 9m</span><span class=\"sep\">, </span><span>Ar 3</span><span class=\"sep\">. </span></div><p>Ataque: Mod. For + 2, Dano: 1d12+For(Cortante). Ao você ser atacado enquanto o urso estiver a 1,5 m de você e do atacante, ele pode retaliar como ação livre por você enquanto você se defende.</p></div><div class=\"companion-card\"><h5>🦅 Falcão Veloz<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Pequeno</span><span class=\"sep\">, </span><span>20 HP</span><span class=\"sep\">, </span><span>Evasão 17</span><span class=\"sep\">, </span><span>Mov 18m (voo)</span><span class=\"sep\">. </span></div><p>Ataque: Mod. Des + 2Dano: 1d10+Des(Perfurante). Você vê através dos olhos dele. Ao atacar, aplica <em>Lento 1</em>.</p></div></div></li><li>O Companheiro age no seu turno, tem 2 Ações, evasão passiva permanente e usa seu bônus de Atacar.</li><li>Você só pode ter 1 Companheiro Primal maior ativo por vez e pode invoca-lo fora de combate por 5 minutos.<br>Você pode invocar 1 companheiro primal menor simultaneamente.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header naturalista\"><h4>Companheiro Primal II</h4><span class=\"cost\">2 Ações, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você invoca um espírito animal maior que se manifesta como um companheiro primal. Ele dura até o fim do combate ou até ser destruído. Escolha a forma ao invocar:<div class=\"companion-grid\"><div class=\"companion-card\"><h5>🐺 Lobo Sanguíneo<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Médio</span><span class=\"sep\">, </span><span>25 HP</span><span class=\"sep\">, </span><span>Evasão 15</span><span class=\"sep\">, </span><span>Mov 12m</span><span class=\"sep\">, </span></div><p>Dano: 2d6+Des(Cortante). Ao acertar, o alvo fica <em>Exposto</em>.</p></div><div class=\"companion-card\"><h5>🐻 Urso Colossal<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Grande</span><span class=\"sep\">, </span><span>35 HP</span><span class=\"sep\">, </span><span>Evasão 13</span><span class=\"sep\">, </span><span>Mov 9m</span><span class=\"sep\">, </span><span>Ar 3</span><span class=\"sep\">. </span></div><p>Dano: 1d12+For(Cortante). Quando você for atacado enquanto o Urso Colossal estiver a 1,5 m de você e do atacante, ele pode retaliar como ação livre por você enquanto você se defende.</p></div><div class=\"companion-card\"><h5>🦅 Falcão Veloz<span class=\"sep\">:</span></h5><div class=\"companion-stats\"><span>Pequeno</span><span class=\"sep\">, </span><span>20 HP</span><span class=\"sep\">, </span><span>Evasão 17</span><span class=\"sep\">, </span><span>Mov 18m (voo)</span><span class=\"sep\">. </span></div><p>Dano: 1d10+Des(Perfurante). Você vê através dos olhos dele. Ao atacar, aplica <em>Lento 1</em>.</p></div></div></li><li>O Companheiro age no seu turno, tem 2 Ações, evasão passiva permanente e usa seu bônus de <em>Atacar</em>.</li><li>Você só pode ter 1 Companheiro Primal maior ativo por vez e pode invocá-lo fora de combate por 5 minutos, após isso ele se dissipa, porém ainda pode ser invocado.</li><li>Ao ser destruído, o companheiro em questão fica indisponível até o próximo descanso curto. Você ainda pode invocar companheiros não derrotados.</li><li>Você pode invocar 1 companheiro primal menor simultaneamente.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-naturalista",
       "tier": 2,
-      "custoTexto": "Passiva"
+      "custoTexto": "2 Ações, 5 Stamina"
     },
     {
       "id": "monge-totem-eterno",
       "tipo": "tech-card",
       "nome": "Totem Eterno",
-      "corpo": "<div class=\"tech-card-header naturalista\"><h4>Totem Eterno</h4><span class=\"cost\">2 Ações, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você invoca um totem natural de 9 m de raio que dura 3 rodadas. O totem instiga a força da natureza a proteger seus aliados e atrapalhar seus inimigos.<ul><li>Aliados nesta área recuperam 1d4+Mod. Sab Saúde por rodada.</li><li>Inimigos nesta área devem suceder em um teste de Fortitude ou ficam Paralisados até sucederem no final de cada um de seus turnos ou o totem acabar.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header naturalista\"><h4>Totem Eterno</h4><span class=\"cost\">3 Ações, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você invoca um totem natural de 9 m de raio que dura 2 rodadas. O totem instiga a força da natureza a proteger seus aliados e atrapalhar seus inimigos.<ul><li>Aliados nesta área recuperam 1/2d4+Mod. Sab. Saúde por rodada.</li><li>Inimigos nesta área devem suceder em um teste de <em>Fortitude</em> ou ficam <em>Atordoados</em> até sucederem no final de cada um de seus turnos ou o totem acabar. Inimigos que sucederem nesse teste de resistência ficam imunes até o fim de combate desse efeito.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "monge-ramo-do-naturalista",
       "tier": 2,
-      "custoTexto": "2 Ações, 5 Stamina"
+      "custoTexto": "3 Ações, 5 Stamina"
     },
     {
       "id": "monge-transcendencia-suprema",

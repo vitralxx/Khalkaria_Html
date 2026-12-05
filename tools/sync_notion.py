@@ -204,7 +204,7 @@ def pagina(slug):
 FORA = {
     # D11/D33: efeito de carta rara só entra pelo script de revelação.
     # O "Resumo" diz FOR 14+ e o catálogo diz 16+ (CLAUDE.md §9): vale o catálogo.
-    'limiar': [(r'^## ⭐ Cartas Raras', r'^## <span underline="true">O Abismo')],
+    'limiar': [(r'^## ⭐ Cartas Raras', r'^## (?:<span underline="true">|<u>)O Abismo')],   # o fetch de 2026-12 manda <u>
 }
 
 def _nz(s, virgula=True):
@@ -237,6 +237,17 @@ def fragmentos(slug):
     t = t.split('<content>', 1)[-1].split('</content>', 1)[0]
     for ini, fim in FORA.get(slug, []):
         t = re.sub(ini + r'.*?(?=' + fim + ')', '', t, flags=re.S | re.M)
+    # tabela em barras (o notion-fetch de 2026-12 devolve "| a | b |"): uma célula por linha; o separador sai
+    linhas = []
+    for l in t.split('\n'):
+        s = l.strip()
+        if s.startswith('|') and s.endswith('|'):
+            if re.fullmatch(r'\|(\s*:?-{3,}:?\s*\|)+', s):
+                continue
+            linhas += [c.strip() for c in re.split(r'(?<!\\)\|', s[1:-1])]
+        else:
+            linhas.append(l)
+    t = '\n'.join(linhas)
     t = re.sub(r'<(td|/td|tr[^>]*|/tr|br|summary|/summary|details|/details|li|/li|p|/p)\s*/?>', '\n', t)
     # ênfase do dialeto HTML (2026-10) cai sem espaço: "<b>F</b>urtividade" é uma palavra
     t = re.sub(r'</?(?:b|i|u|s|strong|em|code|span)\b[^>]*>', '', t)

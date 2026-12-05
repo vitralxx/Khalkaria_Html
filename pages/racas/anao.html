@@ -7,10 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/tokens.css?v=e634c6c1" data-tokens>
-    <link rel="stylesheet" href="../../css/style.css?v=e634c6c1">
-    <link rel="stylesheet" href="../../css/componentes.css?v=e634c6c1" data-componentes>
-    <link rel="stylesheet" href="../../css/racas.css?v=e634c6c1">
+    <link rel="stylesheet" href="../../css/tokens.css?v=3f82aa79" data-tokens>
+    <link rel="stylesheet" href="../../css/style.css?v=3f82aa79">
+    <link rel="stylesheet" href="../../css/componentes.css?v=3f82aa79" data-componentes>
+    <link rel="stylesheet" href="../../css/racas.css?v=3f82aa79">
     <style>
         @media(max-width:800px){.raca-header{grid-template-columns:1fr}}
         .raca-image-container{background:var(--bg-tertiary);border:1px solid var(--border-color);border-radius:12px;height:400px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);overflow:hidden}
@@ -27,7 +27,7 @@
         .section-title{color:var(--gold);font-family:var(--font-heading);margin:1.5rem 0 1rem 0}
     </style>
     <script data-nav-boot>(function(){try{var s=JSON.parse(localStorage.getItem('khalkaria_nav')||'{}'),h=document.documentElement;if(s.trilho)h.setAttribute('data-nav','trilho');if(s.fechados&&s.fechados.length)h.setAttribute('data-nav-fechados',s.fechados.join(' '))}catch(e){}var m='',r=false;try{m=localStorage.getItem('khalkaria_movimento')}catch(e){}r=m==='reduzido';if(!r&&m!=='normal')try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}document.documentElement.setAttribute('data-movimento',r?'reduzido':'normal');var p=false;try{p=!(typeof KH_VIRADA!=='undefined'&&KH_VIRADA===false)&&!!localStorage}catch(e){}if(!p)try{p=localStorage.getItem('khalkaria_ficha_previa')==='1'}catch(e){}if(!p)try{var q=/[?&]ficha=([^&#]*)/.exec(location.search);p=!!q&&decodeURIComponent(q[1])==='v3'}catch(e){}if(p){var d='trilho';document.documentElement.setAttribute('data-ficha-previa','');try{if(localStorage.getItem('khalkaria_ficha3_dock')==='aberto')d='aberto'}catch(e){}document.documentElement.setAttribute('data-ficha3',d)}})()</script>
-    <link rel="stylesheet" href="../../css/ficha.css?v=e634c6c1" data-ficha-css>
+    <link rel="stylesheet" href="../../css/ficha.css?v=3f82aa79" data-ficha-css>
 </head>
 <body>
     <button class="menu-toggle">☰ Menu</button>
@@ -110,7 +110,10 @@
                     <h1>Anão</h1>
                     <p class="raca-tagline">Baixos, robustos e inflexíveis como a rocha que os criou.</p>
                     
-                    <p>Os anões de Khalkaria não são um povo de sorrisos fáceis ou palavras vazias — cada sílaba que pronunciam carrega o peso de séculos de tradição forjada no fogo e na bigorna. Suas cidades subterrâneas são verdadeiras fortalezas de ferro e pedra, escavadas nas entranhas das montanhas mais hostis do continente.</p>
+                    <p>Os anões de Khalkaria não são um povo de sorrisos fáceis ou palavras vazias — cada sílaba que pronunciam carrega o peso de séculos de tradição forjada no fogo e na bigorna.</p>
+                    <p>Suas cidades subterrâneas são verdadeiras fortalezas de ferro e pedra, escavadas nas entranhas das montanhas mais hostis do continente. Lá, longe da luz do sol e dos olhos curiosos de outras raças, os anões constroem máquinas impossíveis, armas de precisão mortal e estruturas que desafiam a própria lógica da engenharia.</p>
+                    <p>São mestres artesãos, engenheiros brutalmente pragmáticos e guardiões de segredos industriais transmitidos apenas entre clãs. Um anão pode levar décadas para considerar alguém um amigo — mas uma vez que sua palavra é dada, ela é inquebrável. Contratos selados com sangue, juramentos gravados em placas de metal, promessas que duram gerações: para um anão, quebrar a palavra é pior que a morte.</p>
+                    <p>A pele dos anões varia de tons cinza-pedra a marrom-ferrugem, marcada por cicatrizes de fornalha, queimaduras de ácido industrial e calos permanentes. Seus olhos possuem um brilho metálico — bronze, prata ou aço — adaptados a enxergar nas profundezas mais escuras. Suas barbas (presentes em ambos os sexos) são trançadas com fios de metal, anéis gravados e símbolos de clã.</p>
                     
                     <div class="stats-grid">
                         <div class="stat-box">
@@ -153,16 +156,12 @@
             
             <div class="trait-card" data-kf-tipo="traco" data-kf-id="anao-resiliencia-ana" data-prever="traco:anao-resiliencia-ana"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Resiliência Anã"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                 <h4>Resiliência Anã</h4>
-                <ul>
-                    <li>Uma vez por descanso longo, pode rolar um teste de Fortitude com Vantagem.</li>
-                    <li>Você precisa de apenas 4 horas para descansar completamente.</li>
-                    <li>Você é imune a <em>Envenenamento</em>.</li>
-                </ul>
+                <p>Uma vez por descanso longo, pode rolar um teste de Fortitude com Vantagem. Adicionalmente, você precisa de apenas 4 horas para descansar completamente e é imune a <em>Envenenamento</em>.</p>
             </div>
             
             <div class="trait-card" data-kf-tipo="traco" data-kf-id="anao-treinamento-anao" data-prever="traco:anao-treinamento-anao"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Treinamento Anão"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                 <h4>Treinamento Anão</h4>
-                <p>Anões são treinados a utilizar as armas que fabricam. Você começa treinado em <strong>Armas Marciais</strong> e <strong>Armas à Distância</strong>.</p>
+                <p>Anões são treinados a utilizar as armas que os mesmos fabricam. Você começa treinado em <strong>Armas Marciais</strong> e <strong>Armas à Distância</strong>.</p>
             </div>
             
             <h3 id="relacoes-sociais" class="section-title">Relações Sociais</h3>
@@ -172,11 +171,11 @@
             
             <div class="variant-section">
                 <h3 id="clas-ancestrais">Clãs Ancestrais</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Anões se identificam mais por clã do que por indivíduo. Escolha um:</p>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Anões se identificam mais por clã do que por indivíduo. Escolha um dos clãs abaixo:</p>
                 
                 <div class="variant-card" data-kf-tipo="variante" data-kf-id="anao-krichama" data-prever="variante:anao-krichama"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Krichama"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                     <h4>Krichama</h4>
-                    <p>Os mestres ferreiros e armeiros de Khalkaria. Suas forjas ardem há séculos ininterruptos, alimentadas por fogo alquímico e carvão primordial. Cada peça que criam é uma obra-prima, mas apenas para quem pode pagar o preço.</p>
+                    <p>Os Krichama são os mestres ferreiros e armeiros de Khalkaria. Suas forjas ardem há séculos ininterruptos, alimentadas por fogo alquímico e carvão primordial. Cada peça que criam é uma obra-prima, mas apenas para quem pode pagar o preço.</p>
                     <ul>
                         <li>Treinado em Ofício (Ferraria)</li>
                         <li>Você tem Ae 5 a dano de Fogo.</li>
@@ -186,7 +185,7 @@
                 
                 <div class="variant-card" data-kf-tipo="variante" data-kf-id="anao-caxon" data-prever="variante:anao-caxon"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Caxon"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                     <h4>Caxon</h4>
-                    <p>Engenheiros, arquitetos e defensores das fortalezas subterrâneas. Constroem muralhas que nunca caem e túneis que atravessam continentes. São os anões mais tradicionalistas, inflexíveis, pragmáticos, brutalmente honestos.</p>
+                    <p>Os Caxons são engenheiros, arquitetos e defensores das fortalezas subterrâneas. Eles constroem muralhas que nunca caem e túneis que atravessam continentes. São os anões mais tradicionalistas, inflexíveis, pragmáticos, brutalmente honestos.</p>
                     <ul>
                         <li>Treinado em Ofício (Engenharia)</li>
                         <li>Você tem Ar 3 Natural</li>
@@ -201,9 +200,9 @@
             </div>
         </main>
     </div>
-    <script src="../../js/kh-ui.js?v=e634c6c1" data-kh-ui></script>
-    <script src="../../js/main.js?v=e634c6c1"></script>
-    <script src="../../js/utils.js?v=e634c6c1"></script>
-    <script src="../../js/nav.js?v=e634c6c1" data-nav-js></script>
+    <script src="../../js/kh-ui.js?v=3f82aa79" data-kh-ui></script>
+    <script src="../../js/main.js?v=3f82aa79"></script>
+    <script src="../../js/utils.js?v=3f82aa79"></script>
+    <script src="../../js/nav.js?v=3f82aa79" data-nav-js></script>
 </body>
 </html>

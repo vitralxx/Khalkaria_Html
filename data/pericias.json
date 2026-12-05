@@ -45,7 +45,7 @@
     "DES"
    ],
    "modo": "arma",
-   "textoSistema": "1d20+(Força ou Destreza)",
+   "textoSistema": "1d20+Força ou Destreza",
    "fichaFisica": "For"
   },
   {
@@ -74,7 +74,7 @@
    ],
    "modo": "maior",
    "trocavel": true,
-   "textoSistema": "1d20+(Força ou Destreza)",
+   "textoSistema": "1d20+Força ou Destreza",
    "fichaFisica": "For/Des"
   },
   {
@@ -230,7 +230,7 @@
    ],
    "modo": "maior",
    "trocavel": true,
-   "textoSistema": "Des ou Int",
+   "textoSistema": "1d20+(Destreza ou Inteligência)",
    "fichaFisica": "Des/Int"
   },
   {
@@ -243,7 +243,7 @@
    ],
    "modo": "maior",
    "trocavel": true,
-   "textoSistema": "Con ou For",
+   "textoSistema": "1d20+(Constituição ou Força)",
    "fichaFisica": "Con/For"
   },
   {
@@ -254,7 +254,7 @@
     "SAB"
    ],
    "modo": "fixo",
-   "textoSistema": "Sabedoria",
+   "textoSistema": "1d20+Sabedoria",
    "fichaFisica": "Sab"
   },
   {
@@ -267,7 +267,7 @@
    ],
    "modo": "maior",
    "trocavel": true,
-   "textoSistema": "Des ou Int",
+   "textoSistema": "1d20+(Destreza ou Inteligência)",
    "fichaFisica": "Des/Int"
   },
   {
@@ -275,10 +275,12 @@
    "nome": "Motivar",
    "prof": "prof_motivate",
    "atributos": [
-    "SAB"
+    "SAB",
+    "FOR"
    ],
-   "modo": "fixo",
-   "textoSistema": "Sabedoria",
+   "modo": "maior",
+   "trocavel": true,
+   "textoSistema": "1d20+Sabedoria ou Força",
    "fichaFisica": "Sab"
   },
   {
@@ -311,7 +313,7 @@
     "INT"
    ],
    "modo": "fixo",
-   "textoSistema": null,
+   "textoSistema": "1d20+Inteligência",
    "fichaFisica": ""
   }
  ]

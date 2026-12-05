@@ -210,7 +210,7 @@ test('render: aba sem desenhista fica "em construção"; o desenhista recebe o r
     assert.match(r.paineis.nucleo, /class="kh-conta[^"]*" tabindex="0" aria-describedby="fp-d-1"/);
     assert.match(r.paineis.nucleo, /<span class="kh-conta-dica fp-dica" id="fp-d-1" role="tooltip">/);
     assert.equal(r.caminhos[0], 'evasao.passiva');
-    assert.ok(ctx0.porId['tecnica:batedor-atento'] && ctx0.classes['classe-batedor'] && ctx0.ramos['batedor-ramo-do-cartografo']);
+    assert.ok(ctx0.porId['tecnica:batedor-bote'] && ctx0.classes['classe-batedor'] && ctx0.ramos['batedor-ramo-do-cartografo']);
     assert.equal(ctx0.ramos['batedor-ramo-do-cartografo'].chave, 'cartografo');
     // as corrupções vêm do bloco da raça
     assert.ok(ctx0.porId['corrupcao:corrompido-sangue-morto']);
@@ -335,14 +335,15 @@ test('aba 2 Técnicas & Marcas: os grupos da pág. 2 com as molduras do A4 (por 
   um(no, 'tecnicas-ramo');
   assert.match(texto(um(no, 'tier-3')), /Ultimates/);
   // card: nome, custo (custoTexto do catálogo) e texto
-  const atento = todos(no, (x) => x.at['data-id'] === 'batedor-atento')[0];
-  assert.ok(atento && classe(atento.pai, 'fp-tecs') && atento.pai.pai.at['data-campo'] === 'tecnicas-gerais');
-  assert.equal(texto(todos(atento, (x) => x.tag === 'h4')[0]), 'Atento');
-  assert.equal(texto(todos(atento, (x) => x.at['data-campo'] === 'custo')[0]), 'Passiva');
-  assert.equal(texto(todos(atento, (x) => classe(x, 'fp-tec-txt'))[0]), 'Você é imune a condição Desprevenido.', 'sem o custo repetido');
+  const bote = todos(no, (x) => x.at['data-id'] === 'batedor-bote')[0];
+  assert.ok(bote && classe(bote.pai, 'fp-tecs') && bote.pai.pai.at['data-campo'] === 'tecnicas-gerais');
+  assert.equal(texto(todos(bote, (x) => x.tag === 'h4')[0]), 'Bote');
+  assert.equal(texto(todos(bote, (x) => x.at['data-campo'] === 'custo')[0]), 'Passiva');
+  assert.equal(texto(todos(bote, (x) => classe(x, 'fp-tec-txt'))[0]),
+    'Depois de um Pontapé, o seu próximo ataque tem +1/1/2 Margem de Ameaça; se o ataque for corpo a corpo, ele não pode ser retaliado.', 'sem o custo repetido');
   // cada entrada no grupo certo
   const grupo = (id) => { let n = todos(no, (x) => x.at['data-id'] === id)[0]; while (n && !n.at['data-campo']) n = n.pai; return n && n.at['data-campo']; };
-  assert.equal(grupo('batedor-oportunista'), 'tecnicas-gerais');
+  assert.equal(grupo('batedor-ocultar-se'), 'tecnicas-gerais');
   assert.equal(grupo('batedor-silencio'), 'tier-3');
   assert.equal(grupo('batedor-cicatrizes-da-jornada'), 'marcas');
   // todo glifo usado (inclusive o g-ramo-<chave> montado em runtime) tem o seu <symbol>
@@ -610,11 +611,18 @@ test('recurso de classe sem contador (D105): as características no lugar do nú
   assert.match(texto(b), /Recurso de Classe sem contador Proficiência/);
   assert.match(r.paineis.nucleo, /data-caminho="recurso\.classe\.max"><b class="fp-v">Proficiência com Espadas · Marca do Duelo<\/b>/);
   assert.equal(todos(b, (x) => x.at['data-ficha'] != null).length, 0, 'sem atual');
-  // o Batedor (medidor Instinto): atual / máx. com a conta
-  const nb = arvore(desenha().r.paineis.nucleo);
+  // classe com medidor (o Fluxo do Monge): atual / máx. com a conta
+  const vm = v2Completa(); vm.meta.classe = 'Monge'; vm.meta.ramo = '';
+  vm.recursos.recursoClasse = { nome: 'Fluxo', atual: 2, max: 5 };
+  const nb = arvore(desenha(vm).r.paineis.nucleo);
   const bb = um(nb, 'recurso-classe');
-  assert.match(texto(bb), /Instinto/);
+  assert.match(texto(bb), /Recurso de Classe Fluxo Atual/);
   assert.equal(todos(bb, (x) => x.at['data-ficha'] === 'recursos.classe.atual').length, 1);
+  assert.equal(todos(bb, (x) => x.at['data-caminho'] === 'recurso.classe.max').length, 1);
+  // o Batedor final (Mapa e Pontapé, fora do contrato): o nome digitado na ficha atual, marcado, e o atual / máx.
+  const nt = um(arvore(desenha().r.paineis.nucleo), 'recurso-classe');
+  assert.match(texto(nt), /Recurso de Classe Instinto \(nome digitado na ficha atual; sem nome no contrato\)/);
+  assert.equal(todos(nt, (x) => x.at['data-ficha'] === 'recursos.classe.atual').length, 1);
 });
 
 test('desenhar não grava nada: storage só-leitura do começo ao fim', () => {

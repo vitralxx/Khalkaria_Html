@@ -635,47 +635,25 @@
             </div>
 
 
-            <!-- INSTINTO -->
+            <!-- MAPA (característica de classe) -->
             <div class="section-divider">
-                <h2>🎯 {{classe.recurso.nome}}</h2>
+                <h2>🗺️ {{classe.caracteristicas.0.nome}}</h2>
             </div>
             <div class="fluxo-box" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:20px 24px;margin-bottom:28px;">
-                <p>{{classe.recurso.texto.0}}</p>
-                <ul style="margin:0 0 12px 20px;line-height:2.2;">
-                    <li>{{classe.recurso.inicio.0}}</li>
+                <p>{{classe.caracteristicas.0.texto.0}}</p>
+                <ul style="margin:4px 0 0 20px;line-height:2.2;">
+                    <li>{{classe.caracteristicas.0.itens.0}}</li>
+                    <li>{{classe.caracteristicas.0.itens.1}}</li>
+                    <li>{{classe.caracteristicas.0.itens.2}}</li>
                 </ul>
-                <p>Você <u>ganha</u> <strong>Instinto</strong> das seguintes maneiras:</p>
-                <ul style="margin:4px 0 12px 20px;line-height:2.2;">
-                    <li>{{classe.recurso.ganhos.0}}</li>
-                    <li>{{classe.recurso.ganhos.1}}</li>
-                    <li>{{classe.recurso.ganhos.2}}</li>
-                </ul>
-                <p>Você <u>perde</u> TODO seu <strong>Instinto</strong> das seguintes maneiras:</p>
-                <ul style="margin:4px 0 16px 20px;line-height:2.2;">
-                    <li>{{classe.recurso.perdas.0}}</li>
-                    <li>{{classe.recurso.perdas.1}}</li>
-                    <li>{{classe.recurso.perdas.2}}</li>
-                    <li>{{classe.recurso.perdas.3}}</li>
-                </ul>
-                <p>Você pode utilizar seu Instinto para ganhar os seguintes benefícios:</p>
-                <table style="width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;">
-                    <thead>
-                        <tr style="background:rgba(212,175,55,.07);">
-                            <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--border-color);color:var(--gold-dark);font-family:var(--font-heading);font-size:11px;letter-spacing:1px;">Hab. de Instinto</th>
-                            <th style="padding:8px 12px;text-align:center;border-bottom:1px solid var(--border-color);color:var(--gold-dark);font-family:var(--font-heading);font-size:11px;letter-spacing:1px;">Custo</th>
-                            <th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--border-color);color:var(--gold-dark);font-family:var(--font-heading);font-size:11px;letter-spacing:1px;">Descrição</th>
-                            <th style="padding:8px 12px;text-align:center;border-bottom:1px solid var(--border-color);color:var(--gold-dark);font-family:var(--font-heading);font-size:11px;letter-spacing:1px;">Ação</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td style="padding:6px 12px;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.0.nome}}</td><td style="padding:6px 12px;text-align:center;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.0.custo}}</td><td style="padding:6px 12px;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.0.descricao}}</td><td style="padding:6px 12px;text-align:center;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.0.acao}}</td></tr>
-                        <tr><td style="padding:6px 12px;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.1.nome}}</td><td style="padding:6px 12px;text-align:center;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.1.custo}}</td><td style="padding:6px 12px;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.1.descricao}}</td><td style="padding:6px 12px;text-align:center;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.1.acao}}</td></tr>
-                        <tr><td style="padding:6px 12px;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.2.nome}}</td><td style="padding:6px 12px;text-align:center;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.2.custo}}</td><td style="padding:6px 12px;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.2.descricao}}</td><td style="padding:6px 12px;text-align:center;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.2.acao}}</td></tr>
-                        <tr><td style="padding:6px 12px;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.3.nome}}</td><td style="padding:6px 12px;text-align:center;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.3.custo}}</td><td style="padding:6px 12px;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.3.descricao}}</td><td style="padding:6px 12px;text-align:center;border-bottom:1px solid rgba(42,42,53,.5);">{{classe.recurso.habilidades.3.acao}}</td></tr>
-                        <tr><td style="padding:6px 12px;">{{classe.recurso.habilidades.4.nome}}</td><td style="padding:6px 12px;text-align:center;">{{classe.recurso.habilidades.4.custo}}</td><td style="padding:6px 12px;">{{classe.recurso.habilidades.4.descricao}}</td><td style="padding:6px 12px;text-align:center;">{{classe.recurso.habilidades.4.acao}}</td></tr>
-                    </tbody>
-                </table>
-                <div style="background:var(--bg-tertiary);border-radius:6px;padding:8px 16px;display:inline-block;font-family:var(--font-heading);font-size:13px;color:var(--gold-dark);margin-top:4px;">Máximo: {{classe.recurso.medidores.0.max}} Instinto</div>
+            </div>
+
+            <!-- PONTAPÉ (característica de classe) -->
+            <div class="section-divider">
+                <h2>👣 {{classe.caracteristicas.1.nome}}</h2>
+            </div>
+            <div class="fluxo-box" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:20px 24px;margin-bottom:28px;">
+                <p>{{classe.caracteristicas.1.texto.0}}</p>
             </div>
 
             <!-- RAMOS -->
@@ -720,15 +698,15 @@
 
             {{CARD_16}}
 
-            <!-- Marcas do Sem-Nome -->
-            <h3 style="color: var(--ramo-semnome); font-family: var(--font-heading); margin: 2rem 0 1rem;">🗡️ Marcas do Sem-Nome</h3>
+            <!-- Marcas do Ladrão -->
+            <h3 style="color: var(--ramo-semnome); font-family: var(--font-heading); margin: 2rem 0 1rem;">🗡️ Marcas do Ladrão</h3>
 
             {{CARD_17}}
 
             {{CARD_18}}
 
-            <!-- Marcas do Trambiqueiro -->
-            <h3 style="color: var(--ramo-trambiqueiro); font-family: var(--font-heading); margin: 2rem 0 1rem;">💰 Marcas do Trambiqueiro</h3>
+            <!-- Marcas do Pecador -->
+            <h3 style="color: var(--ramo-trambiqueiro); font-family: var(--font-heading); margin: 2rem 0 1rem;">💰 Marcas do Pecador</h3>
 
             {{CARD_19}}
 
@@ -752,14 +730,14 @@
                     {{CARD_23}}
                 </div>
 
-                <h4 style="color: var(--ramo-semnome); margin: 1.5rem 0 1rem;">🗡️ Sem-Nome</h4>
+                <h4 style="color: var(--ramo-semnome); margin: 1.5rem 0 1rem;">🗡️ Ladrão</h4>
                 <div class="tech-grid">
                     {{CARD_24}}
                     {{CARD_25}}
                     {{CARD_26}}
                 </div>
 
-                <h4 style="color: var(--ramo-trambiqueiro); margin: 1.5rem 0 1rem;">💰 Trambiqueiro</h4>
+                <h4 style="color: var(--ramo-trambiqueiro); margin: 1.5rem 0 1rem;">💰 Pecador</h4>
                 <div class="tech-grid">
                     {{CARD_27}}
                     {{CARD_28}}
@@ -780,13 +758,13 @@
                     {{CARD_31}}
                 </div>
 
-                <h4 style="color: var(--ramo-semnome); margin: 1.5rem 0 1rem;">🗡️ Sem-Nome</h4>
+                <h4 style="color: var(--ramo-semnome); margin: 1.5rem 0 1rem;">🗡️ Ladrão</h4>
                 <div class="tech-grid">
                     {{CARD_32}}
                     {{CARD_33}}
                 </div>
 
-                <h4 style="color: var(--ramo-trambiqueiro); margin: 1.5rem 0 1rem;">💰 Trambiqueiro</h4>
+                <h4 style="color: var(--ramo-trambiqueiro); margin: 1.5rem 0 1rem;">💰 Pecador</h4>
                 <div class="tech-grid">
                     {{CARD_34}}
                     {{CARD_35}}
@@ -800,18 +778,18 @@
                     <span class="tier-badge">{{classe.tiers.2.badge}}</span>
                 </div>
 
-                <!-- Senhor das Linhas -->
+                <div class="warning-box">{{classe.tier3.aviso}}</div>
+                <div class="rule-box"><p>{{classe.tier3.regra}}</p></div>
+
+                <!-- Senhor das Rotas (Cartógrafo) -->
                 <p style="color: var(--text-muted); font-style: italic; margin: 0.5rem 0;">{{classe.requisitosDeCard.0.texto}}</p>
                 {{CARD_36}}
 
-                <!-- Silêncio -->
+                <!-- Silêncio (Ladrão) -->
                 {{CARD_37}}
 
-                <!-- Suborno Irrecusável -->
+                <!-- Sangue Dourado (Pecador) -->
                 {{CARD_38}}
-
-                <!-- Esquemas -->
-                {{CARD_39}}
             </div>
 
             <!-- NAVEGAÇÃO -->

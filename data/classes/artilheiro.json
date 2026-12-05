@@ -18,7 +18,7 @@
       ]
     },
     "cd": {
-      "texto": "10 + Des + Sab",
+      "texto": "10 + Mod. Destreza + Mod. Sabedoria",
       "base": 10,
       "termos": [
         [
@@ -91,7 +91,7 @@
       "linhas": [
         [
           "1",
-          "4 Técnicas"
+          "4 Técnicas, 1° Campo (1/2/3)"
         ],
         [
           "2",
@@ -99,7 +99,7 @@
         ],
         [
           "3",
-          "6 Técnicas, 1 Marca"
+          "6 Técnicas, 1 Marca, 2° Campo (1/2/3)"
         ],
         [
           "4",
@@ -107,7 +107,7 @@
         ],
         [
           "5",
-          "8 Técnicas, Técnica de Ramo (Tier 1, 2 e 3), 3 Marcas"
+          "8 Técnicas, Técnica de Ramo (Tier 1, 2 e 3), 3 Marcas, 3° Campo (1/2/3)"
         ]
       ]
     },
@@ -126,7 +126,7 @@
           "id": "concentracao",
           "nome": "Concentração",
           "min": null,
-          "max": "3 + Mod. Sabedoria",
+          "max": "5 + (Mod. Sabedoria ÷ 2), arredondado pra baixo",
           "inicio": {
             "evento": "inicioCombate",
             "quando": "todo combate",
@@ -144,13 +144,13 @@
       ],
       "perdasIntro": "Você gasta concentração para utilizar técnicas porém pode perder de outras formas:",
       "perdas": [
-        "<strong>Ser atacado:</strong> Ao receber dano → <strong>-1 Concentração</strong>",
-        "Se mover: Utilizar 1 ação para se movimentar → <strong>-1 Concentração</strong>",
+        "<strong>Ser atacado:</strong> Ao receber dano → <strong>-2 Concentração</strong>",
+        "<strong>Se mover:</strong> Utilizar 1 ação para se movimentar → <strong>-2 Concentração</strong>",
         "<strong>Condição:</strong> Ao falhar em um teste de resistência → <strong>-2 Concentração</strong>",
         "<strong>Morte:</strong> Ao ver um aliado cair <em>Morrendo</em> → <strong>-3 Concentração</strong>"
       ],
       "regras": [
-        "Ao estar concentrado, seu acerto aumenta proporcionalmente.<br><strong style=\"color: #ef4444;\">!!</strong> Sempre adicione sua concentração a sua rolagem de ataque.",
+        "Ao estar concentrado, seu acerto aumenta proporcionalmente.<br><strong style=\"color: #ef4444;\">!!</strong> Sempre adicione sua (concentração ÷ 2) arredondado para baixo à sua rolagem de ataque.",
         "Algumas técnicas e habilidades podem exigir concentração, ao utiliza-las, diminua sua concentração conforme o requisitado."
       ]
     },
@@ -178,7 +178,10 @@
       }
     ],
     "ramosTexto": [
-      "Os ramos são caminhos <strong>irreversíveis</strong>. Você escolherá: <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5)."
+      "Os ramos são caminhos, características únicas do seu personagem, diferente das técnicas, são <strong>irreversíveis</strong>.",
+      "<strong>Marcas de Ramo:</strong> Que construiu ao longo da sua vida, moldando sua PERSONALIDADE.",
+      "<strong>Técnicas de Ramo:</strong> Que aprendeu ao longo do seu treinamento definindo seu ESTILO DE AGIR.",
+      "É extremamente aceitável que você <strong>misture os 3 ramos</strong>, respeitando a exclusividade do ramo a cada tier. Ao longo da criação do seu personagem você escolherá: <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5)."
     ],
     "ramosRegra": {
       "marcas": 3,
@@ -226,7 +229,11 @@
         "nivel": 5,
         "usos": "1x/Descanso Longo"
       }
-    ]
+    ],
+    "tier3": {
+      "aviso": "As ultimates de Khalkaria, ainda não são definitivas, o conteúdo a seguir pode, e provavelmente vai, conter técnicas desatualizadas e números absurdos. <strong>Kha</strong> agradece pela compreensão.",
+      "regra": "O Tier 3 provê Ultimates, que só podem ser utilizadas 1 vez por descanso longo."
+    }
   },
   "cards": [
     {
@@ -243,17 +250,17 @@
       "id": "artilheiro-frieza",
       "tipo": "technique-card",
       "nome": "Frieza",
-      "corpo": "<h4>Frieza</h4><span class=\"tech-meta\">Passiva</span><p>Enquanto tiver 3+ concentração, você tem vantagem em testes de resistência.</p>",
+      "corpo": "<h4>Frieza</h4><span class=\"tech-meta\">Passiva</span><p>Enquanto tiver 5+ concentração, você tem <strong>vantagem</strong> em testes de resistência.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
       "custoTexto": "Passiva"
     },
     {
-      "id": "artilheiro-balas-de-ferro",
+      "id": "artilheiro-fragmentacao",
       "tipo": "technique-card",
-      "nome": "Balas de Ferro",
-      "corpo": "<h4>Balas de Ferro</h4><span class=\"tech-meta\">Passiva</span><p>Seus ataques críticos reduzem 3 de Armadura(Ar) ou Armadura Específica(Ae) do alvo no acerto. Você só pode remover Armadura do tipo de dano que sua arma causa.</p>",
+      "nome": "Fragmentação",
+      "corpo": "<h4>Fragmentação</h4><span class=\"tech-meta\">Passiva</span><p>Seus ataques críticos reduzem 3 de Armadura(Ar) ou Armadura Específica(Ae) do alvo no acerto. Você só pode remover Armadura do tipo de dano que sua arma causa.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -263,17 +270,17 @@
       "id": "artilheiro-artesao-de-municao",
       "tipo": "technique-card",
       "nome": "Artesão de Munição",
-      "corpo": "<h4>Artesão de Munição</h4><span class=\"tech-meta\">Passiva</span><p>Durante descanso curto ou longo, você pode criar 1 munição(Virotes/Flechas, Munição de Armas de Fogo ou Conjunto de Arremesso) sem rolar testes.</p>",
+      "corpo": "<h4>Artesão de Munição</h4><span class=\"tech-meta\">Passiva</span><p>Durante descanso curto ou longo, você pode criar 1 munição(Virotes/Flechas, Munição de Armas de Fogo ou Conjunto de Arremesso) sem rolar testes. Você não pode atribuir essa técnica e fábricar no mesmo descanso.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
       "custoTexto": "Passiva"
     },
     {
-      "id": "artilheiro-olho-do-atirador",
+      "id": "artilheiro-intuicao-do-atirador",
       "tipo": "technique-card",
-      "nome": "Olho do Atirador",
-      "corpo": "<h4>Olho do Atirador</h4><span class=\"tech-meta\">Passiva</span><p>Você pode atirar em criaturas que você não enxerga com -2 (Ao invés de desvantagem)</p>",
+      "nome": "Intuição do Atirador",
+      "corpo": "<h4>Intuição do Atirador</h4><span class=\"tech-meta\">Passiva</span><p>Você pode atirar em criaturas que você não enxerga com -2 (Ao invés de <strong>desvantagem</strong>)</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -283,7 +290,7 @@
       "id": "artilheiro-sentidos-agucados",
       "tipo": "technique-card",
       "nome": "Sentidos Aguçados",
-      "corpo": "<h4>Sentidos Aguçados</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Você pode rolar Percepção com 1 treinamento a mais. Adicionalmente, não pode ser <em>Desprevenido</em> por criaturas que você vê.</p>",
+      "corpo": "<h4>Sentidos Aguçados</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Você pode rolar <em>Percepção</em> com <strong>Vantagem</strong> na rolagem. Adicionalmente, passivamente, você perde -1 de concentração ao se mover, ao invés de -2.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -293,17 +300,17 @@
       "id": "artilheiro-batida-tatica",
       "tipo": "technique-card",
       "nome": "Batida Tática",
-      "corpo": "<h4>Batida Tática</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Você pode se mover neste turno sem perder concentração e sem provocar ataques de oportunidade.</p>",
+      "corpo": "<h4>Batida Tática</h4><span class=\"tech-meta\">1 Ação • 3 Stamina</span><p>Você pode se mover neste turno sem perder concentração e sem provocar ataques de oportunidade.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "1 Ação • 2 Stamina"
+      "custoTexto": "1 Ação • 3 Stamina"
     },
     {
       "id": "artilheiro-tiro-camuflado",
       "tipo": "technique-card",
       "nome": "Tiro Camuflado",
-      "corpo": "<h4>Tiro Camuflado</h4><span class=\"tech-meta\">1 Ação • 3 Stamina</span><p>Deve estar escondido para ativar. Seu próximo ataque é crítico ao acertar.</p>",
+      "corpo": "<h4>Tiro Camuflado</h4><span class=\"tech-meta\">1 Ação • 3 Stamina</span><p>Deve estar escondido para ativar. Seu próximo ataque é um acerto garantido.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -333,27 +340,27 @@
       "id": "artilheiro-tiro-preciso",
       "tipo": "technique-card",
       "nome": "Tiro Preciso",
-      "corpo": "<h4>Tiro Preciso</h4><span class=\"tech-meta\">1 Ação • 2 Stamina, 2 Conc.</span><p>Seu próximo ataque a distância neste turno tem +2 Atacar e Causa +1d6 de dano.</p>",
+      "corpo": "<h4>Tiro Preciso</h4><span class=\"tech-meta\">1 Ação • 2 Stamina, 3 Conc.</span><p>Seu próximo ataque a distância neste turno tem +1/2/3 <em>Atacar</em> e Causa +1/2/3d8 de dano.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "1 Ação • 2 Stamina, 2 Conc."
+      "custoTexto": "1 Ação • 2 Stamina, 3 Conc."
     },
     {
       "id": "artilheiro-foco-absoluto",
       "tipo": "technique-card",
       "nome": "Foco Absoluto",
-      "corpo": "<h4>Foco Absoluto</h4><span class=\"tech-meta\">1 Ação • 3 Stamina, 5 Conc.</span><p>Seu próximo ataque tem Vantagem e Margem de Ameaça +1.</p>",
+      "corpo": "<h4>Foco Absoluto</h4><span class=\"tech-meta\">1 Ação • 3 Stamina, 4 Conc.</span><p>Seu próximo ataque tem <strong>Vantagem</strong> e Margem de Ameaça +1.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "1 Ação • 3 Stamina, 5 Conc."
+      "custoTexto": "1 Ação • 3 Stamina, 4 Conc."
     },
     {
       "id": "artilheiro-tiro-na-cabeca",
       "tipo": "technique-card",
       "nome": "Tiro na Cabeça",
-      "corpo": "<h4>Tiro na Cabeça</h4><span class=\"tech-meta\">2 Ações • 3 Stamina, X Conc.</span><p>Seu próximo ataque causa +1d6 de dano por ponto de Concentração gasto.</p>",
+      "corpo": "<h4>Tiro na Cabeça</h4><span class=\"tech-meta\">2 Ações • 3 Stamina, X Conc.</span><p>Seu próximo ataque causa +1d8 de dano e tem -1 <em><strong>Atacar</strong></em> a cada ponto de Concentração gasto.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -363,7 +370,7 @@
       "id": "artilheiro-ponto-vital",
       "tipo": "technique-card",
       "nome": "Ponto Vital",
-      "corpo": "<h4>Ponto Vital</h4><span class=\"tech-meta\">Reação • 3 Stamina, 3 Conc.</span><p>Ao acertar um ataque critico, adiciona +2d6 de Dano.</p>",
+      "corpo": "<h4>Ponto Vital</h4><span class=\"tech-meta\">Reação • 3 Stamina, 3 Conc.</span><p>Ao acertar um ataque, adiciona +1/2/3d6 de Dano.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
@@ -383,7 +390,7 @@
       "id": "artilheiro-inquieto",
       "tipo": "marca-card",
       "nome": "Inquieto",
-      "corpo": "<div class=\"marca-header vendaval\"><h4>Inquieto</h4><div class=\"quote\">\"Você sempre está andando, correndo, fugindo. Isso te deixa inquieto\"</div></div><div class=\"marca-body\"><p>Você não consegue ficar parado. Seus dedos sempre se movem, seus olhos sempre varrem o ambiente, seus pés sempre prontos para o próximo passo. Outros te acham nervoso, ansioso. Você sabe que está apenas preparado.</p><div class=\"marca-effect\"><p>Para cada combate que você é o primeiro a jogar(Maior iniciativa), ganha +1 permanente em Iniciativa.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao rolar Iniciativa, se você tirar o maior valor do combate, você ganha +2 Concentração no início do primeiro turno.</p></div></div>",
+      "corpo": "<div class=\"marca-header vendaval\"><h4>Inquieto</h4><div class=\"quote\">\"Você sempre está andando, correndo, fugindo. Isso te deixa inquieto\"</div></div><div class=\"marca-body\"><p>Você não consegue ficar parado. Seus dedos sempre se movem, seus olhos sempre varrem o ambiente, seus pés sempre prontos para o próximo passo. Outros te acham nervoso, ansioso. Você sabe que está apenas preparado.</p><div class=\"marca-effect\"><p>Para cada 3 combates que você é o primeiro a jogar(Maior iniciativa), ganhe +1 permanentemente em <em>Iniciativa</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao rolar <em>Iniciativa</em>, se você tirar o maior valor do combate, você ganha +2 Concentração no início do primeiro turno.</p></div></div>",
       "grupo": "marca",
       "ramo": "artilheiro-ramo-do-vendaval",
       "tier": null,
@@ -393,7 +400,7 @@
       "id": "artilheiro-colecionador-de-laminas",
       "tipo": "marca-card",
       "nome": "Colecionador de Lâminas",
-      "corpo": "<div class=\"marca-header vendaval\"><h4>Colecionador de Lâminas</h4><div class=\"quote\">\"Cada faca tem uma história. Cada história tem um corpo.\"</div></div><div class=\"marca-body\"><p>Você coleciona armas de arremesso obsessivamente. Cada lâmina tem um nome, uma origem, um propósito.</p><div class=\"marca-effect\"><p>Suas lâminas são naturalmente resistentes, você pode gastar 5 minutos após um combate recuperando 1 <strong>Conjunto de Arremesso</strong>.</p></div><div class=\"marca-effect\"><p>Você pode batizar uma <strong>Arma de Arremesso</strong> em um descanso longo. Você ganha +1 ao atacar com ela.</p></div></div>",
+      "corpo": "<div class=\"marca-header vendaval\"><h4>Colecionador de Lâminas</h4><div class=\"quote\">\"Cada faca tem uma história. Cada história tem um azarado.\"</div></div><div class=\"marca-body\"><p>Você coleciona armas de arremesso obsessivamente. Cada lâmina tem um nome, uma origem, um propósito.</p><div class=\"marca-effect\"><p>Para cada tipo de <strong>Conjunto de Arremesso</strong> diferente que você portar simultaneamente, ganhe +1 permanentemente em <em>Motivar</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Suas lâminas são naturalmente resistentes, após um combate em que você gastou um Conjunto de Arremesso qualquer, role 1d10, se o resultado for ≥6, recupere o <strong>Conjunto de Arremesso</strong> usado.</p></div></div>",
       "grupo": "marca",
       "ramo": "artilheiro-ramo-do-vendaval",
       "tier": null,
@@ -403,7 +410,7 @@
       "id": "artilheiro-vicio-de-poder",
       "tipo": "marca-card",
       "nome": "Vício de Poder",
-      "corpo": "<div class=\"marca-header polvora\"><h4>Vício de Poder</h4><div class=\"quote\">\"O cheiro de pólvora queimada. O zumbido nos ouvidos. O silêncio depois. Nada se compara.\"</div></div><div class=\"marca-body\"><p>Você se acomodou com a presença de sua arma, ela te engrandece e te faz sentir poderoso.</p><div class=\"marca-effect\"><p>Para cada 5 criaturas que você matou com armas à distância, ganha +1 permanente em Atacar.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Se acertar um crítico com uma arma a distância você recupera 1 de Stamina.</p></div><div class=\"marca-effect\"><p>Ao passar <strong>24 horas</strong> sem disparar uma arma a distância, você fica <em>irritado</em>: -1 em testes sociais até disparar novamente.</p></div></div>",
+      "corpo": "<div class=\"marca-header polvora\"><h4>Vício de Poder</h4><div class=\"quote\">\"O cheiro de pólvora queimada. O zumbido nos ouvidos. O silêncio depois. Nada se compara.\"</div></div><div class=\"marca-body\"><p>Você se acomodou com a presença de sua arma, ela te engrandece e te faz sentir poderoso.</p><div class=\"marca-effect\"><p>Para cada 5 criaturas que você matou com uma <strong>Arma à Distância Pesada</strong>, ganhe +1 permanentemente em <em>Intimidação</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao acertar um alvo <em>Amedrontado</em> com uma arma a distância pesada, o alvo fica <em>Desorientado</em>.</p></div><div class=\"marca-effect\"><p>Ao passar <strong>24 horas</strong> sem portar uma <strong>Arma à Distância Pesada</strong>, você rola perícias sociais com <strong>Desvantagem</strong>.</p></div></div>",
       "grupo": "marca",
       "ramo": "artilheiro-ramo-da-polvora",
       "tier": null,
@@ -413,7 +420,7 @@
       "id": "artilheiro-conhecedor-de-armas-de-fogo",
       "tipo": "marca-card",
       "nome": "Conhecedor de Armas de Fogo",
-      "corpo": "<div class=\"marca-header polvora\"><h4>Conhecedor de Armas de Fogo</h4><div class=\"quote\">\"Armas de fogo acabaram de emergir como tecnologia de ponta. Você está por dentro.\"</div></div><div class=\"marca-body\"><p>Você conhece armas de fogo e o poder de destruição que elas são capazes de causar.</p><div class=\"marca-effect\"><p>Você tem +2 em testes de Vontade.</p></div><div class=\"marca-effect\"><p>Você conhece contatos que vendem armas de fogo e munições especiais em cada lugar do mundo.</p></div></div>",
+      "corpo": "<div class=\"marca-header polvora\"><h4>Conhecedor de Armas de Fogo</h4><div class=\"quote\">\"Armas de fogo acabaram de emergir como tecnologia de ponta. Você está por dentro.\"</div></div><div class=\"marca-body\"><p>Você conhece armas de fogo e o poder de destruição que elas são capazes de causar.</p><div class=\"marca-effect\"><p>Para cada <strong>Arma à Distância Pesada</strong> de raridade diferente que você comprar ou obter, ganhe +1 permanentemente em <em><strong>Ofício(Engenharia)</strong></em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Você pode fabricar <strong>Armas à Distância Pesadas</strong> com <em>Ofício(Engenharia)</em>. Adicionalmente, você fabrica <strong>Armas à Distância Pesadas</strong> com metade dos materiais de fabricação necessários para fabricá-las normalmente.</p></div></div>",
       "grupo": "marca",
       "ramo": "artilheiro-ramo-da-polvora",
       "tier": null,
@@ -423,7 +430,7 @@
       "id": "artilheiro-paciencia-inabalavel",
       "tipo": "marca-card",
       "nome": "Paciência Inabalável",
-      "corpo": "<div class=\"marca-header predador\"><h4>Paciência Inabalável</h4><div class=\"quote\">\"Você esperou dias por um único tiro. Esperaria semanas se necessário.\"</div></div><div class=\"marca-body\"><p>O tempo não te afeta como afeta os outros. Você pode ficar imóvel por horas, respirando lentamente, observando.</p><div class=\"marca-effect\"><p>Para cada <strong>5 combates</strong> onde você acumulou 6+ <strong>Concentração</strong>, ganha +1 permanente em <em>Percepção</em>.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao ficar imóvel por 1 turno inteiro, você ganha Vantagem no próximo ataque à distância.</p></div><div class=\"marca-effect\"><p>Você tem <strong>+</strong>2 em testes de Sobrevivência.</p></div></div>",
+      "corpo": "<div class=\"marca-header predador\"><h4>Paciência Inabalável</h4><div class=\"quote\">\"Você esperou dias por um único tiro. Esperaria semanas se necessário.\"</div></div><div class=\"marca-body\"><p>O tempo não te afeta como afeta os outros. Você pode ficar imóvel por horas, respirando lentamente, observando.</p><div class=\"marca-effect\"><p>Para cada <strong>3 combates</strong> onde você acumulou ao menos uma vez sua <strong>Concentração</strong> máxima, ganhe +1 permanentemente em <em>Intuição</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao ficar parado no seu turno, você ganha <strong>+2 Concentração</strong>, ao invés de <strong>+1 Concentração</strong>.</p></div></div>",
       "grupo": "marca",
       "ramo": "artilheiro-ramo-do-predador",
       "tier": null,
@@ -433,7 +440,7 @@
       "id": "artilheiro-marca-no-alvo",
       "tipo": "marca-card",
       "nome": "Marca no Alvo",
-      "corpo": "<div class=\"marca-header predador\"><h4>Marca no Alvo</h4><div class=\"quote\">\"Você não esquece um rosto. Especialmente os que você ainda não acertou.\"</div></div><div class=\"marca-body\"><p>Cada alvo que escapa vive na sua mente. Você estuda seus movimentos, imagina o tiro perfeito, planeja o reencontro. Isso te torna um caçador implacável — e um pouco obcecado.</p><div class=\"marca-effect\"><p>Ao <strong>errar</strong> um ataque contra uma criatura, você pode \"marcá-la mentalmente\". Você tem <strong>+1 Atacar cumulativo</strong> contra ela (máx +3) até acertá-la ou ela morrer.</p></div><div class=\"marca-effect\"><p>Se uma criatura marcada <strong>fugir</strong> do combate, você sabe a <strong>direção geral</strong> que ela foi (até 1km).</p></div><div class=\"marca-effect\"><p>Você tem <strong>+2 em Investigação</strong> para encontrar informações sobre criaturas que você marcou.</p></div></div>",
+      "corpo": "<div class=\"marca-header predador\"><h4>Marca no Alvo</h4><div class=\"quote\">\"Você não esquece um rosto. Especialmente os que você ainda não acertou.\"</div></div><div class=\"marca-body\"><p>Cada alvo que você já mirou vive na sua mente. Você lembra de seus movimentos, imagina recorrentemente o tiro perfeito, planeja o reencontro. Isso te torna um caçador implacável e um pouco obcecado.</p><div class=\"marca-effect\"><p>Para cada <strong>combate</strong> em que você lutou contra a <strong>exata mesma</strong> criatura(Ex:2 lobos distintos, não contam como a mesma criatura), ganhe +1 permanentemente em <em>Investigação</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao <strong>errar</strong> um ataque contra uma criatura, você tem <strong>Vantagem</strong> no próximo ataque contra ela.</p></div><div class=\"marca-effect\"><p>Se uma criatura <strong>fugir</strong> do combate, você sabe a <strong>direção geral</strong> que ela foi (até 1km).</p></div></div>",
       "grupo": "marca",
       "ramo": "artilheiro-ramo-do-predador",
       "tier": null,
@@ -443,7 +450,7 @@
       "id": "artilheiro-maos-velozes",
       "tipo": "tech-card",
       "nome": "Mãos Velozes",
-      "corpo": "<div class=\"tech-card-header vendaval\"><h4>Mãos Velozes</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna <strong>Treinado</strong> em <em>Atacar</em>. Se já for <strong>Treinado</strong>, se torna <strong>Experiente</strong> e assim por diante.</li><li>Ao usar <strong>Armas de Arremesso</strong>:<ul><li>Você pode sacar esse tipo de arma como ação livre.</li><li>A penalidade de multi-ataque reduz para -2 em -2. (Ao invés de -5)</li><li>Ao acertar 2+ ataques no mesmo turno e no mesmo alvo, você causa +1d6 de dano Perfurante.</li></ul></li><li>Você pode fabricar <strong>Conjuntos de Arremesso</strong> em descansos curtos e longos.<ul><li>Descanso Curto<ul><li>Como a ação do seu descanso curto, você pode fabricar 1 <strong>Conjunto de Arremesso</strong>.</li></ul></li><li>Descanso Longo<ul><li>Ao realizar um descanso longo, você pode fabricar 2 <strong>Conjunto de Arremesso</strong>.</li></ul></li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header vendaval\"><h4>Mãos Velozes</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna <strong>Treinado</strong> em <em>Iniciativa</em>. Se já for <strong>Treinado</strong>, se torna <strong>Experiente</strong> e assim por diante.</li><li>Ao usar <strong>Armas de Arremesso</strong>:<ul><li>Você pode sacar esse tipo de arma como ação livre.</li><li>A penalidade de multi-ataque reduz para -3 em -3. (Ao invés de -5)</li><li>Ao acertar 2+ ataques no mesmo turno no mesmo alvo, você causa +1/2/3d6 de dano Perfurante.</li></ul></li><li>Você pode fabricar <strong>Conjuntos de Arremesso</strong> em descansos curtos e longos.<ul><li>Descanso Curto<ul><li>Como a ação do seu descanso curto, você pode fabricar 1 <strong>Conjunto de Arremesso</strong>.</li></ul></li><li>Descanso Longo<ul><li>Ao realizar um descanso longo, você pode fabricar 2 <strong>Conjunto de Arremesso</strong>.</li></ul></li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-do-vendaval",
       "tier": 1,
@@ -453,7 +460,7 @@
       "id": "artilheiro-passo-do-vento",
       "tipo": "tech-card",
       "nome": "Passo do Vento",
-      "corpo": "<div class=\"tech-card-header vendaval\"><h4>Passo do Vento</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao utilizar 1 ação para se movimentar, você não perde mais <strong>Concentração</strong>.</li><li>Ao <strong>acertar um ataque</strong>, você pode se mover 1,5 m como <strong>ação livre</strong>.</li><li>Você adiciona sua <strong>Concentração</strong> a sua <strong>Evasão</strong>.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header vendaval\"><h4>Passo do Vento</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao <strong>acertar um ataque</strong>, você pode se mover 1,5 m como <strong>ação livre</strong>, você não perde concentração.</li><li>Você adiciona metade da sua <strong>Concentração</strong>, arredondada para baixo, a sua <strong>Evasão</strong> passiva.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-do-vendaval",
       "tier": 1,
@@ -473,7 +480,7 @@
       "id": "artilheiro-mao-de-ferro",
       "tipo": "tech-card",
       "nome": "Mão de Ferro",
-      "corpo": "<div class=\"tech-card-header polvora\"><h4>Mão de Ferro</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna <strong>Treinado</strong> em Atacar. Se já for <strong>Treinado</strong>, se torna <strong>Experiente</strong> e assim por diante.</li><li>Ao usar <strong>Armas de Fogo</strong>:<ul><li>Seus ataques causa +2 de dano Perfurante.</li><li>Seus ataques ignoram 2 de Armadura(Ar).</li></ul></li><li>Você pode fabricar <strong>munições de fogo</strong> em descansos curtos e longos.<ul><li>Descanso Curto<ul><li>Como a ação do seu descanso curto, você pode fabricar 1 <strong>Munição de Fogo</strong>.</li></ul></li><li>Descanso Longo<ul><li>Ao realizar um descanso longo, você pode fabricar 2 <strong>Munições de Fogo</strong>.</li></ul></li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header polvora\"><h4>Mão de Ferro</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna <strong>Treinado</strong> em <em>Fortitude</em>. Se já for <strong>Treinado</strong>, se torna <strong>Experiente</strong> e assim por diante.</li><li>Ao usar <strong>Armas à Distância Pesadas</strong>:<ul><li>Seus ataques causam +2/4/6 de dano Perfurante.</li><li>Seus ataques tem +1 Margem de Ameaça.</li></ul></li><li>Você pode fabricar <strong>munições de fogo</strong> em descansos curtos e longos.<ul><li>Descanso Curto<ul><li>Como a ação do seu descanso curto, você pode fabricar 1 <strong>Munição de Fogo</strong>.</li></ul></li><li>Descanso Longo<ul><li>Ao realizar um descanso longo, você pode fabricar 2 <strong>Munições de Fogo</strong>.</li></ul></li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-da-polvora",
       "tier": 1,
@@ -493,17 +500,17 @@
       "id": "artilheiro-rajada-de-tiros",
       "tipo": "tech-card",
       "nome": "Rajada de Tiros",
-      "corpo": "<div class=\"tech-card-header polvora\"><h4>Rajada de Tiros</h4><span class=\"cost\">1 Ação, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Faça 2 Ataques com uma Arma de Fogo sem penalidade de multi-ataque em até 2 alvos com até 3 m entre sí.</li><li>Se 2 ataques acertarem o mesmo alvo, ele deve passar em <em>Fortitude</em> ou fica <em>Atordoado</em> até o fim do próximo turno dele.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header polvora\"><h4>Rajada de Tiros</h4><span class=\"cost\">3 Ações, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Faça 2 Ataques com uma Arma à Distância Pesada sem penalidade de multi-ataque em até 2 alvos com até 3 m entre sí.</li><li>Se 2 ataques acertarem o mesmo alvo, ele deve passar em <em>Fortitude</em> ou fica <em>Atordoado</em> até o fim do próximo turno dele.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-da-polvora",
       "tier": 1,
-      "custoTexto": "1 Ação, 3 Stamina"
+      "custoTexto": "3 Ações, 3 Stamina"
     },
     {
       "id": "artilheiro-olho-do-arqueiro",
       "tipo": "tech-card",
       "nome": "Olho do Arqueiro",
-      "corpo": "<div class=\"tech-card-header predador\"><h4>Olho do Arqueiro</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna <strong>Treinado</strong> em <em>Atacar</em>. Se já for treinado se torna <strong>Experiente</strong> e assim por diante.</li><li>Ao usar <strong>Arcos</strong> ou <strong>Bestas</strong>:<ul><li>O Alcance da arma aumenta em +6 m.</li><li>Ao mirar, seu próximo ataque com arcos ou bestas ganham +2 atacar.</li></ul></li><li>Você pode fabricar <strong>flechas e virotes</strong> em descansos curtos e longos.<ul><li>Descanso Curto<ul><li>Como a ação do seu descanso curto, você pode fabricar 1 munição de <strong>Flecha ou Virote</strong>.</li></ul></li><li>Descanso Longo<ul><li>Ao realizar um descanso longo, você pode fabricar 2 munições de <strong>Flecha ou Virote</strong>.</li></ul></li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header predador\"><h4>Olho do Arqueiro</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna <strong>Treinado</strong> em <em>Atacar</em>. Se já for treinado se torna <strong>Experiente</strong> e assim por diante.</li><li>Ao usar <strong>Armas à Distância Simples</strong>:<ul><li>Todo acerto crítico adiciona <em>Sangramento 1</em> ao alvo.</li><li>Ao mirar, você recebe +3 Concentração, ao invés de +2.</li></ul></li><li>Você pode fabricar munição de <strong>flechas e virotes</strong> em descansos curtos e longos.<ul><li>Descanso Curto<ul><li>Como a ação do seu descanso curto, você pode fabricar 1 munição de <strong>Flecha ou Virote</strong>.</li></ul></li><li>Descanso Longo<ul><li>Ao realizar um descanso longo, você pode fabricar 2 munições de <strong>Flecha ou Virote</strong>.</li></ul></li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-do-predador",
       "tier": 1,
@@ -513,7 +520,7 @@
       "id": "artilheiro-flechas-do-predador",
       "tipo": "tech-card",
       "nome": "Flechas do Predador",
-      "corpo": "<div class=\"tech-card-header predador\"><h4>Flechas do Predador</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao atacar com <strong>arco ou besta</strong>, você pode escolher o tipo de <strong>Flecha</strong> ou <strong>Virote</strong>. Cada tipo tem um efeito adicional ao acertar:<ul><li>Perfurante → Ignora 3 de Armadura(Ar) Adicional.</li><li>Farpada → Alvo recebe <em>Sangramento 1.</em></li><li>Explosão → Alvo é empurrado 1,5 m.</li><li>Incendiária → Alvo recebe 1d4 de dano de <strong>Fogo</strong> Adicional.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header predador\"><h4>Flechas do Predador</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao atacar com <strong>Armas à Distância Simples</strong> você pode escolher o tipo de <strong>Flecha</strong> ou <strong>Virote</strong>. Cada tipo tem um efeito adicional ao acertar:<ul><li><strong>Perfurante</strong> → Causa +3/+5/+7 de Dano Perfurante Adicional.</li><li><strong>Farpada</strong> → Alvo faz <em><strong>Reflexos</strong></em> ou fica <em>Enraizado</em> por 1 turno.</li><li><strong>Explosão</strong> → Alvo faz <em><strong>Fortitude</strong></em> ou é <em>empurrado</em> 3 m.</li><li><strong>Incendiária</strong> → Alvo recebe 1/2/3d4 de dano de <strong>Fogo</strong> Adicional.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-do-predador",
       "tier": 1,
@@ -523,17 +530,17 @@
       "id": "artilheiro-tiro-carregado",
       "tipo": "tech-card",
       "nome": "Tiro Carregado",
-      "corpo": "<div class=\"tech-card-header predador\"><h4>Tiro Carregado</h4><span class=\"cost\">1-3 Ações, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você prepara um tiro que escala com a quantidade de ações que você utiliza:<ul><li>1 Ação → +1d6 Dano Perfurante</li><li>2 Ações → +2d6 Dano Perfurante</li><li>3 Ações → +3d6 Dano Perfurante, Margem de Ameaça +1</li></ul></li><li>Você ganha +1 Concentração por ação gasta.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header predador\"><h4>Tiro Carregado</h4><span class=\"cost\">1-3 Ações, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você prepara seu próximo tiro que escala com a quantidade de ações que você utiliza:<ul><li>1 Ação → +1d6 Dano Perfurante</li><li>2 Ações → +2d8 Dano Perfurante</li><li>3 Ações → +3d10 Dano Perfurante, Margem de Ameaça +1</li></ul></li><li>Após carregar o disparo, você deve atacar com sua arma, se errar perde o Tiro Carregado.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-do-predador",
       "tier": 1,
-      "custoTexto": "1-3 Ações, 2 Stamina"
+      "custoTexto": "1-3 Ações, 3 Stamina"
     },
     {
       "id": "artilheiro-projetil-envenenado",
       "tipo": "tech-card",
       "nome": "Projétil Envenenado",
-      "corpo": "<div class=\"tech-card-header vendaval\"><h4>Projétil Envenenado</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Durante um descanso curto, você pode aplicar <strong>veneno</strong> em até <strong>2 munições</strong> (flechas, virotes, munições de fogo, ou conjuntos de armas de arremesso).</li><li>Ao acertar com munição envenenada, o alvo deve passar em <strong>Fortitude</strong> ou recebe <em>Envenenamento</em> por <strong>2 rodadas</strong>. 1x/Alvo.<br>Com 5<strong>+ Concentração</strong>, o alvo tem <strong>Desvantagem</strong> no teste.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header vendaval\"><h4>Projétil Envenenado</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Durante um descanso curto, você pode aplicar <strong>veneno</strong> em 1 <strong>munição</strong> (flechas, virotes, munições de fogo, ou conjuntos de armas de arremesso).</li><li>Ao acertar com munição envenenada, o alvo deve passar em <strong>Fortitude</strong> ou recebe <em>Envenenamento</em> por <strong>2 rodadas</strong>. 1x/Alvo.<br>Com 5<strong>+ Concentração</strong>, o alvo tem <strong>Desvantagem</strong> no teste.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-do-vendaval",
       "tier": 2,
@@ -543,7 +550,7 @@
       "id": "artilheiro-danca-da-morte",
       "tipo": "tech-card",
       "nome": "Dança da Morte",
-      "corpo": "<div class=\"tech-card-header vendaval\"><h4>Dança da Morte</h4><span class=\"cost\">1 Ação, 4 Stamina, 3 Conc.</span></div><div class=\"tech-card-body\"><ul><li>Até o inicio do seu próximo turno:<ul><li>Você gasta sua reação, para fazer 1 Ataque à Distância como ação livre sempre que uma criatura se mover no seu alcance.</li><li>Se acertar 3 ou mais <strong>ataques</strong> durante a <strong>dança</strong>, recupera 2 <strong>Concentração</strong> adicional.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header vendaval\"><h4>Dança da Morte</h4><span class=\"cost\">1 Ação, 4 Stamina, 3 Conc.</span></div><div class=\"tech-card-body\"><ul><li>Até o inicio do seu próximo turno:<ul><li>Você gasta sua reação, para fazer 1 Ataque à Distância como <strong>ação livre</strong> sempre que uma criatura se mover pela primeira vez nessa rodada no seu alcance.<br>Você consegue atacar no máximo uma quantidade de alvos igual ao seu <strong>Mod. Des</strong>. Esses ataques estão sujeitos a <em>PMA</em>.</li><li>Se acertar 3 ou mais <strong>ataques</strong> durante a <strong>dança</strong>, recupere 2 <strong>Concentração</strong> adicional.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-do-vendaval",
       "tier": 2,
@@ -553,27 +560,27 @@
       "id": "artilheiro-municao-especial",
       "tipo": "tech-card",
       "nome": "Munição Especial",
-      "corpo": "<div class=\"tech-card-header polvora\"><h4>Munição Especial</h4><span class=\"cost\">1 Ação, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você aprendeu a fabricar munições especiais para <strong>qualquer arma à distância</strong>. As munições são de uso único (Ao invés de uso por cena):<ul><li>Explosiva → Criaturas em 1,5 m do alvo sofrem o dano original da flecha.</li><li>Perfurante → Ignora toda a armadura do alvo.</li><li>Atordoante → Alvo faz Fortitude ou fica Atordoado por 1 Rodada (Não causa dano)</li><li>Incendiária → Alvo fica <em>Em Chamas</em></li></ul></li><li>Durante um descanso curto, você pode criar 1 Munição Especial como ação de descanso curto e durante um descanso longo, você pode criar 2 munições Especiais. 10 munições especiais contam como 1 bugiganga.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header polvora\"><h4>Munição Especial</h4><span class=\"cost\">Descanso Curto ou Longo, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você aprendeu a fabricar munições especiais para <strong>qualquer arma à distância</strong>. As munições são gasta como ação livre e de uso único (Ao invés de uso por cena):<ul><li>Explosiva → Criaturas em 1,5 m do alvo sofrem metade do dano original do projétil.</li><li>Perfurante → Ignora toda a armadura/armadura específica do alvo, correspondente ao tido de dano da sua arma.</li><li>Atordoante → Alvo faz <em>Fortitude</em> ou fica <em>Atordoado</em> por 1 Rodada</li><li>Incendiária → +1/2d10 Fogo e o Alvo fica <em>Em Chamas</em></li></ul></li><li>Durante um descanso curto, você pode criar 1 Munição Especial como ação de descanso curto e durante um descanso longo, você pode criar 2 munições Especiais. 10 munições especiais contam como 1 bugiganga e os diferentes tipos não contam como itens diferentes.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-da-polvora",
       "tier": 2,
-      "custoTexto": "1 Ação, 2 Stamina"
+      "custoTexto": "Descanso Curto ou Longo, 2 Stamina"
     },
     {
       "id": "artilheiro-execucao",
       "tipo": "tech-card",
       "nome": "Execução",
-      "corpo": "<div class=\"tech-card-header polvora\"><h4>Execução</h4><span class=\"cost\">1 Ação, 4 Stamina, 5 Conc.</span></div><div class=\"tech-card-body\"><ul><li>Seu próximo ataque a distância:<ul><li>Recebe +4 Atacar.</li><li>O alvo recebe 2d6 de dano perfurante adicional se estiver com menos de 50% de Saúde. Adicionalmente, o ataque é crítico se o alvo estiver com menos de 25% de Saúde.</li></ul></li><li>Se esse ataque matar o alvo, você ganha +3 Concentração.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header polvora\"><h4>Execução</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Enquanto tiver <strong>5+ Concentração</strong>:<ul><li>O alvo recebe 2/3d8 de Dano Perfurante adicional se estiver com menos de 50% de Saúde.<br>Adicionalmente, o ataque é crítico se o alvo estiver com menos de 25% de Saúde.</li><li>Você ganha +2 Concentração ao executar um alvo.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-da-polvora",
       "tier": 2,
-      "custoTexto": "1 Ação, 4 Stamina, 5 Conc."
+      "custoTexto": "Passiva"
     },
     {
       "id": "artilheiro-olhar-revelador",
       "tipo": "tech-card",
       "nome": "Olhar Revelador",
-      "corpo": "<div class=\"tech-card-header predador\"><h4>Olhar Revelador</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao acertar a mesma criatura duas vezes você revela:<ul><li>Saúde aproximada da criatura.</li><li>Resistências e Vulnerabilidades.</li><li>Evasão.</li></ul></li><li>Ataques contra alvos revelados causam +1d6 de dano Perfurante.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header predador\"><h4>Olhar Revelador</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao acertar a mesma criatura duas vezes você revela:<ul><li>Saúde aproximada da criatura.</li><li>Resistências e Vulnerabilidades.</li><li>Evasão.</li></ul></li><li>Ataques contra alvos revelados causam +1/2d10 de dano Perfurante.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-do-predador",
       "tier": 2,
@@ -583,11 +590,11 @@
       "id": "artilheiro-dois-cordeiros",
       "tipo": "tech-card",
       "nome": "Dois Cordeiros",
-      "corpo": "<div class=\"tech-card-header predador\"><h4>Dois Cordeiros</h4><span class=\"cost\">2 Ações, 4 Stamina, 4 Conc.</span></div><div class=\"tech-card-body\"><ul><li>Você dispara com uma arma a distância em uma linha reta de até 12 m.<ul><li>O Ataque atinge todas as criaturas na linha, faça um teste de atacar contra cada alvo separadamente.</li><li>A cada alvo atingido, o próximo toma dano reduzido em -2.</li></ul></li></ul></div>",
+      "corpo": "<div class=\"tech-card-header predador\"><h4>Dois Cordeiros</h4><span class=\"cost\">3 Ações, 5 Stamina, 5 Conc.</span></div><div class=\"tech-card-body\"><ul><li>Você dispara com uma arma a distância em uma linha reta de até 9 m.<ul><li>O ataque pode acertar todas as criaturas na linha, faça um teste de <em>atacar</em> contra cada alvo separadamente. Cada rolagem de <em>Atacar</em> está sujeita a <em>PMA</em>.</li><li>Cada alvo acertado deve fazer <em><strong>Fortitude</strong></em> ou fica <em>Atordoado</em> por 1 rodada.</li></ul></li></ul></div>",
       "grupo": "ramo",
       "ramo": "artilheiro-ramo-do-predador",
       "tier": 2,
-      "custoTexto": "2 Ações, 4 Stamina, 4 Conc."
+      "custoTexto": "3 Ações, 5 Stamina, 5 Conc."
     },
     {
       "id": "artilheiro-tempestade-de-aco",

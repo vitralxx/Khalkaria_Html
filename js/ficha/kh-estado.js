@@ -67,8 +67,9 @@
       'medicina', 'investigacao', 'religiao', 'mistico', 'convencimento', 'intimidacao',
       'intuicao', 'enganacao', 'motivar', 'oficio-engenharia', 'oficio-ferraria', 'oficio-alquimia'];
     // modo 'maior' (D7): o jogador pode trocar o atributo usado
+    // + Motivar SAB/FOR (D185, Pedro 2026-11-26; o Notion já diz, o contrato rev. 13 ainda não)
     var PERICIAS_MAIOR = { movimento: ['FOR', 'DES'], convencimento: ['DES', 'INT'],
-      intimidacao: ['CON', 'FOR'], enganacao: ['DES', 'INT'] };
+      intimidacao: ['CON', 'FOR'], enganacao: ['DES', 'INT'], motivar: ['SAB', 'FOR'] };
     // 14 tipos de dano (D63/D67) e as 4 categorias com Ae de categoria
     var TIPOS_DANO = ['cortante', 'contundente', 'perfurante', 'fogo', 'frio', 'eletrico',
       'veneno', 'acido', 'psiquico', 'radiante', 'trovejante', 'necrotico', 'forca', 'primordial'];

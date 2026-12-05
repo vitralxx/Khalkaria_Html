@@ -131,7 +131,7 @@
           {
             "id": "corrompido-premonicao-eterica",
             "nome": "Premonição Etérica",
-            "efeito": "+1 Evasão. Seu dado da perícia Defender se torna um 2d6, ao invés de 1d10.",
+            "efeito": "+1 Evasão. Treinamento em Defender.",
             "custo": "-2"
           },
           {
@@ -314,7 +314,7 @@
       "tipo": "trait-card",
       "opentag": "<div class=\"trait-card\">",
       "nome": "Receptáculo Natural",
-      "corpo": "\n                <h4>Receptáculo Natural</h4>\n                <ul>\n                    <li>Você pode conjurar duas magias de nível 1, de qualquer escola, sem um foco designado.</li>\n                    <li>Ao fazer isso, rola Vontade (CD 12), recebendo 1d4 de dano Psíquico em caso de falha.</li>\n                    <li>Escolha-as dentre as listas de magia nível 1.</li>\n                </ul>\n            "
+      "corpo": "\n                <h4>Receptáculo Natural</h4>\n                <p>Você pode conjurar duas magias de nível 1 de qualquer escola sem um foco designado, mas ao fazer isso rola Vontade (CD 12), recebendo 1d4 de dano Psíquico em caso de falha. Escolha-as dentre as listas de magia nível 1.</p>\n            "
     },
     {
       "id": "corrompido-sussurros-1x-descanso-curto",
@@ -330,7 +330,7 @@
       "tipo": "trait-card",
       "opentag": "<div class=\"trait-card\">",
       "nome": "Natureza Dúbia",
-      "corpo": "\n                <h4>Natureza Dúbia</h4>\n                <ul>\n                    <li>Você possui -2 em testes de interação social (exceto intimidação) com seres humanoides que desconfiem de você.</li>\n                    <li>Emana misticidade naturalmente, sendo facilmente percebido por magias que detectem isso.</li>\n                </ul>\n            "
+      "corpo": "\n                <h4>Natureza Dúbia</h4>\n                <ul>\n                    <li>Você possui -2 em testes de interação social(Qualquer), menos intimidação, com seres humanoides que desconfiem de você.</li>\n                    <li>Emana misticidade naturalmente, sendo facilmente percebido por magias que detectem isso.</li>\n                </ul>\n            "
     }
   ]
 }

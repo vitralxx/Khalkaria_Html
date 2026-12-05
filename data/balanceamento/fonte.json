@@ -2,12 +2,12 @@
  "schemaVersion": "balanceamento-fonte/1",
  "_doc": "Gerado por tools/sync_balanceamento.py: não editar à mão. Os arquivos ao lado são a PROJEÇÃO publicada (D3) da entrega do balanceamento, sem carta rara não revelada (D11/D33); o verbatim fica em privado/balanceamento/ (gitignored).",
  "ref": "origin/claude/khalkaria-bazar-balance-lsdfic",
- "commit": "626dd789c6f2e347481dcfc98775fe86fde7f27c",
+ "commit": "d7ce865e7af47b84440695a34199e62f511c66ed",
  "pasta": ".claude/skills/khalkaria-balance/references",
  "arquivos": {
   "ficha-digital-regras.json": {
    "schemaVersion": "regras-ficha/1.1",
-   "sha256": "d4257f5950e911e5fc880c889b988d5af8e035e94d68a49cb74ba830431ca888"
+   "sha256": "5bec797af043f459c7b09c2e8701814f805fffc520448b43c9c20d747623cd2d"
   },
   "ficha-efeitos-itens.json": {
    "schemaVersion": "efeitos-itens/1.2",

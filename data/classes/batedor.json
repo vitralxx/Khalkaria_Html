@@ -17,18 +17,19 @@
       ]
     },
     "cd": {
-      "texto": "10 + Mod. Destreza + Mod. Sabedoria",
+      "texto": "10 + Mod. Destreza + (Mod. Sabedoria ou Inteligência)",
       "base": 10,
       "termos": [
         [
           "DES"
         ],
         [
-          "SAB"
+          "SAB",
+          "INT"
         ]
       ]
     },
-    "estilo": "Exploração, Controle de Terreno e Furtividade",
+    "estilo": "Exploração, Combate Estratégico e Mobilidade",
     "treinamento": {
       "fixo": {
         "texto": "Armas à Distância, Sobrevivência, Percepção",
@@ -58,13 +59,15 @@
       },
       "escolha": {
         "quantidade": "1 + Mod. Inteligência",
-        "opcoesTexto": "Crime, Religião, Iniciativa, Medicina, Furtividade",
+        "opcoesTexto": "Iniciativa, Furtividade, Atacar, Investigação, Religião, Crime, Reflexos",
         "opcoes": [
-          "crime",
-          "religiao",
           "iniciativa",
-          "medicina",
-          "furtividade"
+          "furtividade",
+          "atacar",
+          "investigacao",
+          "religiao",
+          "crime",
+          "reflexos"
         ],
         "numero": {
           "base": 1,
@@ -73,14 +76,14 @@
       }
     },
     "status": {
-      "saude": "10 + (4 × Nível) + (Mod.CON × Nível)",
-      "stamina": "8 + (7 × Nível) + (Mod.FOR OU Mod.DES × Nível)",
+      "saude": "10 + (3 × Nível) + (Mod.CON × Nível)",
+      "stamina": "8 + (8 × Nível) + (Mod.FOR OU Mod.DES × Nível)",
       "eter": "6 + (4 × Nível) + (Mod.INT OU Mod.SAB × Nível)",
       "evasaoAtiva": "10 + Mod. Destreza + Dado de Defender",
       "evasaoPassiva": "10 + Mod. Destreza"
     },
-    "V": 4,
-    "G": 7,
+    "V": 3,
+    "G": 8,
     "R": 4,
     "progressao": {
       "colunas": [
@@ -90,7 +93,7 @@
       "linhas": [
         [
           "1",
-          "4 Técnicas"
+          "4 Técnicas, 1° Campo (1/2/3)"
         ],
         [
           "2",
@@ -98,7 +101,7 @@
         ],
         [
           "3",
-          "6 Técnicas, 1 Marca"
+          "6 Técnicas, 1 Marca, 2° Campo (1/2/3)"
         ],
         [
           "4",
@@ -106,7 +109,7 @@
         ],
         [
           "5",
-          "8 Técnicas, Técnica de Ramo (Tier 1, 2 e 3), 3 Marcas"
+          "8 Técnicas, Técnica de Ramo (Tier 1, 2 e 3), 3 Marcas, 3° Campo (1/2/3)"
         ]
       ]
     },
@@ -115,106 +118,65 @@
       "quantidade": "Você possui 3 Técnicas + Nível."
     },
     "recurso": {
-      "id": "instinto",
-      "nome": "Instinto",
-      "texto": [
-        "<strong>Instinto</strong> é a manifestação mecânica da sua atenção aguçada e experiência como explorador. Quanto mais você observa, investiga e interage com o ambiente, mais afiado fica seu sexto sentido — até o momento onde você age antes mesmo do perigo se manifestar."
+      "id": null,
+      "nome": null,
+      "status": "canonico",
+      "contador": false,
+      "caracteristicas": [
+        "batedor-mapa",
+        "batedor-pontape"
       ],
-      "inicio": [
-        "Você começa cenas de exploração ou cenas de combate com 0 de <strong>Instinto</strong>, <em>contudo</em>, se estiver em uma cena de exploração e começar um combate pode sustentar seu <strong>Instinto</strong>."
-      ],
-      "ganhos": [
-        "<strong>Perícia:</strong> Ao suceder em qualquer perícia → +1 Instinto : Máx. 2x por rodada, Máx. 1x/perícia a cada cena",
-        "<strong>Acerto:</strong> Ao acertar qualquer inimigo → +1 Instinto : Máx 1x/rodada",
-        "<strong>Esquiva:</strong> Ao esquivar de qualquer ataque → +1 Instinto : Máx 1x/Rodada"
-      ],
-      "perdas": [
-        "<strong>Dano:</strong> Ao receber dano maior que metade da sua vida máxima de qualquer fonte → =0 Instinto",
-        "<strong>Condição:</strong> Ao ficar Atordoado, Desorientado ou Desprevenido → =0 Instinto",
-        "<strong>Perícia:</strong> Ao falhar qualquer perícia → =0 Instinto",
-        "<strong>Tempo:</strong> Ao ficar 10 minutos sem ganhar instinto → =0 Instinto"
-      ],
-      "habilidades": [
-        {
-          "id": "batedor-pressentimento",
-          "nome": "Pressentimento",
-          "custo": "X",
-          "descricao": "Adicione +X a qualquer perícia ao menos treinada.",
-          "acao": "Ação Livre"
-        },
-        {
-          "id": "batedor-sexto-sentido",
-          "nome": "Sexto Sentido",
-          "custo": "2",
-          "descricao": "Adicione +2 à sua evasão durante esse turno.",
-          "acao": "Ação Livre"
-        },
-        {
-          "id": "batedor-segundo-folego",
-          "nome": "Segundo Fôlego",
-          "custo": "3",
-          "descricao": "Você pode rolar novamente sua Iniciativa e usar o novo resultado (se preferir).",
-          "acao": "Ação Livre"
-        },
-        {
-          "id": "batedor-golpe-instinto",
-          "nome": "Golpe Instinto",
-          "custo": "4",
-          "descricao": "Reduz a margem de crítico do seu próximo ataque em 3 (17-20).",
-          "acao": "1 Ação"
-        },
-        {
-          "id": "batedor-instinto-reativo",
-          "nome": "Instinto Reativo",
-          "custo": "5",
-          "descricao": "Você pode usar sua Reação mesmo que já a tenha gastado nesta rodada.",
-          "acao": "Ação Livre"
-        }
-      ],
-      "medidores": [
-        {
-          "id": "instinto",
-          "nome": "Instinto",
-          "min": null,
-          "max": "5",
-          "inicio": {
-            "evento": "inicioCena",
-            "quando": "cenas de exploração ou cenas de combate",
-            "valor": 0,
-            "fonte": "recurso.inicio.0"
-          },
-          "recarga": null
-        }
-      ]
+      "nota": "O Instinto saiu com o rework do Batedor (Pedro, 2026-11-17: \"a característica de classe instinto não existe mais\"). No Notion (Batedor final, 2026-11) as características da classe são o Mapa e o Pontapé; o contrato do balanceamento (rev. 13, classes.batedor.recursosNota) diz \"Mapa e Pontapé, sem contador de recurso\" e só fecha o bloco do Batedor numa revisão futura."
     },
+    "caracteristicas": [
+      {
+        "id": "batedor-mapa",
+        "nome": "Mapa",
+        "texto": [
+          "Em 1 minuto, gastando 5 Stamina, a partir dos seus arredores, você ilustra um mapa da área, contendo tipo de terreno, hostilidades do local e informações gerais sobre a área em até 1000 m² (cerca de duas quadras de tênis: um quadrado de ~32 m de lado, ou 21 × 21 quadrados de 1,5 m)."
+        ],
+        "itens": [
+          "Enquanto na área de um mapa fabricado por você:<ul><li>Você e aliados a até 9 m não podem ficar <em>Desprevenidos</em>.</li><li>Você tem <strong>vantagem</strong> em <em>Iniciativa</em>.</li></ul>",
+          "A cada mapa desenhado, nomeie-o com o nome do local e adicione 1 item: Mapa no inventário.",
+          "Venda: 1x/área. Partes de um mesmo lugar (bairros de uma cidade, trechos de uma floresta) contam como o mesmo lugar."
+        ]
+      },
+      {
+        "id": "batedor-pontape",
+        "nome": "Pontapé",
+        "texto": [
+          "<strong>Pontapé (3 Stamina, Ação Livre).</strong> No seu turno, enquanto estiver na área de um mapa seu, você se move até o seu Movimento sem provocar ataques de oportunidade e tem +2 de Evasão até o início do seu próximo turno. Depois de utilizar o Pontapé, a sua PMA volta a zero. 1x/rodada."
+        ]
+      }
+    ],
     "ramos": [
       {
         "id": "batedor-ramo-do-cartografo",
         "chave": "cartografo",
         "nome": "🗺️ Ramo do Cartógrafo",
-        "subtitulo": "Exploração e Sobrevivência",
+        "subtitulo": "Exploração e Magia",
         "descricao": "Estar em um local desconhecido é o que te cativa e mapeá-lo é como você expressa sua arte. Você vive pela emoção de descobrir coisas novas e suas aventuras te trouxeram ensinamentos de sobrevivência valiosos."
       },
       {
-        "id": "batedor-ramo-do-trambiqueiro",
+        "id": "batedor-ramo-do-pecador",
         "chave": "trambiqueiro",
-        "nome": "💰 Ramo do Trambiqueiro",
+        "nome": "💰 Ramo do Pecador",
         "subtitulo": "Dinheiro e Interação Social",
         "descricao": "Viajar o mundo custa caro e você faz questão de pagar esse preço. Ao longo de suas aventuras você sempre esteve de olho em bugigangas compráveis, a lábia de comerciante veio naturalmente após isso."
       },
       {
-        "id": "batedor-ramo-do-sem-nome",
+        "id": "batedor-ramo-do-ladrao",
         "chave": "semnome",
-        "nome": "🗡️ Ramo do Sem-Nome",
+        "nome": "🗡️ Ramo do Ladrão",
         "subtitulo": "Furtividade e Assassinato",
         "descricao": "Ninguém lembra do seu rosto e é assim como você prefere. O capuz caiu sobre sua cabeça pela primeira vez para se proteger do sol, mas, com o tempo, tornou-se algo maior: um abrigo, um disfarce, uma segunda pele."
       }
     ],
     "ramosTexto": [
-      "Os ramos são caminhos, características únicas do seu personagem. Diferente das técnicas, são <strong>irreversíveis</strong>.",
+      "Os ramos são caminhos, características únicas do seu personagem, diferente das técnicas, são <strong>irreversíveis</strong>.",
       "<strong>Marcas de Ramo:</strong> Que construiu ao longo da sua vida, moldando sua PERSONALIDADE.",
       "<strong>Técnicas de Ramo:</strong> Que aprendeu ao longo do seu treinamento definindo seu ESTILO DE AGIR.",
-      "É extremamente aceitável que você <strong>misture os 3 ramos</strong>. Ao longo da criação você escolherá: <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5)."
+      "É extremamente aceitável que você <strong>misture os 3 ramos</strong>, respeitando a exclusividade do ramo a cada tier. Ao longo da criação do seu personagem você escolherá: <strong>3 Marcas</strong> e <strong>6 Técnicas de Ramo</strong> (3 no Tier 1, ao chegar ao nível 2; 2 no Tier 2, no nível 4; e 1 Ultimate no Tier 3, no nível 5)."
     ],
     "ramosRegra": {
       "marcas": 3,
@@ -257,175 +219,179 @@
       },
       {
         "titulo": "Tier 3 — Ultimates",
-        "badge": "Nível 5 • 1x/Dia",
+        "badge": "Nível 5 • 1x/Descanso Longo",
         "tier": 3,
         "nivel": 5,
-        "usos": "1x/Dia"
+        "usos": "1x/Descanso Longo"
       }
     ],
+    "tier3": {
+      "aviso": "As ultimates de Khalkaria, ainda não são definitivas, o conteúdo a seguir pode, e provavelmente vai, conter técnicas desatualizadas e números absurdos. <strong>Kha</strong> agradece pela compreensão.",
+      "regra": "O Tier 3 provê ultimates, que só podem ser utilizadas 1 vez por descanso longo."
+    },
     "requisitosDeCard": [
       {
         "texto": "Requisito: deve ter ao menos Cartógrafo Tier 1 ou 2.",
-        "card": "batedor-senhor-das-linhas"
+        "card": "batedor-senhor-das-rotas"
       }
     ]
   },
   "cards": [
     {
-      "id": "batedor-atento",
+      "id": "batedor-desbravador",
       "tipo": "technique-card",
-      "nome": "Atento",
-      "corpo": "<h4>Atento</h4><span class=\"tech-meta\">Passiva</span><p>Você é imune a condição <em>Desprevenido</em>.</p>",
+      "nome": "Desbravador",
+      "corpo": "<h4>Desbravador</h4><span class=\"tech-meta\">Passiva</span><p>Você possui a habilidade de memorizar caminhos e traçar trajetos eficientes. Você soma naturalmente +1 ao sucesso do grupo em jornadas já percorridas. Adicionalmente, ao rolar <em>Sobrevivência</em> em jornadas possui <strong>Vantagem</strong>.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
       "custoTexto": "Passiva"
     },
     {
-      "id": "batedor-passo-ciente",
+      "id": "batedor-surpresa",
       "tipo": "technique-card",
-      "nome": "Passo Ciente",
-      "corpo": "<h4>Passo Ciente</h4><span class=\"tech-meta\">Passiva</span><p>Você não ativa armadilhas de quaisquer tipo e ignora terreno difícil.</p>",
+      "nome": "Surpresa!",
+      "corpo": "<h4>Surpresa!</h4><span class=\"tech-meta\">Ação Livre</span><p>Na área de um mapa seu, na primeira rodada do combate, você pode imediatamente se ocultar como ação livre rolando um teste de <em>Furtividade</em>.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Ação Livre"
+    },
+    {
+      "id": "batedor-varredura",
+      "tipo": "technique-card",
+      "nome": "Varredura",
+      "corpo": "<h4>Varredura</h4><span class=\"tech-meta\">Passiva</span><p>Uma vez por turno, o seu primeiro acerto contra uma criatura na área representada no seu mapa causa +1/2/3d6 de dano. Na área de um mapa seu, criaturas escondidas a até 9 m que se moverem deixam de estar escondidas para você.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
       "custoTexto": "Passiva"
     },
     {
-      "id": "batedor-cacador",
+      "id": "batedor-bote",
       "tipo": "technique-card",
-      "nome": "Caçador",
-      "corpo": "<h4>Caçador</h4><span class=\"tech-meta\">Passiva</span><p>Você consegue distinguir peso, numero da pegada, velocidade e direção de criaturas vendo rastros passivamente.</p>",
+      "nome": "Bote",
+      "corpo": "<h4>Bote</h4><span class=\"tech-meta\">Passiva</span><p>Depois de um Pontapé, o seu próximo ataque tem +1/1/2 Margem de Ameaça; se o ataque for corpo a corpo, ele não pode ser retaliado.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
       "custoTexto": "Passiva"
     },
     {
-      "id": "batedor-lider",
+      "id": "batedor-estudo-de-campo",
       "tipo": "technique-card",
-      "nome": "Líder",
-      "corpo": "<h4>Líder</h4><span class=\"tech-meta\">Passiva</span><p>Você possui a habilidade de memorizar caminhos e traçar trajetos eficientes. Você soma naturalmente +1 ao sucesso do grupo em jornadas já percorridas. Adicionalmente, ao rolar <em>Sobrevivência</em> em jornadas possui +5.</p>",
+      "nome": "Estudo de Campo",
+      "corpo": "<h4>Estudo de Campo</h4><span class=\"tech-meta\">10 Minutos • 3 Stamina</span><p>Ao criar um mapa, você pode escolher levar 10 minutos (ao invés de 1 minuto) para estudar o campo. Enquanto na área desse mapa, você tem +1/2/3 em <em>Atacar</em> e ignora terreno difícil.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "Passiva"
-    },
-    {
-      "id": "batedor-terreno-ideal",
-      "tipo": "technique-card",
-      "nome": "Terreno Ideal",
-      "corpo": "<h4>Terreno Ideal</h4><span class=\"tech-meta\">Passiva/1 Ação • 3 Stamina</span><p>Você tem facilidade em se adaptar a um ambiente, e enquanto estiver nele recebe os seguintes benefícios:<br>+2 em testes de Sobrevivência<br>+2 em testes de Percepção<br>Pode gastar uma ação para rolar estes testes com vantagem.<br><br>Terrenos: (Urbano, Natural, Naval, Subterrâneo)<br>Pode escolher 1 no nível 1, 2 no nível 3 e 3 no nível 5.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "Passiva/1 Ação • 3 Stamina"
-    },
-    {
-      "id": "batedor-lingua-prateada",
-      "tipo": "technique-card",
-      "nome": "Língua Prateada",
-      "corpo": "<h4>Língua Prateada</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Treinado em Convencimento. Adicionalmente, ao suceder em um teste de <em>Convencimento</em> contra um comerciante garante 25% de desconto em um item.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "1 Ação • 2 Stamina"
-    },
-    {
-      "id": "batedor-oportunista",
-      "tipo": "technique-card",
-      "nome": "Oportunista",
-      "corpo": "<h4>Oportunista</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Seu próximo ataque causa +1d8 de dano se o alvo estiver <em>Desprevenido</em>.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "1 Ação • 2 Stamina"
-    },
-    {
-      "id": "batedor-curioso",
-      "tipo": "technique-card",
-      "nome": "Curioso",
-      "corpo": "<h4>Curioso</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Ao realizar um teste de <em>Percepção</em> ou <em>Investigação</em> adicione 1d4+Destreza.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "1 Ação • 2 Stamina"
-    },
-    {
-      "id": "batedor-emboscada",
-      "tipo": "technique-card",
-      "nome": "Emboscada",
-      "corpo": "<h4>Emboscada</h4><span class=\"tech-meta\">10 Minutos • 5 Stamina</span><p>Pode preparar um local previamente com armadilhas e distrações rolando um teste de <em>Sobrevivência</em> ou <em>Furtividade</em>: Ao lutar em um ambiente preparado, se o inimigo falhar em um teste de <em>percepção</em> contra seu teste, você e seus aliados recebem +2 em Atacar durante todo o combate e os inimigos ficam Desprevenidos na primeira rodada do combate.</p>",
-      "grupo": "geral",
-      "ramo": null,
-      "tier": null,
-      "custoTexto": "10 Minutos • 5 Stamina"
+      "custoTexto": "10 Minutos • 3 Stamina"
     },
     {
       "id": "batedor-armadilha-tatica",
       "tipo": "technique-card",
       "nome": "Armadilha Tática",
-      "corpo": "<h4>Armadilha Tática</h4><span class=\"tech-meta\">1 Ação • 3 Stamina</span><p>Rapidamente configura uma armadilha no chão, rolando um teste de <em>Furtividade</em> ou <em>Sobrevivência</em> e atribuindo o resultado a ela. Quando um inimigo passar por cima ele deve superar a <em>Furtividade</em> ou <em>Sobrevivência</em> da armadilha rolando <em>Percepção</em> ou recebe 2d6+Mod. Destreza de dano Perfurante e fica <em>Enraizado</em> por 1 rodada.</p>",
+      "corpo": "<h4>Armadilha Tática</h4><span class=\"tech-meta\">1 Ação • 3 Stamina</span><p>Rapidamente configura uma armadilha no chão, rolando um teste de <em>Furtividade</em> ou <em>Sobrevivência</em> e atribuindo o resultado a ela. Quando um inimigo de tamanho Médio ou menor passar por cima ele deve superar a <em>Furtividade</em> ou <em>Sobrevivência</em> da armadilha rolando <em>Percepção</em> ou recebe 2/4/6d6 + Mod. Destreza de dano Perfurante e fica <em>Enraizado</em> por 1 rodada. Criaturas Grandes ou maiores recebem o dano, mas não ficam <em>Enraizadas</em>.<br>Na área de um mapa seu, você pode montá-la em qualquer ponto pelo qual passou com o Pontapé neste turno.<br>Você mantém até (Nível) armadilhas montadas; ao montar mais uma, a mais antiga se desfaz.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
       "custoTexto": "1 Ação • 3 Stamina"
     },
     {
-      "id": "batedor-maos-rapidas",
+      "id": "batedor-sabotar-terreno",
       "tipo": "technique-card",
-      "nome": "Mãos Rápidas",
-      "corpo": "<h4>Mãos Rápidas</h4><span class=\"tech-meta\">Reação • 2 Stamina</span><p>Você reduz sua penalidade por ataques consecutivos em -2 durante esse turno. Ou seja, de -5 para -3 e -10 para -8.</p>",
+      "nome": "Sabotar Terreno",
+      "corpo": "<h4>Sabotar Terreno</h4><span class=\"tech-meta\">3 Ações • 5 Stamina</span><p>Na área de um mapa seu, você afrouxa pedras, derrama água, álcool ou espalha cascalho num ponto que conhece: um quadrado de 4,5 m de lado a até 9 m de você vira Terreno Difícil, Escorregadio, Em Chamas ou Molhado (<em>Superfícies</em>) até o fim do combate. Os testes dessas superfícies são contra sua CD, no lugar da CD 15. Você mantém até (Nível) áreas assim.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "Reação • 2 Stamina"
+      "custoTexto": "3 Ações • 5 Stamina"
     },
     {
-      "id": "batedor-sigiloso",
+      "id": "batedor-por-aqui",
       "tipo": "technique-card",
-      "nome": "Sigiloso",
-      "corpo": "<h4>Sigiloso</h4><span class=\"tech-meta\">Reação • 3 Stamina</span><p>Ao atacar estando furtivo, pode gastar sua reação para continuar furtivo ao suceder em um teste de furtividade contra a percepção do alvo atacado.</p>",
+      "nome": "Por Aqui!",
+      "corpo": "<h4>Por Aqui!</h4><span class=\"tech-meta\">1 Ação • 3 Stamina</span><p>Na área de um mapa seu, escolha uma criatura a até 18 m que possa te ver ou ouvir. Ela faz <em>Vontade</em> contra sua CD; se falhar, no próximo turno dela, ela utiliza 1 ação de movimento para se locomover em linha reta em direção a você. Enquanto se move até você, ela falha automaticamente nos testes da Armadilha Tática e do Sabotar Terreno.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "Reação • 3 Stamina"
+      "custoTexto": "1 Ação • 3 Stamina"
     },
     {
-      "id": "batedor-fantasma",
+      "id": "batedor-ocultar-se",
       "tipo": "technique-card",
-      "nome": "Fantasma",
-      "corpo": "<h4>Fantasma</h4><span class=\"tech-meta\">Ação Livre • 2 Stamina</span><p>Ao ser atacado e optar por se <strong>defender</strong>, pode somar seu treinamento de <strong>Furtividade</strong> na perícia.</p>",
+      "nome": "Ocultar-se",
+      "corpo": "<h4>Ocultar-se</h4><span class=\"tech-meta\">Ação Livre • 2 Stamina</span><p>Ao estar fora da linha de visão de todas as criaturas da cena, você gasta -1 ação para se esconder. (Min. 1)</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
       "custoTexto": "Ação Livre • 2 Stamina"
     },
     {
-      "id": "batedor-saque",
+      "id": "batedor-rasteira",
       "tipo": "technique-card",
-      "nome": "Saque",
-      "corpo": "<h4>Saque</h4><span class=\"tech-meta\">Reação</span><p>Ao eliminar uma criatura, pode saqueá-la, ganhando 1d4 + (Nível * 2) de Sins.</p>",
+      "nome": "Rasteira",
+      "corpo": "<h4>Rasteira</h4><span class=\"tech-meta\">Ação Livre • 3 Stamina</span><p>Durante o Pontapé, ao passar a até 1,5 m de uma criatura de tamanho igual ou menor que o seu, role <em>Movimento</em> contra o <em>Movimento</em> dela: se vencer, ela recebe 2/4/6d4 de dano Contundente e fica <em>Caída</em>.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "Reação"
+      "custoTexto": "Ação Livre • 3 Stamina"
     },
     {
-      "id": "batedor-ocultar-se",
+      "id": "batedor-rasgar-o-mapa",
       "tipo": "technique-card",
-      "nome": "Ocultar-se",
-      "corpo": "<h4>Ocultar-se</h4><span class=\"tech-meta\">1 Ação • 2 Stamina</span><p>Ao estar fora da linha de visão de todas as criaturas da cena, pode se esconder com 1 ação ao em vez de 2.</p>",
+      "nome": "Rasgar o Mapa",
+      "corpo": "<h4>Rasgar o Mapa</h4><span class=\"tech-meta\">1 Ação • 1 Mapa</span><p>Rasgue o mapa da área em que você está: até o fim do combate, o seu Pontapé não custa Stamina, pode ser utilizado 2x/Turno e, durante esse combate, você pode utilizar as técnicas que exigem que você esteja na área do mapa. O mapa é destruído e sai do inventário. Traumas de batalha não te permitem desenhar o mapa dessa região novamente.</p>",
       "grupo": "geral",
       "ramo": null,
       "tier": null,
-      "custoTexto": "1 Ação • 2 Stamina"
+      "custoTexto": "1 Ação • 1 Mapa"
+    },
+    {
+      "id": "batedor-rolamento",
+      "tipo": "technique-card",
+      "nome": "Rolamento",
+      "corpo": "<h4>Rolamento</h4><span class=\"tech-meta\">Ação Livre • 2+ Stamina</span><p>Na área de um mapa seu, ao ser alvo de um ataque, some +1 à sua Evasão contra esse ataque para cada 2 Stamina gastos (máximo = Nível).</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Ação Livre • 2+ Stamina"
+    },
+    {
+      "id": "batedor-fantasma",
+      "tipo": "technique-card",
+      "nome": "Fantasma",
+      "corpo": "<h4>Fantasma</h4><span class=\"tech-meta\">Ação Livre • 2+ Stamina</span><p>Ao realizar testes de <em>Crime</em>, <em>Furtividade</em> ou <em>Reflexos</em>, pode gastar 2 de Stamina para adicionar +1 na perícia, com limite máximo no aumento da perícia igual ao seu nível.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Ação Livre • 2+ Stamina"
+    },
+    {
+      "id": "batedor-margem-de-seguranca",
+      "tipo": "technique-card",
+      "nome": "Margem de Segurança",
+      "corpo": "<h4>Margem de Segurança</h4><span class=\"tech-meta\">Reação • 2 Stamina</span><p>Na área de um mapa seu, quando uma criatura hostil terminar um movimento a até 1,5 m de você, você pode se mover até 3 m sem provocar ataques de oportunidade.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "Reação • 2 Stamina"
+    },
+    {
+      "id": "batedor-emboscada",
+      "tipo": "technique-card",
+      "nome": "Emboscada",
+      "corpo": "<h4>Emboscada</h4><span class=\"tech-meta\">10 Minutos • 5 Stamina</span><p>Pode preparar um local previamente com armadilhas e distrações rolando um teste de <em>Sobrevivência</em> ou <em>Furtividade</em>: Ao lutar em um ambiente preparado, se o inimigo falhar em um teste de <em>Percepção</em> contra seu teste, você e seus aliados começam o combate com (3 × Nível) de Saúde temporária e os inimigos ficam <em>Desprevenidos</em>.</p>",
+      "grupo": "geral",
+      "ramo": null,
+      "tier": null,
+      "custoTexto": "10 Minutos • 5 Stamina"
     },
     {
       "id": "batedor-colecionador-de-horizontes",
       "tipo": "marca-card",
       "nome": "Colecionador de Horizontes",
-      "corpo": "<div class=\"marca-header cartografo\"><h4>Colecionador de Horizontes</h4><div class=\"quote\">\"Cada paisagem nova te renova por dentro e relembra sua aspiração.\"</div></div><div class=\"marca-body\"><p>Você anseia por novos lugares e busca ativamente explorar o desconhecido.</p><div class=\"marca-effect\"><p>Ao mapear um lugar significativo pela primeira vez (Cidade, Ruina, Bioma…)<br>Recupera 2 de Stamina e ganha 1 de Stamina máxima.</p></div><div class=\"marca-effect\"><p>O lugar deve possuir características únicas que você nunca mapeou antes, por exemplo:<br>o subúrbio de uma cidade e a área rural dessa mesma cidade, apesar de terem uma paisagem diferente,<br>contam como um único lugar por serem próximos e possuírem elementos geográficos parecidos.</p></div></div>",
+      "corpo": "<div class=\"marca-header cartografo\"><h4>Colecionador de Horizontes</h4><div class=\"quote\">\"Cada paisagem nova te renova por dentro e relembra sua aspiração.\"</div></div><div class=\"marca-body\"><p>Você anseia por novos lugares e busca ativamente explorar o desconhecido.</p><div class=\"marca-effect\"><p>Para cada 5 mapas que você desenhou, ganhe +1 permanentemente em <em>Conhecimento</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao desenhar um mapa pela primeira vez numa região de Kharavel, após escolher essa marca, recupere 4d6 + (Mod. Int ou Mod. Sab) de Éter e receba +1d4 de Éter máximo (Kharavel tem 9 regiões).</p></div></div>",
       "grupo": "marca",
       "ramo": "batedor-ramo-do-cartografo",
       "tier": null,
@@ -435,29 +401,29 @@
       "id": "batedor-cicatrizes-da-jornada",
       "tipo": "marca-card",
       "nome": "Cicatrizes da Jornada",
-      "corpo": "<div class=\"marca-header cartografo\"><h4>Cicatrizes da Jornada</h4><div class=\"quote\">\"Cada ferida conta uma história. Cada história te ensinou a sobreviver.\"</div></div><div class=\"marca-body\"><p>Você possui cicatrizes que reforçam suas histórias de viagem.</p><div class=\"marca-effect\"><p>Para cada Jornada de Hostilidade 10+ que você completou, ganha +1 permanente em Sobrevivência,<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao falhar em um teste de Sobrevivência, pode escolher perder 2d6 de Stamina para transformar em sucesso</p></div></div>",
+      "corpo": "<div class=\"marca-header cartografo\"><h4>Cicatrizes da Jornada</h4><div class=\"quote\">\"Cada ferida conta uma história. Cada história te ensinou a sobreviver.\"</div></div><div class=\"marca-body\"><p>Você possui cicatrizes que reforçam suas histórias de viagem.</p><div class=\"marca-effect\"><p>Para cada Jornada de Hostilidade 15+ que você completou, ganhe +1 permanentemente em <em>Sobrevivência</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao falhar em <em>Sobrevivência</em>, você pode gastar 5 de Stamina para rolar a perícia novamente. 1x/descanso longo.</p></div></div>",
       "grupo": "marca",
       "ramo": "batedor-ramo-do-cartografo",
       "tier": null,
       "custoTexto": null
     },
     {
-      "id": "batedor-colecao-de-ultimos-suspiros",
+      "id": "batedor-cruel",
       "tipo": "marca-card",
-      "nome": "Coleção de Últimos Suspiros",
-      "corpo": "<div class=\"marca-header semnome\"><h4>Coleção de Últimos Suspiros</h4><div class=\"quote\">\"Você se lembra de cada um. Não dos rostos - dos sons que fizeram ao partir.\"</div></div><div class=\"marca-body\"><p>Você sente prazer em assassinar criaturas sem que elas te reconheçam.</p><div class=\"marca-effect\"><p>Para cada 5 criaturas que você matou enquanto estava <em>Escondido</em>, ganha +1 permanente em Furtividade.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao matar uma criatura sem ser detectado, recupera 1 de Stamina.</p></div></div>",
+      "nome": "Cruel",
+      "corpo": "<div class=\"marca-header semnome\"><h4>Cruel</h4><div class=\"quote\">\"Você se lembra de cada um. Não dos rostos - dos sons que fizeram ao partir.\"</div></div><div class=\"marca-body\"><p>Você sente prazer em assassinar criaturas sem que elas te reconheçam.</p><div class=\"marca-effect\"><p>Para cada 5 criaturas que você matou enquanto estava <em>Escondido</em>, ganhe +1 permanentemente em <em>Furtividade</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao atacar uma criatura <em>Exposta</em>, adicione <em>Sangramento 1</em> a ela.</p></div></div>",
       "grupo": "marca",
-      "ramo": "batedor-ramo-do-sem-nome",
+      "ramo": "batedor-ramo-do-ladrao",
       "tier": null,
       "custoTexto": null
     },
     {
-      "id": "batedor-sussurro-final",
+      "id": "batedor-cleptomaniaco",
       "tipo": "marca-card",
-      "nome": "Sussurro Final",
-      "corpo": "<div class=\"marca-header semnome\"><h4>Sussurro Final</h4><div class=\"quote\">\"O sussurro final é sempre o mais verdadeiro.\"</div></div><div class=\"marca-body\"><p>Você sabe interrogar pessoas como ninguém.</p><div class=\"marca-effect\"><p>Você fica treinado em Convencimento</p></div><div class=\"marca-effect\"><p>Ao matar uma criatura em combate corpo a corpo, pode fazer uma pergunta que<br>ela responde com verdade antes de morrer. A resposta é breve (uma frase) e literal.</p></div></div>",
+      "nome": "Cleptomaníaco",
+      "corpo": "<div class=\"marca-header semnome\"><h4>Cleptomaníaco</h4><div class=\"quote\">\"Você deseja obter as coisas mais proibidas, esse impulso sombrio te faz furtar recorrentemente.\"</div></div><div class=\"marca-body\"><p>Você pratica furtos de vez em quando.</p><div class=\"marca-effect\"><p>Para cada 5 furtos indetectado que você cometer, ganhe +1 permanentemente em <em>Crime</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Você tem <strong>vantagem</strong> ao realizar uma rolagem de <em>Crime</em> para furtar alguém. 1x/descanso longo.</p></div></div>",
       "grupo": "marca",
-      "ramo": "batedor-ramo-do-sem-nome",
+      "ramo": "batedor-ramo-do-ladrao",
       "tier": null,
       "custoTexto": null
     },
@@ -465,177 +431,177 @@
       "id": "batedor-homem-de-negocios",
       "tipo": "marca-card",
       "nome": "Homem de Negócios",
-      "corpo": "<div class=\"marca-header trambiqueiro\"><h4>Homem de Negócios</h4><div class=\"quote\">\"Moedas acabam. Favores rendem juros eternos.\"</div></div><div class=\"marca-body\"><p>Você possui um disturbio de mat</p><div class=\"marca-effect\"><p>Para cada 5 negociações bem-sucedidas que resultaram em vantagem significativa, ganha +1 permanente em Convencimento.<br>Ao chegar em +5, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Ao ajudar alguém de forma significativa, pode declarar que a pessoa \"te deve uma\".<br>O mestre registra. Você pode cobrar depois.</p></div></div>",
+      "corpo": "<div class=\"marca-header trambiqueiro\"><h4>Homem de Negócios</h4><div class=\"quote\">\"A quantidade de Sins nos seus bolsos alivia seus pecados.\"</div></div><div class=\"marca-body\"><p>Você possui um distúrbio de acúmulo de dinheiro, Sins nunca são demais.</p><div class=\"marca-effect\"><p>Para cada milhar de Sins que você possui no seu inventário, ganhe +1 permanentemente em <em>Convencimento</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Você consegue vender qualquer categoria de item para qualquer tipo de comerciante.</p></div></div>",
       "grupo": "marca",
-      "ramo": "batedor-ramo-do-trambiqueiro",
+      "ramo": "batedor-ramo-do-pecador",
       "tier": null,
       "custoTexto": null
     },
     {
-      "id": "batedor-o-palpite",
+      "id": "batedor-viciado-em-khan",
       "tipo": "marca-card",
-      "nome": "O Palpite",
-      "corpo": "<div class=\"marca-header trambiqueiro\"><h4>O Palpite</h4><div class=\"quote\">\"Você nem sempre acerta, mas eles não sabem disso.\"</div></div><div class=\"marca-body\"><div class=\"marca-effect\"><p>Ao passar ao menos 1 minuto analisando uma criatura, pode diagnosticar um segredo dela.<br>Esse segredo possui 50% de chance de ser verdade e você não sabe disso.</p></div><div class=\"marca-effect\"><p>Ao rolar um teste de interação social(qualquer) contra ela pode utilizar esse segredo como ferramenta,<br>caso seja verdade você rola o teste com vantagem, caso seja mentira você rola com desvantagem.</p></div></div>",
+      "nome": "Viciado em Khan",
+      "corpo": "<div class=\"marca-header trambiqueiro\"><h4>Viciado em Khan</h4><div class=\"quote\">\"A casa sempre ganha. E você sempre é a casa.\"</div></div><div class=\"marca-body\"><p>Você não resiste a uma mesa de apostas.</p><div class=\"marca-effect\"><p>Para cada 5 mesas de Khan Sins que você vencer, ganhe +1 permanentemente em <em>Enganação</em>.<br>Ao chegar em +3, essa habilidade fica supérflua.</p></div><div class=\"marca-effect\"><p>Em mesas de Khan Sins, você tem <strong>vantagem</strong> no teste de <em>Crime</em> para roubar, e a mesa tem <strong>desvantagem</strong> para te roubar.</p></div><div class=\"marca-effect\"><p>Ao ser desafiado para uma aposta, faça <em>Vontade</em> (CD 15) ou aceite.</p></div></div>",
       "grupo": "marca",
-      "ramo": "batedor-ramo-do-trambiqueiro",
+      "ramo": "batedor-ramo-do-pecador",
       "tier": null,
       "custoTexto": null
     },
     {
-      "id": "batedor-desenhar-mapa-de-exploracao",
+      "id": "batedor-cartografia",
       "tipo": "tech-card",
-      "nome": "Desenhar Mapa de Exploração",
-      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Desenhar Mapa de Exploração</h4><span class=\"cost\">Descanso Curto, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Desenhe um <em>Mapa de Exploração</em>. Você pode mapear locais previamente transitados, até um tamanho máximo de até 1 quilômetro quadrado. O <em>Mapa de Exploração</em> é um item de raridade <strong>Incomum</strong>.<br>Ao estiver com o <em>item:Mapa de Exploração você recebe</em> os seguintes benefícios ao estar no local do mapa:<ul><li>Tem conhecimento geral da geografia da área.</li><li>+5 <em>em Sobrevivência</em> enquanto na região do mapa.</li></ul><p>-</p></li></ul></div>",
-      "grupo": "ramo",
-      "ramo": "batedor-ramo-do-cartografo",
-      "tier": 1,
-      "custoTexto": "Descanso Curto, 5 Stamina"
-    },
-    {
-      "id": "batedor-artista-apaixonado",
-      "tipo": "tech-card",
-      "nome": "Artista Apaixonado",
-      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Artista Apaixonado</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Os mapas que você fabrica contam como mercadoria Incomum.</li></ul></div>",
+      "nome": "Cartografia",
+      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Cartografia</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Místico</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Escolha 1 + (Mod. Int ou Mod. Sab) magias e +1 para cada nível subsequente. Você só pode escolher magias iguais ou abaixo do seu nível. Seus mapas só servem de Foco para as magias de Conhecimento e de Alteração.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "batedor-ramo-do-cartografo",
       "tier": 1,
       "custoTexto": "Passiva"
     },
     {
-      "id": "batedor-escapista",
+      "id": "batedor-esbocar",
       "tipo": "tech-card",
-      "nome": "Escapista",
-      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Escapista</h4><span class=\"cost\">3 Ações, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você nunca foi acostumado a batalhar, na verdade planejar uma rota de fuga é sua especialidade. Ao possuir um mapa da região em que está batalhando, pode fugir e guiar outros a fugirem do combate sem uma cena de perseguição ao suceder em um teste de Sobrevivência (CD 15).</li></ul></div>",
+      "nome": "Esboçar",
+      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Esboçar</h4><span class=\"cost\">2 Ações, X Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você esboça em uma folha de papel com seu pincel a região ao redor, a partir do seu ponto de vista. Com 2 ações, converta Stamina em Éter na proporção 2:1, contudo, você pode converter apenas (Nível × 6) Stamina por uso.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "batedor-ramo-do-cartografo",
       "tier": 1,
-      "custoTexto": "3 Ações, 5 Stamina"
+      "custoTexto": "2 Ações, X Stamina"
     },
     {
-      "id": "batedor-golpe-sombrio",
+      "id": "batedor-abstrair",
       "tipo": "tech-card",
-      "nome": "Golpe Sombrio",
-      "corpo": "<div class=\"tech-card-header semnome\"><h4>Golpe Sombrio</h4><span class=\"cost\">1 Ação, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Enquanto estiver <em>Escondido</em>, seu próximo ataque:<ul><li>Ignora 1 de <em>Evasão</em></li><li>+1d6 de Dano</li><li>Não pode ser retaliado</li></ul></li></ul></div>",
+      "nome": "Abstrair",
+      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Abstrair</h4><span class=\"cost\">1 Ação, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Com 1 ação e 5 de Stamina você desenha um Mapa Estratégico; ao fazer isso, escolha uma perícia em que você seja ao menos Treinado. O mapa vira um item consumível que pode ser utilizado como ação livre por qualquer criatura para adicionar +2/4/6 na perícia respectiva. Você mantém até (Nível) mapas assim; ao desenhar mais um, o mais antigo se desfaz.</li></ul></div>",
       "grupo": "ramo",
-      "ramo": "batedor-ramo-do-sem-nome",
-      "tier": 1,
-      "custoTexto": "1 Ação, 2 Stamina"
-    },
-    {
-      "id": "batedor-finta",
-      "tipo": "tech-card",
-      "nome": "Finta",
-      "corpo": "<div class=\"tech-card-header semnome\"><h4>Finta</h4><span class=\"cost\">1 Ação, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Escolha um alvo em até 1,5 m: Enganação vs Percepção. Sucesso: alvo fica <em>Desorientado</em> por 1 rodada.</li></ul></div>",
-      "grupo": "ramo",
-      "ramo": "batedor-ramo-do-sem-nome",
-      "tier": 1,
-      "custoTexto": "1 Ação, 2 Stamina"
-    },
-    {
-      "id": "batedor-olhar-de-brecha",
-      "tipo": "tech-card",
-      "nome": "Olhar de Brecha",
-      "corpo": "<div class=\"tech-card-header semnome\"><h4>Olhar de Brecha</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você detecta instantes onde inimigos abaixam guarda ou se distraem.<br>Você recebe vantagem no primeiro teste de <em>Furtividade</em> do combate.<br>Adicionalmente, se já estiver escondido no primeiro turno de combate, recebe +2 em <em>Iniciativa</em>.</li></ul></div>",
-      "grupo": "ramo",
-      "ramo": "batedor-ramo-do-sem-nome",
-      "tier": 1,
-      "custoTexto": "Passiva"
-    },
-    {
-      "id": "batedor-bens-diversos",
-      "tipo": "tech-card",
-      "nome": "Bens Diversos",
-      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Bens Diversos</h4><span class=\"cost\">1 Ação, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você busca na sua mochila por um objeto que possa te ajudar na realização de um teste de perícia qualquer, role um d100:<table class=\"d100-table\"><tr><td class=\"roll\">1</td><td>Você machuca sua mão recebendo 1d6 de dano cortante ao tentar buscar na sua mochila. Como isso foi parar ai?</td></tr><tr><td class=\"roll\">2-19</td><td>Você acha um objeto qualquer, que não te ajuda em quase nada.</td></tr><tr><td class=\"roll\">20-39</td><td>Você acha um objeto utilizável, mas não tão adequado pra atividade em questão. +1 na pericia.</td></tr><tr><td class=\"roll\">40-59</td><td>Você acha um objeto conveniente, que te ajuda a suceder na atividade. +2 na pericia.</td></tr><tr><td class=\"roll\">60-79</td><td>Você acha um objeto apropriado para a atividade em questão. +3 na pericia.</td></tr><tr><td class=\"roll\">80-99</td><td>Você acha um objeto quase perfeito, que te ajuda imensamente na atividade. +5 na pericia</td></tr><tr><td class=\"roll\">100</td><td>Você acha o objeto perfeito que soluciona e te faz suceder instantaneamente na perícia.</td></tr></table></li></ul></div>",
-      "grupo": "ramo",
-      "ramo": "batedor-ramo-do-trambiqueiro",
+      "ramo": "batedor-ramo-do-cartografo",
       "tier": 1,
       "custoTexto": "1 Ação, 5 Stamina"
     },
     {
-      "id": "batedor-agiota",
+      "id": "batedor-ataque-furtivo",
       "tipo": "tech-card",
-      "nome": "Agiota",
-      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Agiota</h4><span class=\"cost\">3 Ações, 10 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você pode tentar convencer uma criatura que consiga te entender a aceitar um empréstimo(monetário ou de bens), voltando para cobra-la 1 dia depois.<br>Ao escolher um alvo, você rola <em>Convencimento</em> vs <em>Vontade</em>, caso suceda você pode escolher quanto dinheiro oferece a criatura recebendo 20% de lucro no dia seguinte se o alvo possuir o dinheiro. Caso o alvo não consiga pagar ele fica Endividado.<br>Você possui +5 em testes de Convencimento contra criaturas endividadas e estas são muito mais suscetíveis a seguirem suas ordens ao falharem em testes de Vontade contra você em uma tentativa de quitarem suas dívidas.</li></ul></div>",
+      "nome": "Ataque Furtivo",
+      "corpo": "<div class=\"tech-card-header semnome\"><h4>Ataque Furtivo</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Furtividade</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>Ao atacar uma criatura <em>Desprevenida</em>, ela recebe 2/4/6d6 de dano adicional e perde a reação.</li></ul></div>",
       "grupo": "ramo",
-      "ramo": "batedor-ramo-do-trambiqueiro",
+      "ramo": "batedor-ramo-do-ladrao",
       "tier": 1,
-      "custoTexto": "3 Ações, 10 Stamina"
+      "custoTexto": "Passiva"
     },
     {
-      "id": "batedor-cara-de-pau",
+      "id": "batedor-assassinato",
       "tipo": "tech-card",
-      "nome": "Cara de Pau",
-      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Cara de Pau</h4><span class=\"cost\">1 Ação, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você pode rolar <em>Convencimento</em> com 1 nível de treinamento a mais.</li></ul></div>",
+      "nome": "Assassinato",
+      "corpo": "<div class=\"tech-card-header semnome\"><h4>Assassinato</h4><span class=\"cost\">Reação, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Imediatamente após deixar uma criatura com 0 de Saúde, você pode gastar sua reação para mover-se até seu Movimento e rolar um teste de <em>Furtividade</em> para esconder-se.</li></ul></div>",
       "grupo": "ramo",
-      "ramo": "batedor-ramo-do-trambiqueiro",
+      "ramo": "batedor-ramo-do-ladrao",
       "tier": 1,
-      "custoTexto": "1 Ação, 3 Stamina"
+      "custoTexto": "Reação, 3 Stamina"
     },
     {
-      "id": "batedor-desenhar-mapa-de-combate",
+      "id": "batedor-mao-leve",
       "tipo": "tech-card",
-      "nome": "Desenhar Mapa de Combate",
-      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Desenhar Mapa de Combate</h4><span class=\"cost\">5 Minutos, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você desenha um mapa tático, analisando altitude, tipos de terreno e hostilidades em um espaço de até 300 metros quadrados. Ao estar em um local mapeado por você:<ul><li>Você e seus aliados não podem ser <em>Desprevenido</em>s</li></ul><div class=\"sub-ability\">Pode usar <strong>Coordenação</strong> (Reação, 3 Stamina)<br>Orienta você ou um aliado em até 9 metros que esteja prestes a rolar um teste de Movimento, Defender ou Atacar. Somando +2 a rolagem.</div><div class=\"sub-ability\">Pode usar <strong>Ponto Cego</strong> (1 Ação, 4 Stamina)<br>Expõe uma falha de posicionamento de um alvo que tenha se movido nesta rodada dentro do mapa, o alvo fica <em>Exposto</em>.</div><div class=\"sub-ability\">Pode usar <strong>Reposicionar</strong> (1 Ação, 3 Stamina)<br>Escolha um aliado, podendo ser você, em até 9 m. Ele pode se mover até 4,5 m como uma ação livre sem provocar ataques de oportunidade.</div></li></ul></div>",
+      "nome": "Mão Leve",
+      "corpo": "<div class=\"tech-card-header semnome\"><h4>Mão Leve</h4><span class=\"cost\">1 Ação, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você pode realizar um teste de <em>Crime</em> contra a <em>Percepção</em> de uma criatura a até 1,5 m e roubar até 2/3/4d12 Sins dela. No entanto, você não gera Sins caso a criatura não os tenha: você só pode roubar de criaturas que tenham Sins.</li></ul></div>",
+      "grupo": "ramo",
+      "ramo": "batedor-ramo-do-ladrao",
+      "tier": 1,
+      "custoTexto": "1 Ação, 5 Stamina"
+    },
+    {
+      "id": "batedor-bolso-cheio",
+      "tipo": "tech-card",
+      "nome": "Bolso Cheio",
+      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Bolso Cheio</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Você se torna Treinado em <em>Convencimento</em>. Se já for Treinado, se torna Experiente e assim por diante.</li><li>O dinheiro fala por você. A cada 250 Sins no bolso, você tem +1 em <em>Convencimento</em>, <em>Enganação</em>, <em>Intimidação</em>, <em>Intuição</em>, <em>Motivar</em> e no dano de cada acerto seu (máximo = Nível).</li><li>Ao cair a 0 de Saúde, metade dos seus Sins se espalha pelo chão a até 1,5 m de você, causando 1 de dano de Força a cada 10 Sins derrubados. Qualquer criatura pode recolhê-los com 1 ação.</li></ul></div>",
+      "grupo": "ramo",
+      "ramo": "batedor-ramo-do-pecador",
+      "tier": 1,
+      "custoTexto": "Passiva"
+    },
+    {
+      "id": "batedor-pecar",
+      "tipo": "tech-card",
+      "nome": "Pecar",
+      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Pecar</h4><span class=\"cost\">Ação Livre, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Antes de rolar qualquer perícia treinada, receba +1 a cada (10 × Nível) Sins consumidos. As moedas são dissipadas do Plano Material.</li></ul></div>",
+      "grupo": "ramo",
+      "ramo": "batedor-ramo-do-pecador",
+      "tier": 1,
+      "custoTexto": "Ação Livre, 2 Stamina"
+    },
+    {
+      "id": "batedor-pechincha",
+      "tipo": "tech-card",
+      "nome": "Pechincha",
+      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Pechincha</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Os Mapas que você desenha valem 1 raridade acima. Adicionalmente, você recupera metade dos Sins ao subir um comerciante de nível.</li></ul></div>",
+      "grupo": "ramo",
+      "ramo": "batedor-ramo-do-pecador",
+      "tier": 1,
+      "custoTexto": "Passiva"
+    },
+    {
+      "id": "batedor-pincel-mistico",
+      "tipo": "tech-card",
+      "nome": "Pincel Místico",
+      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Pincel Místico</h4><span class=\"cost\">1 minuto, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Ao desenhar um mapa, você pode gastar 5 Stamina para receber uma quantidade de dados d8/d10 (d8 no nível 4, d10 no nível 5) igual ao seu nível, que você pode adicionar em qualquer rolagem de perícia como ação livre (no máximo 1 dado por rolagem) enquanto estiver na área do mapa. Os dados de um mapa novo substituem os anteriores.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "batedor-ramo-do-cartografo",
       "tier": 2,
-      "custoTexto": "5 Minutos, 3 Stamina"
+      "custoTexto": "1 minuto, 5 Stamina"
     },
     {
-      "id": "batedor-mapa-mental",
+      "id": "batedor-acampamento",
       "tipo": "tech-card",
-      "nome": "Mapa Mental",
-      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Mapa Mental</h4><span class=\"cost\">1 Ação, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você mentaliza o esboço de um mapa tático, ganhando seus benefícios nesta rodada. No inicio de cada rodada após essa, faça um teste de percepção(CD 15) para manter-se concentrado no mapa. Em caso de falha, você perde os benefícios.</li></ul></div>",
+      "nome": "Acampamento",
+      "corpo": "<div class=\"tech-card-header cartografo\"><h4>Acampamento</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao descansar na natureza na área de um mapa seu, você monta um acampamento robusto e confortável: o descanso longo do grupo sobe 1 nível de comodidade (máximo Luxuoso), e o descanso curto recupera 3d6 em vez de 2d6. Contudo, o grupo ainda rola <em>Sobrevivência</em> para determinar a qualidade do descanso, prevalecendo a maior rolagem.</li></ul></div>",
       "grupo": "ramo",
       "ramo": "batedor-ramo-do-cartografo",
       "tier": 2,
-      "custoTexto": "1 Ação, 2 Stamina"
+      "custoTexto": "Passiva"
     },
     {
       "id": "batedor-cobra",
       "tipo": "tech-card",
       "nome": "Cobra",
-      "corpo": "<div class=\"tech-card-header semnome\"><h4>Cobra</h4><span class=\"cost\">Descanso Curto ou 1 Ação, 2 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Pode criar venenos potentes e imbuir eles nas suas armas.<br>Você pode criar até 2 venenos por descanso curto e 5 Venenos por descanso longo. Gastando 5 <strong>Sins</strong> por veneno.<br>Você pode adicionar o veneno a uma arma ou munição com 1 ação.<br>A criatura que entrar em contato com o veneno deve suceder em um teste de Fortitude ou ficar <em>Envenenada</em>.</li></ul></div>",
+      "corpo": "<div class=\"tech-card-header semnome\"><h4>Cobra</h4><span class=\"cost\">1 Ação, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você sempre guarda algum veneno em seus bolsos: rapidamente, você pode imbuir sua arma equipada com 1 Ação e 5 Stamina, mesmo sem venenos no seu inventário. Arma: +1d6 Veneno por 3 ataques. <em>Fortitude</em> ou <em>Envenenamento</em>.</li></ul></div>",
       "grupo": "ramo",
-      "ramo": "batedor-ramo-do-sem-nome",
+      "ramo": "batedor-ramo-do-ladrao",
       "tier": 2,
-      "custoTexto": "Descanso Curto ou 1 Ação, 2 Stamina"
+      "custoTexto": "1 Ação, 5 Stamina"
     },
     {
-      "id": "batedor-terror",
+      "id": "batedor-marca-da-morte",
       "tipo": "tech-card",
-      "nome": "Terror",
-      "corpo": "<div class=\"tech-card-header semnome\"><h4>Terror</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Ao acertar um crítico, o alvo fica <em>Exposto.</em></li></ul></div>",
+      "nome": "Marca da Morte",
+      "corpo": "<div class=\"tech-card-header semnome\"><h4>Marca da Morte</h4><span class=\"cost\">Passiva</span></div><div class=\"tech-card-body\"><ul><li>Quando envenenada, sua presa raramente escapa de você. Ao atacar uma criatura com a condição <em>Envenenamento</em>, você tem +3 Margem de Ameaça no ataque.</li></ul></div>",
       "grupo": "ramo",
-      "ramo": "batedor-ramo-do-sem-nome",
+      "ramo": "batedor-ramo-do-ladrao",
       "tier": 2,
       "custoTexto": "Passiva"
     },
     {
-      "id": "batedor-conexoes-duvidosas",
+      "id": "batedor-comprar-dor",
       "tipo": "tech-card",
-      "nome": "Conexões Duvidosas",
-      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Conexões Duvidosas</h4><span class=\"cost\">1 Ação, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Você já ouviu falar de muita gente e possivelmente elas te devem algo, ou você que deve...<br>Role um teste de <em>Convencimento</em> CD 20, porém pode ser dificultado dependendo da localização.<br>Só pode ser utilizado 1 vez por localização, porém pode ser usado em diferentes áreas em uma cidade grande.<table class=\"d100-table\"><tr><td class=\"roll\">Falha crítica</td><td>O contato existe, mas te odeia. Ele ativamente trabalha contra você enquanto estiver na cidade.</td></tr><tr><td class=\"roll\">Falha</td><td>O contato existe, mas você deve algo a ele. Ele só ajuda se você quitar a dívida primeiro (favor, dinheiro ou serviço).</td></tr><tr><td class=\"roll\">Sucesso</td><td>O contato existe e te deve um favor menor: informação local, desconto em uma compra, esconderijo por uma noite, ou apresentação a alguém importante.</td></tr><tr><td class=\"roll\">Sucesso Crítico</td><td>O contato te deve um favor maior: acesso a área restrita, item raro por preço justo, aliado temporário para uma missão, ou perdão de uma dívida/crime menor.</td></tr></table></li></ul></div>",
+      "nome": "Comprar Dor",
+      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Comprar Dor</h4><span class=\"cost\">Ação Livre, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Ao acertar um ataque, como ação livre, consuma até (50 × Nível) Sins para causar 1 de dano de Força a cada 10 Sins gastos.</li></ul></div>",
       "grupo": "ramo",
-      "ramo": "batedor-ramo-do-trambiqueiro",
+      "ramo": "batedor-ramo-do-pecador",
       "tier": 2,
-      "custoTexto": "1 Ação, 3 Stamina"
+      "custoTexto": "Ação Livre, 3 Stamina"
     },
     {
-      "id": "batedor-olho-no-lance",
+      "id": "batedor-comprar-protecao",
       "tipo": "tech-card",
-      "nome": "Olho no Lance",
-      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Olho no Lance</h4><span class=\"cost\">Passiva ou 1 Ação, 3 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Passiva<ul><li>Você automaticamente sabe o valor de um item ao examina-lo.</li><li>Recebe 20% a mais de <strong>Sins</strong> de todas as fontes. Ou seja, quando saquear 10 <strong>Sins</strong>, recebe 12. Quando vender um item por 300 <strong>Sins</strong> recebe 360 <strong>Sins</strong>. Isso não se aplica a itens já saqueados e repassados a você, apenas quando estiver vasculhando. Por exemplo, não faz sentido alguém te entregar 10 Sins e você magicamente receber 12.</li></ul></li><li>Ação<ul><li>Revirar(max. 1x/cena)<ul><li>Ao vasculhar uma sala que pode possuir itens valiosos, pode revira-la com mais cuidado.<br>Role investigação(CD 15):<table class=\"d100-table\"><tr><td class=\"roll\">Falha Critica<span class=\"sep\">:</span></td><td>Ativa uma armadilha. Recebe 1 de dano e não encontra nada.</td></tr><tr><td class=\"roll\">Falha<span class=\"sep\">:</span></td><td>Não encontra nada além do óbvio.</td></tr><tr><td class=\"roll\">Sucesso<span class=\"sep\">:</span></td><td>Encontra algo de valor que outros ignorariam. 2d10 <strong>Sins</strong> em itens vendáveis.</td></tr><tr><td class=\"roll\">Sucesso Crítico<span class=\"sep\">:</span></td><td>Encontra um saco de <strong>Sins</strong>, contendo 2d10 <strong>Sins</strong>.</td></tr></table></li></ul></li></ul></li></ul></div>",
+      "nome": "Comprar Proteção",
+      "corpo": "<div class=\"tech-card-header trambiqueiro\"><h4>Comprar Proteção</h4><span class=\"cost\">Ação Livre, 5 Stamina</span></div><div class=\"tech-card-body\"><ul><li>Ao estar prestes a receber dano de qualquer tipo, como ação livre, consuma até (20 × Nível) Sins para bloquear 1 ponto de dano a cada 5 Sins gastos. 1x/rodada.</li></ul></div>",
       "grupo": "ramo",
-      "ramo": "batedor-ramo-do-trambiqueiro",
+      "ramo": "batedor-ramo-do-pecador",
       "tier": 2,
-      "custoTexto": "Passiva ou 1 Ação, 3 Stamina"
+      "custoTexto": "Ação Livre, 5 Stamina"
     },
     {
-      "id": "batedor-senhor-das-linhas",
+      "id": "batedor-senhor-das-rotas",
       "tipo": "ultimate-card",
-      "nome": "🗺️ Senhor das Linhas",
-      "corpo": "<div class=\"ultimate-header cartografo\"><h4>🗺️ Senhor das Linhas</h4><div><span class=\"ultimate-badge\">ULTIMATE</span><span style=\"margin-left: 0.5rem; color: var(--text-muted); font-size: 0.85rem;\">1 Ação, 5 Stamina</span></div></div><div class=\"ultimate-quote\">\"Minha arte, pode descobrir todos os segredos.\"</div><div class=\"ultimate-body\"><p>Você sente uma energia primordial emanar de sua caneta ao guia-la por um papel, suas movimentações revelam informações extraordinárias. Você não sabe de onde vem esse poder, mas utiliza-o como se fosse seu. Você acaba de desenhar uma obra-prima, um mapa com informações impossíveis de compreender, mas você entende tudo, perfeitamente:</p><h5>👁️ Onisciência<span class=\"sep\">:</span></h5><p>Você sente um calafrio, quase que sobrenatural:</p><ul><li>Sua mão é guiada pelo mapa por uma força maior expondo a posição de todas as criaturas em até 60 metros.<br>Você conhece a localização de todas as criaturas em até 60 metros. Incluindo criaturas, invisíveis, escondidas…</li><li>Você sabe a intenção de movimento/ataque de cada criatura em um raio de 60 metros.</li><li>Não pode ser flanqueado.</li></ul><h5>🎯 Comandante de Campo<span class=\"sep\">:</span></h5><p>Essa energia te faz raciocinar extremamente rápido, nesse estado, você consegue identificar estratégias e movimentações que outros não conseguem:</p><div class=\"sub-ability\"><strong>“Ali!”</strong> (1 Ação)<br>Um aliado em até 12m pode se mover até 6m como reação, sem ataques de oportunidade</div><div class=\"sub-ability\"><strong>“Abaixa”</strong> (1 Ação)<br>Um aliado em até 12m ganha +4 Evasão contra o próximo ataque que receber</div><div class=\"sub-ability\"><strong>\"Agora!\"</strong> (2 Ações)<br>Todos os aliados em até 12m ganham +2 atacar e +1d6 no próximo ataque.</div><h5>✏️ Manipular Mapa<span class=\"sep\">:</span></h5><p>Esse mapa, parece ter influência real em seus arredores, e você sente que consegue controla-lo.<br>Ao usar qualquer uma das seguintes habilidades, faça um teste de <em>Vontade</em>(CD 15), ao falhar você perde 1d6 de éter:</p><div class=\"sub-ability\"><strong>Criar Armadilha</strong> (1 Ação)<br>Declare um ponto em até 12m de você, a primeira criatura que pisar recebe 3d6 dano e deve passar em um teste de Movimento ou fica <em>Enraizada</em> por 1 rodada.</div><div class=\"sub-ability\"><strong>Tremor Localizado</strong> (1 Ação)<br>Todos os inimigos em até 9m de você sentem o chão tremer, eles devem passar em um teste de Movimento ou ficam <em>Desorientados.</em></div><div class=\"sub-ability\"><strong>Fuga Instantânea</strong> (3 Ações)<br>Você descobre uma rota de fuga perfeita, se ela não existir o seu mapa esculpe um caminho a força para que você e seus aliados consigam fugir da batalha.</div><div class=\"ultimate-cost\"><h5>💀 O Custo</h5><ul><li>Ao fim do combate, sua ultimate cessa e seu mapa da região utilizada é desintegrado, virando pó rapidamente.</li><li>Perca 2d6 de Éter</li><li>Você sente que roubou magia, de onde não devia.</li></ul></div></div>",
+      "nome": "🗺️ Senhor das Rotas",
+      "corpo": "<div class=\"ultimate-header cartografo\"><h4>🗺️ Senhor das Rotas</h4><div><span class=\"ultimate-badge\">ULTIMATE</span><span style=\"margin-left: 0.5rem; color: var(--text-muted); font-size: 0.85rem;\">1 Ação, 5 Stamina</span></div></div><div class=\"ultimate-quote\">\"Minha arte, pode descobrir todos os segredos.\"</div><div class=\"ultimate-body\"><ul><li>Durante as próximas 3 rodadas:<ul><li><strong>Onisciência:</strong> você conhece a localização de todas as criaturas em até 60 m, incluindo <em>invisíveis</em> e escondidas, e sabe a intenção de movimento e ataque de cada uma.</li><li><strong>Obra-prima:</strong> você recebe +1 Ação por turno, e suas magias sobem 1 intensidade sem custo de Éter e sem teste de <em>Vontade</em>.</li><li><strong>Fuga Instantânea</strong> (3 Ações): você descobre uma rota de fuga perfeita; se ela não existir, o seu mapa esculpe um caminho à força para que você e seus aliados consigam fugir da batalha.</li></ul></li></ul><div class=\"ultimate-cost\"><h5>💀 O Custo</h5><ul><li>Ao fim, o mapa da região vira pó.</li><li>Perca 2d6 de Éter e receba <em>Exaustão 1</em>.</li><li>Você sente que roubou magia, de onde não devia.</li></ul></div></div>",
       "grupo": "ultimate",
       "ramo": "batedor-ramo-do-cartografo",
       "tier": 3,
@@ -645,31 +611,21 @@
       "id": "batedor-silencio",
       "tipo": "ultimate-card",
       "nome": "🗡️ Silêncio",
-      "corpo": "<div class=\"ultimate-header semnome\"><h4>🗡️ Silêncio</h4><div><span class=\"ultimate-badge\">ULTIMATE</span><span style=\"margin-left: 0.5rem; color: var(--text-muted); font-size: 0.85rem;\">1 Ação, 5 Stamina</span></div></div><div class=\"ultimate-quote\">\"Eles morrerão antes de entender o que você é\"</div><div class=\"ultimate-body\"><ul><li>Escolha uma criatura em sua visão por rodada, ela recebe <em>Marcada à Morte 1</em>, essa condição soma ao ser aplicada novamente, ficando, <em>Marcada à Morte 2</em> por exemplo:<ul><li>Você sabe a localização de todas as criaturas marcadas por você e a saúde exata delas.</li><li>Você tem +1 em todos os testes contra uma criatura <em>Marcado à Morte</em>. Acumulável, ou seja, <em>Marcado à Morte 2</em>, te fornece +2 em todos os testes.</li><li>Seus ataques ignoram 1 de evasão contra criaturas <em>Marcadas à Morte.</em> Acumulável, <em>ou seja, Marcado à Morte 2</em>, te faz ignorar 2 de evasão.</li><li>Você tem +1 dado de dano ao critar contra uma criatura <em>Marcada à Morte</em>. Acumulável, ou seja, <em>Marcado à Morte 2</em>, te da +2 dados.</li><li>Alvos marcados ficam <em>Expostos</em>, porém ainda remove a condição ao atacar.</li><li>Ao acertar um ataque furtivo, o ataque automaticamente é crítico.</li></ul></li></ul><div class=\"ultimate-cost\"><h5>💀 O Custo</h5><ul><li>Você não pode critar contra alvos não marcados.</li><li>Você fica obcecado por todos seus alvos marcados e para desistir de mata-los, deve fazer um teste de <em>Vontade</em>(CD 20) para se controlar.</li><li>Você perde 1d6 de éter.</li></ul></div></div>",
+      "corpo": "<div class=\"ultimate-header semnome\"><h4>🗡️ Silêncio</h4><div><span class=\"ultimate-badge\">ULTIMATE</span><span style=\"margin-left: 0.5rem; color: var(--text-muted); font-size: 0.85rem;\">1 Ação, 5 Stamina</span></div></div><div class=\"ultimate-quote\">\"Eles morrerão antes de entender o que você é\"</div><div class=\"ultimate-body\"><ul><li>Durante as próximas 3 rodadas:<ul><li>Você recebe +1 Ação por turno, já a partir deste.</li><li>Uma vez por rodada, você pode se esconder como Ação Livre, mesmo à vista de outras criaturas. Você se torna uma sombra imperceptível por qualquer magia ou artefato.</li><li>Ao reduzir um inimigo a 0 de Saúde, você se esconde como Ação Livre imediatamente, mesmo à vista de outras criaturas.</li></ul></li></ul><div class=\"ultimate-cost\"><h5>💀 O Custo</h5><ul><li><em>Exaustão 1</em>.</li></ul></div></div>",
       "grupo": "ultimate",
-      "ramo": "batedor-ramo-do-sem-nome",
+      "ramo": "batedor-ramo-do-ladrao",
       "tier": 3,
       "custoTexto": "1 Ação, 5 Stamina"
     },
     {
-      "id": "batedor-suborno-irrecusavel",
+      "id": "batedor-sangue-dourado",
       "tipo": "ultimate-card",
-      "nome": "💰 Suborno Irrecusável",
-      "corpo": "<div class=\"ultimate-header trambiqueiro\"><h4>💰 Suborno Irrecusável</h4><div><span class=\"ultimate-badge\">ULTIMATE</span><span style=\"margin-left: 0.5rem; color: var(--text-muted); font-size: 0.85rem;\">2 Ações, 5 Stamina</span></div></div><div class=\"ultimate-quote\">\"Todo mundo tem um preço.\"</div><div class=\"ultimate-body\"><p><em>“Vamos ser razoáveis aqui. Quanto vai custar pra você olhar pro outro lado?”</em></p><ul><li>Escolha uma criatura inteligente que possa te entender e que não seja diretamente leal a algo maior que dinheiro (fanatismo religioso, amor verdadeiro, honra inabalável) Role <em>Convencimento</em> com +5 vs Vontade do alvo:<table class=\"d100-table\"><tr><td class=\"roll\">Falha Crítica</td><td>O alvo fica enfurecido com a tentativa. +2 Atacar contra você até o fim do combate.</td></tr><tr><td class=\"roll\">Falha</td><td>O alvo hesita, ficando <em>Atordoado</em> por 1 rodada enquanto considera a proposta.</td></tr><tr><td class=\"roll\">Sucesso</td><td>O alvo muda de lado até o fim do combate/cena.</td></tr><tr><td class=\"roll\">Sucesso Crítico</td><td>O alvo muda de lado permanentemente (ou até você traí-lo).<br>Ele luta por você, fornece informações, abre portas…</td></tr></table></li></ul><div class=\"ultimate-cost\"><h5>💀 O Custo</h5><ul><li>Se perceber que foi manipulada, a criatura tenta te atacar.</li><li>Perca 1d6 de éter.</li></ul></div></div>",
+      "nome": "💰 Sangue Dourado",
+      "corpo": "<div class=\"ultimate-header trambiqueiro\"><h4>💰 Sangue Dourado</h4><div><span class=\"ultimate-badge\">ULTIMATE</span><span style=\"margin-left: 0.5rem; color: var(--text-muted); font-size: 0.85rem;\">1 Ação, 5 Stamina, 666 Sins</span></div></div><div class=\"ultimate-quote\">\"Qualquer um pode ser comprado com pecados.\"</div><div class=\"ultimate-body\"><ul><li>Durante as próximas 3 rodadas seu sangue se torna dourado, como seiva:<ul><li>Você dobra os pontos de dano de Comprar Dor e Comprar Proteção. (Caso não possua essas técnicas, você pode utilizá-las temporariamente durante as 3 rodadas.)</li><li>Você pode interferir financeiramente em qualquer rolagem de perícia de alvos em até 9 m como ação livre. Você gasta 50 Sins para aumentar ou diminuir 1 ponto do resultado na rolagem da perícia do alvo. O alvo não pode impedir esse efeito.</li><li>Uma vez durante a ultimate, você pode contar como se tivesse caído a 0 de Saúde como ação livre, ativando quaisquer técnicas que exijam isso.</li></ul></li></ul><div class=\"ultimate-cost\"><h5>💀 O Custo</h5><ul><li><em>Exaustão 1</em>.</li><li>Marca da Vhelor +1.</li></ul></div></div>",
       "grupo": "ultimate",
-      "ramo": "batedor-ramo-do-trambiqueiro",
+      "ramo": "batedor-ramo-do-pecador",
       "tier": 3,
-      "custoTexto": "2 Ações, 5 Stamina"
-    },
-    {
-      "id": "batedor-esquemas",
-      "tipo": "ultimate-card",
-      "nome": "💰 Esquemas",
-      "corpo": "<div class=\"ultimate-header trambiqueiro\"><h4>💰 Esquemas</h4><div><span class=\"ultimate-badge\">ULTIMATE</span><span style=\"margin-left: 0.5rem; color: var(--text-muted); font-size: 0.85rem;\">Ação Livre, 5 Stamina</span></div></div><div class=\"ultimate-quote\">\"Ah, isso? Eu já tinha pensado nisso.\"</div><div class=\"ultimate-body\"><p><em>“Ah, isso? Eu já tinha pensado nisso.”</em></p><ul><li>A qualquer momento você pode declarar uma preparação que fez e preparou previamente, antes da cena atual.<br>Exemplo:<ul><li><em>\"Eu já tinha subornado um dos guardas. Ele deixa a porta dos fundos aberta.”</em></li><li><em>\"Eu escondi armas naquela sala ontem à noite.”</em></li><li><em>\"Eu contratei mercenários. Eles chegam agora.\"</em></li></ul></li><li>Role um teste de <em>Convencimento</em>, a CD varia dependendo da viabilidade da preparação proposta. Se suceder isso realmente aconteceu, se não algo do seu plano deu errado.</li></ul><div class=\"ultimate-cost\"><h5>💀 O Custo</h5><ul><li>Seus pecados estão sendo observados.</li><li>Perca 1d6 de éter.</li></ul></div></div>",
-      "grupo": "ultimate",
-      "ramo": "batedor-ramo-do-trambiqueiro",
-      "tier": 3,
-      "custoTexto": "Ação Livre, 5 Stamina"
+      "custoTexto": "1 Ação, 5 Stamina, 666 Sins"
     }
   ]
 }

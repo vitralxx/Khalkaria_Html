@@ -38,9 +38,6 @@
       "itens": [
         {
           "texto": "1 Interação Social (Qualquer)"
-        },
-        {
-          "texto": "+1 Qualquer"
         }
       ],
       "escolhas": [
@@ -53,10 +50,6 @@
             "enganacao",
             "motivar"
           ]
-        },
-        {
-          "quantidade": 1,
-          "opcoes": "qualquer"
         }
       ]
     },
@@ -100,7 +93,7 @@
       "tipo": "variant-card",
       "opentag": "<div class=\"variant-card\">",
       "nome": "Simples",
-      "corpo": "\n                    <h4>Simples</h4>\n                    <ul>\n                        <li>Treinado em <em>Sobrevivência</em>.</li>\n                        <li>Descansa com +1 nível de comodidade.</li>\n                    </ul>\n                "
+      "corpo": "\n                    <h4>Simples</h4>\n                    <ul>\n                        <li>Treinado em <em>Intuição</em>.</li>\n                        <li>Descansa com +1 nível de comodidade.</li>\n                    </ul>\n                "
     },
     {
       "id": "humano-estudioso",
@@ -108,15 +101,15 @@
       "tipo": "variant-card",
       "opentag": "<div class=\"variant-card\">",
       "nome": "Estudioso",
-      "corpo": "\n                    <h4>Estudioso</h4>\n                    <ul>\n                        <li>Treinado em <em>Conhecimento</em>.</li>\n                        <li>+1 idioma conhecido qualquer.</li>\n                        <li>1 vez por descanso longo pode dar uma <em>Hipótese</em> ao falhar em um teste de conhecimento. Ganhando parcialmente a informação.</li>\n                    </ul>\n                "
+      "corpo": "\n                    <h4>Estudioso</h4>\n                    <ul>\n                        <li>Treinado em <em>Conhecimento</em>.</li>\n                        <li>+1 idioma conhecido qualquer.</li>\n                    </ul>\n                "
     },
     {
       "id": "humano-rebelde",
       "tag": "div",
       "tipo": "variant-card",
       "opentag": "<div class=\"variant-card\">",
-      "nome": "Rebelde",
-      "corpo": "\n                    <h4>Rebelde</h4>\n                    <ul>\n                        <li>Treinado em <em>Movimento</em> ou <em>Interação Social(Intimidação)</em>.</li>\n                        <li>1 vez por descanso longo, ao falhar em atacar, pode somar 1d4 ao teste.</li>\n                    </ul>\n                "
+      "nome": "Durão",
+      "corpo": "\n                    <h4>Durão</h4>\n                    <ul>\n                        <li>Treinado em <em>Movimento</em> ou <em>Intimidação</em>.</li>\n                        <li>Ao ficar com 0 de saúde ou menos, fica com 1 de saúde. 1x/descanso longo.</li>\n                    </ul>\n                "
     },
     {
       "id": "humano-popular",

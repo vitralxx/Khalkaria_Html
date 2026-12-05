@@ -206,9 +206,10 @@ test('Saúde máx. = 10 + Vitalidade × Nível + Mod.CON × Nível, com a fórmu
 });
 
 test('Stamina e Éter: o maior dos dois, trocável à mão (D7), SEM selo (regra fechada, 03 §10): a dica diz qual valeu', () => {
+  // Batedor final (Notion, 2026-11-26): Vigor 8, Ressonância 4
   const f = ficha({ classe: 'batedor', nivel: 2, attrs: { FOR: 10, DES: 16, INT: 11, SAB: 15 } });
   let r = R.avaliar(f);
-  assert.equal(val(r, 'recurso.stamina.max'), 8 + 7 * 2 + 3 * 2);
+  assert.equal(val(r, 'recurso.stamina.max'), 8 + 8 * 2 + 3 * 2);
   assert.equal(val(r, 'recurso.eter.max'), 6 + 4 * 2 + 2 * 2);
   assert.match(r.nos['recurso.stamina.max'].formula.simbolica, /maior\(Mod\.FOR, Mod\.DES\)/);
   assert.deepEqual(r.nos['recurso.stamina.max'].selos, []);
@@ -219,7 +220,7 @@ test('Stamina e Éter: o maior dos dois, trocável à mão (D7), SEM selo (regra
   assert.deepEqual(r.nos['recurso.eter.max'].escolha.atributos, ['INT', 'SAB']);
   f.identidade.escolhas = { 'attr.recurso.stamina': 'FOR' };
   r = R.avaliar(f);
-  assert.equal(val(r, 'recurso.stamina.max'), 8 + 7 * 2 + 0);
+  assert.equal(val(r, 'recurso.stamina.max'), 8 + 8 * 2 + 0);
   assert.match(r.nos['recurso.stamina.max'].formula.simbolica, /Mod\.FOR \(escolhido\)/);
   assert.equal(termo(r.nos['recurso.stamina.max'], /escolhido/).motivo, 'usa Mod.FOR (escolhido)');
   assert.equal(r.nos['recurso.stamina.max'].escolha.usado, 'FOR');
@@ -245,8 +246,15 @@ test('recurso sem classe sai com selo; recurso de classe que não é contador (E
   r = R.avaliar(ficha({ classe: 'alquimista', nivel: 3, attrs: { INT: 14 } }));
   assert.equal(val(r, 'recurso.classe.max'), 3 * 3 + 2);
   assert.equal(r.nos['recurso.classe.max'].rotulo, 'Reagentes máx.');
+  // Batedor final (Mapa e Pontapé, sem contador): o contrato rev. 13 tirou o Instinto e ainda não
+  // tem o recurso novo; nenhum número inventado, o selo diz que falta o balanceamento
   r = R.avaliar(ficha({ classe: 'batedor', nivel: 1 }));
-  assert.deepEqual(r.nos['recurso.classe.max'].selos, ['avisoClasse'], 'Batedor em rework');
+  const nb = r.nos['recurso.classe.max'];
+  assert.equal(nb.valor, null);
+  assert.equal(nb.medidor, undefined);
+  assert.deepEqual(nb.selos, ['pendenteBalanceamento'], 'Batedor final: recurso fora do contrato');
+  assert.equal(nb.formula.simbolica, 'Recurso de classe de Batedor (sem nome nem regra no contrato)');
+  assert.equal(nb.formula.numerica, '= ? (PENDENTE (balanceamento))');
 });
 
 test('Desnutrido X entra na etapa de condição do máximo (−10 × X) e o piso é 0', () => {
@@ -839,14 +847,20 @@ test('migração real (Lira, Batedor nv2): o calculado do KhRegras é o que o F3
   const op = { agora: () => '2026-09-28T12:00:00.000Z', aleatorio: A.semente(7), catalogo: idx };
   const f = E.migrar(V2, op).ficha;
   const calc = R.calculados(f, { efeitos: EFEITOS });
-  const esperado = { 'evasao.passiva': 13, 'recurso.classe.max': 5, 'recurso.saude.max': 20, 'recurso.stamina.max': 28, cd: 15 };
+  // o CALC_LIRA do estado-v3.test.js (Batedor final: V3 G8, CD 10 + DES + maior(SAB, INT));
+  // o recurso de classe do Batedor final não é contador e não está no contrato: sem número
+  const esperado = { 'evasao.passiva': 13, 'recurso.saude.max': 18, 'recurso.stamina.max': 30, cd: 15 };
   Object.keys(esperado).forEach((k) => assert.equal(calc[k], esperado[k], k));
+  assert.equal(calc['recurso.classe.max'], undefined);
   const g = E.migrar(V2, Object.assign({}, op, { calculado: (x) => R.calculados(x, { efeitos: EFEITOS }) })).ficha;
   assert.equal(g.migracao.ajustesPendentesDePoda, undefined);
   assert.equal(g.ajustes['evasao.passiva'], undefined, 'Evasão 13 digitada = calculada: sem ajuste');
+  assert.deepEqual(Object.keys(g.ajustes).sort(), ['recurso.classe.max', 'recurso.saude.max', 'recurso.stamina.max']);
   const r = R.avaliar(g, { efeitos: EFEITOS });
   assert.equal(val(r, 'recurso.saude.max'), 22, 'o máximo digitado na v2 (22) segue como ajuste');
-  assert.equal(r.nos['recurso.saude.max'].calculado, 20);
+  assert.equal(r.nos['recurso.saude.max'].calculado, 18);
+  assert.equal(val(r, 'recurso.classe.max'), 5, 'o Instinto 5 da v2 não some: fica como ajuste, sem calculado');
+  assert.equal(r.nos['recurso.classe.max'].calculado, null);
 });
 
 // ---------------- correções da revisão da F3b ----------------
@@ -973,13 +987,17 @@ test('PMA: "soma" soma sobre a PMA em vigor; fixo + soma sai com selo (ordem for
   assert.equal(no.progressao.pma, -1, 'fixo −3, depois + 2');
   assert.equal(termo(no, /pma-soma/).status, 'semStatus');
   assert.ok(no.selos.includes('pendenteBalanceamento'));
-  // Mãos Rápidas (escopo turno) fica fora com o motivo, nunca calada
+  // fonte da PMA com escopo (Oportunista do Espadachim, por rodada) fica fora com o motivo,
+  // nunca calada (antes, a Mãos Rápidas do Batedor, que saiu no Batedor final)
+  assert.equal(D.fontes['espadachim-oportunista'][0].escopo, 'rodada');
   const g = ficha({ attrs: { DES: 14 } });
   g.inventario.equipamentos.push(leve);
-  g.entradas.push({ uid: 'mr', tipo: 'tecnica', id: 'batedor-maos-rapidas', estado: { ativo: true }, cache: { nome: 'Mãos Rápidas', versaoCatalogo: '' }, mods: [] });
-  const t = termo(avalia(g).nos['ataque.' + leve.uid + '.atacar'], /Mãos Rápidas/);
+  g.entradas.push({ uid: 'op', tipo: 'tecnica', id: 'espadachim-oportunista', estado: { ativo: true }, cache: { nome: 'Oportunista', versaoCatalogo: '' }, mods: [] });
+  const ng = avalia(g).nos['ataque.' + leve.uid + '.atacar'];
+  const t = termo(ng, /Oportunista/);
   assert.equal(t.ativo, false);
   assert.match(t.motivo, /situacional/);
+  assert.equal(ng.progressao.pma, -5, 'fora da conta: a PMA segue a base');
 });
 
 test('Stamina comprometida (D19): disponível = atual − reserva, termo removível e sem selo (decisão fechada)', () => {

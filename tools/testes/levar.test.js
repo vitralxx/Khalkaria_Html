@@ -319,8 +319,8 @@ test('Bestiário (puro): o mapeamento do CLAUDE.md §5, com os valores do motor 
   assert.deepEqual(Object.keys(x), CHAVES_BEST);
   const esp = esperado(res);
   Object.keys(esp).forEach((k) => assert.deepEqual(x[k], esp[k], k));
-  // o ajuste manual migrado vale (Saúde máx. digitada 22, o calculado é 20)
-  assert.equal(res.av.nos['recurso.saude.max'].calculado, 20);
+  // o ajuste manual migrado vale (Saúde máx. digitada 22, o calculado é 18: Batedor final, Vitalidade 3)
+  assert.equal(res.av.nos['recurso.saude.max'].calculado, 18);
   assert.equal(x.health_max, 22);
   assert.equal(x.stamina_max, 14);
   assert.equal(x.name, 'Lira Vento-Sul');
@@ -915,7 +915,7 @@ test('selo "novo" (puro): a chave de cada destino; marcar, abrir (o selo some), 
 test('selo "novo" no Ensaio: a aba de destino ganha "novo" com contador no drawer e na página, a entrada fica destacada; abrir a aba tira o selo, sair dela tira o destaque; Desfazer tira a marca; sobrevive à troca de página (espião)', async () => {
   const ls = A.armazenamento(comPrevia());
   const ss = A.armazenamento();
-  const mc = MC + card('div', 'technique-card', 'tecnica', 'batedor-atento', 'Atento');
+  const mc = MC + card('div', 'technique-card', 'tecnica', 'batedor-bote', 'Bote');
   const j = await entra(await carrega(janela({ ls, ss, mc })));
   const aba = (id) => j.el('fd-gaveta-a-' + id);
   const selo = (t) => t.querySelector('.ke-novo');
@@ -929,7 +929,7 @@ test('selo "novo" no Ensaio: a aba de destino ganha "novo" com contador no drawe
   assert.equal(j.doc.querySelectorAll('.ke-novo').length, 0, 'nada antes de levar');
   const leva = async (t, cid) => { j.clica(j.botao(j.cardDe(t, cid))); await carrega(j); };
   await leva('tecnica', 'alquimista-alquimia-rapida');
-  await leva('tecnica', 'batedor-atento');
+  await leva('tecnica', 'batedor-bote');
   await leva('magia', 'magia-centelha');
   await leva('carta', 'limiar-alma-resiliente');
   await leva('item', 'item-corda-5m');
@@ -947,7 +947,7 @@ test('selo "novo" no Ensaio: a aba de destino ganha "novo" com contador no drawe
   assert.equal(selo(aba('nucleo')), null, 'o Núcleo estava à vista: sem selo');
   // a entrada nova destacada dentro da aba (o Núcleo também: a origem)
   const uid = j.arm().ler(id).inventario.bugigangas[0].uid;
-  assert.deepEqual(destacados().sort(), ['alquimista-alquimia-rapida', 'batedor-atento', 'limiar-alma-resiliente', 'magia-centelha', 'origem', uid].sort());
+  assert.deepEqual(destacados().sort(), ['alquimista-alquimia-rapida', 'batedor-bote', 'limiar-alma-resiliente', 'magia-centelha', 'origem', uid].sort());
   // o Desfazer do recado tira a condição (o último levar)
   j.clica(j.toast().querySelector('[data-toast-desfazer]'));
   await carrega(j);
@@ -964,10 +964,10 @@ test('selo "novo" no Ensaio: a aba de destino ganha "novo" com contador no drawe
   assert.equal(selo(aba('tecnicas')), null);
   assert.equal(aba('tecnicas').getAttribute('aria-label'), rotTec);
   assert.equal(aba('tecnicas').hasAttribute('data-ke-novos'), false);
-  assert.ok(destacados().includes('batedor-atento'));
+  assert.ok(destacados().includes('batedor-bote'));
   // sair dela: o destaque acaba
   j.clica(aba('grimorio'));
-  assert.equal(destacados().includes('batedor-atento'), false);
+  assert.equal(destacados().includes('batedor-bote'), false);
   assert.equal(selo(aba('grimorio')), null, 'o Grimório agora à vista');
   // outra página na mesma aba do navegador (o mesmo sessionStorage): a página da ficha mostra o selo das Cartas e do Bazar
   const k = await carrega(janela({ ls, ss, pagina: true }));

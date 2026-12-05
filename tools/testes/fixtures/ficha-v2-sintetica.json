@@ -248,16 +248,16 @@
   },
   "tecnicas": [
     {
-      "id": "tecnica-oportunista",
+      "id": "tecnica-ocultar-se",
       "tipo": "tecnica",
-      "nome": "Oportunista",
+      "nome": "Ocultar-se",
       "descricao": "Descrição copiada do card na v2."
     },
     {
-      "id": "tecnica-atento",
+      "id": "tecnica-bote",
       "tipo": "tecnica",
-      "nome": "Atento",
-      "descricao": "Atento (v2)."
+      "nome": "Bote",
+      "descricao": "Bote (v2)."
     },
     {
       "id": "tecnica-passo-do-vento",

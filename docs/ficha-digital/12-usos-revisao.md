@@ -2,7 +2,7 @@
 
 ARTEFATO de `tools/gerar_usos.py` (a partir de `data/usos.json`): não editar à mão. Cada linha é a leitura de um limite de uso no texto verbatim do catálogo; o trecho é a substring exata. Revisar: período e fórmula batem com o que o texto quer dizer? O que o leitor não entendeu está no fim, sem palpite.
 
-Lidos: **51** · não lidos: **0** · recursos de classe: **2**. Períodos: cena 1, combate 6, curto 6, dia 2, longo 26, rodada 4, turno 6. Fórmulas: constante 48, com Nível 0, com Mod 2.
+Lidos: **54** · não lidos: **5** · recursos de classe: **2**. Períodos: combate 5, curto 7, dia 2, longo 25, rodada 6, turno 9. Fórmulas: constante 53, com Nível 0, com Mod 1.
 
 ## beneficio
 
@@ -54,6 +54,19 @@ Lidos: **51** · não lidos: **0** · recursos de classe: **2**. Períodos: cena
 |---|---|---|---|
 | Preciosismo | Uma vez por descanso longo | longo | 1 |
 
+### marca · batedor
+
+| Nome | Trecho | Período | Máximo |
+|---|---|---|---|
+| Cicatrizes da Jornada | 1x/descanso longo | longo | 1 |
+| Cleptomaníaco | 1x/descanso longo | longo | 1 |
+
+### marca · brutalista
+
+| Nome | Trecho | Período | Máximo |
+|---|---|---|---|
+| Vício em Sangue | 1x/turno | turno | 1 |
+
 ### marca · espadachim
 
 | Nome | Trecho | Período | Máximo |
@@ -98,38 +111,39 @@ Lidos: **51** · não lidos: **0** · recursos de classe: **2**. Períodos: cena
 | Nome | Trecho | Período | Máximo |
 |---|---|---|---|
 | Constructo de Combate | 2x por descanso curto | curto | 2 |
+| Telemedicina | Uma vez por rodada | rodada | 1 |
 
 ### tecnica · batedor
 
 | Nome | Trecho | Período | Máximo |
 |---|---|---|---|
-| Olho no Lance | 1x/cena | cena | 1 |
+| Comprar Proteção | 1x/rodada | rodada | 1 |
+| Rasgar o Mapa | 2x/Turno | turno | 2 |
+| Varredura | Uma vez por turno | turno | 1 |
 
 ### tecnica · brutalista
 
 | Nome | Trecho | Período | Máximo |
 |---|---|---|---|
-| Comando Tático | 2 vezes por rodada | rodada | 2 |
-| Fortaleza de Aço | um número de vezes igual ao seu mod. de Constituição (mínimo 1) por combate | combate | Mod.CON (mínimo 1) · decisão 03 §18 |
-| Frenesi | Você pode usar Frenesi 1 vez por descanso longo no nível 2 e 2 vezes no nível 4. | longo | 1 (nível 1+), 2 (nível 4+) · decisão 03 §18 |
+| Abrir a Guarda | 1x/Turno | turno | 1 |
+| Elevar a Moral | 1x/Descanso Longo | longo | 1 |
+| Guardião | 1x/Rodada | rodada | 1 |
 | Hoje Não | Uma vez por descanso longo | longo | 1 |
-| Ignorar Dor | 1 vez por descanso longo | longo | 1 |
-| O Experiente | Uma vez por turno | turno | 1 |
 
 ### tecnica · espadachim
 
 | Nome | Trecho | Período | Máximo |
 |---|---|---|---|
-| Brecha | 1 vez por turno | turno | 1 |
-| Respiro do Espadachim | 1 vez por turno | turno | 1 |
+| Adrenalina Sanguínea | 1x/Turno | turno | 1 |
+| Brecha | 1x/turno | turno | 1 |
+| Respiro do Espadachim | 1x/descanso curto | curto | 1 |
 | Trêbado | 3x/descanso longo | longo | 3 |
 
 ### tecnica · monge
 
 | Nome | Trecho | Período | Máximo |
 |---|---|---|---|
-| Cadeia de Golpes | 2 vezes por turno | turno | 2 |
-| Dança do Monge | 1x/Rodada | rodada | 1 |
+| Golpe Sequencial | 1x/turno | turno | 1 |
 
 ### tecnica · teurgo
 
@@ -138,14 +152,6 @@ Lidos: **51** · não lidos: **0** · recursos de classe: **2**. Períodos: cena
 | Barganha Primordial | Uma vez por descanso longo | longo | 1 |
 | Patrono Primordial | Uma vez por descanso longo | longo | 1 (3× no texto) |
 | Respiração Primordial | 1x/Descanso Curto | curto | 1 |
-
-## tecnologia
-
-### tecnologia · automato
-
-| Nome | Trecho | Período | Máximo |
-|---|---|---|---|
-| Núcleo-Duplo | uma vez por descanso longo | longo | 1 |
 
 ## traco
 
@@ -168,6 +174,12 @@ Lidos: **51** · não lidos: **0** · recursos de classe: **2**. Períodos: cena
 | Persistência Humana | Usos: 1+mod. Sabedoria/descanso longo | longo | 1 + Mod.SAB |
 
 ## ultimate
+
+### ultimate · batedor
+
+| Nome | Trecho | Período | Máximo |
+|---|---|---|---|
+| Silêncio | Uma vez por rodada | rodada | 1 |
 
 ### ultimate · brutalista
 
@@ -195,9 +207,8 @@ Lidos: **51** · não lidos: **0** · recursos de classe: **2**. Períodos: cena
 
 | Nome | Trecho | Período | Máximo |
 |---|---|---|---|
-| Estudioso | 1 vez por descanso longo | longo | 1 |
 | Popular | Uma vez por descanso longo | longo | 1 |
-| Rebelde | 1 vez por descanso longo | longo | 1 |
+| Durão | 1x/descanso longo | longo | 1 |
 
 ## Não lidos
 
@@ -205,6 +216,11 @@ Citam limite de uso, mas o leitor não decide sozinho (período fora do conjunto
 
 | Id | Tipo | Trecho | Motivo |
 |---|---|---|---|
+| brutalista-comando-tatico | tecnica | Você pode usar Comando Tático no máximo 1/2/3 vezes por rodada. | cita limite de uso em forma não lida |
+| brutalista-fortaleza-de-aco | tecnica | (1x/2x)/Rodada | cita limite de uso em forma não lida |
+| brutalista-frenesi | tecnica | Você pode usar Frenesi 1/1/2 vez(es) por descanso longo. | cita limite de uso em forma não lida |
+| monge-cadeia-de-golpes | tecnica | Esse efeito pode encadear até 1/2/3 vezes por turno. | cita limite de uso em forma não lida |
+| monge-concentracao-do-mestre | tecnica | Ao receber dano, pode negar a perda de fluxo 1x/2x/Descanso Longo. | cita limite de uso em forma não lida |
 
 ## Sem contador (decisão 03 §18)
 
@@ -213,7 +229,6 @@ Citam limite de uso, mas o leitor não decide sozinho (período fora do conjunto
 | abismo-desejo-sombrio | beneficio | o Abismo terá um rework; o Limiar continua valendo |
 | artilheiro-projetil-envenenado | tecnica | não entra na lógica de recarga |
 | batedor-cobra | tecnica | não se aplica (o Batedor está em rework) |
-| batedor-conexoes-duvidosas | tecnica | não se aplica (o Batedor está em rework) |
 | limiar-coracao-imortal | carta | fora do conjunto (1x/Semana): marcado à mão |
 | limiar-premonicao-de-batalha | carta | fora do conjunto (1x/sessão): marcado à mão |
 | limiar-vidente | carta | fora do conjunto (1x/sessão): marcado à mão |
@@ -225,7 +240,7 @@ Lembrete no botão de descanso; com `item`, a ficha soma 1 à pilha desse item n
 | Id | Descanso curto | Descanso longo | Item |
 |---|---|---|---|
 | artilheiro-municao-especial | Durante um descanso curto, você pode criar 1 Munição Especial como ação de descanso curto | durante um descanso longo, você pode criar 2 munições Especiais | — |
-| automato-auto-reparador | — | Cria 1 Kit de Manutenção por descanso longo. | Kit de Manutenção |
+| automato-auto-reparador | — | Você possui um órgão-biônico que cria 1 Item:Kit de manutenção por descanso longo. | Kit de Manutenção |
 | teurgo-eterno-aprendiz | — | Você só pode aprender 1 magia por descanso longo. | — |
 
 ## Itens do Bazar (03 §19)
@@ -349,5 +364,5 @@ Com contador na ficha: **42** · só na Mesa (turno, rodada, combate, cena): **4
 
 | Id | Trechos | Motivo |
 |---|---|---|
-| batedor-recurso-instinto | 2x por rodada · 1x/perícia · 1x/rodada · 1x/Rodada | limites de GANHO do recurso (por rodada/cena), não contador de habilidade |
-| monge-recurso-fluxo | 2x por rodada · 1x por rodada · 1x por rodada | limites de GANHO do recurso (por rodada/cena), não contador de habilidade |
+| monge-recurso-fluxo | 1x por rodada · 1x por rodada · 1x por rodada · 1x por rodada | limites de GANHO do recurso (por rodada/cena), não contador de habilidade |
+| batedor-pontape | 1x/rodada | característica da classe, fora do catálogo da ficha: o limite fica marcado à mão |

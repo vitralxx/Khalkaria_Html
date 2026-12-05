@@ -1,6 +1,7 @@
 {
   "regras": {
-    "catalogo": "A cada nível, o Limiar revela cartas baseadas nos seus atributos. Abaixo, o catálogo completo de todas as cartas disponíveis. Bônus de máximo com dado (ex.: \"+2d6+8 Stamina máxima\") são rolados uma vez, ao receber a carta, e o valor fica anotado."
+    "catalogo": "A cada nível, o Limiar revela cartas baseadas nos seus atributos. Abaixo, o catálogo completo de todas as cartas disponíveis. Bônus de máximo com dado (ex.: \"+2d6+8 Stamina máxima\") são rolados uma vez, ao receber a carta, e o valor fica anotado.",
+    "acima20": "<strong>Atributos acima de 20:</strong> para levar um atributo acima de 20, você precisa de 2 pontos de atributo para aumentar 1 ponto. Ex.: subir de 20 para 21 custa 2 pontos. Vale para os pontos de nível, a 6ª carta e qualquer outra fonte de pontos de atributo."
   },
   "catalogo": [
     {
@@ -27,17 +28,6 @@
           ],
           "icon": "🌍",
           "effect": "+3m de movimento permanente. Adicionalmente, Acelerar ganha +1,5 m."
-        },
-        {
-          "id": "limiar-treinamento-focado",
-          "nome": "Treinamento Focado",
-          "ordem": [
-            "icon",
-            "name",
-            "effect"
-          ],
-          "icon": "🌍",
-          "effect": "Escolha 2 perícias. Aumente 1 nível de treinamento nelas. (Essa carta sempre está no pool universal)"
         },
         {
           "id": "limiar-reservas-profundas",
@@ -93,6 +83,17 @@
           ],
           "icon": "🌍",
           "effect": "Aumente 2 níveis de treinamento em Iniciativa"
+        },
+        {
+          "id": "limiar-treinamento-focado",
+          "nome": "Treinamento Focado",
+          "ordem": [
+            "icon",
+            "name",
+            "effect"
+          ],
+          "icon": "🌍",
+          "effect": "Escolha 2 perícias. Aumente 1 nível de treinamento nelas. (Essa carta sempre está no pool universal)"
         }
       ]
     },
@@ -310,7 +311,7 @@
           ],
           "icon": "🎯",
           "req": "DES 16+",
-          "effect": "Seu movimento aumenta em +3 m. Você não provoca ataques de oportunidade. Adicionalmente, saltar custa 1 ação"
+          "effect": "Seu movimento aumenta em +3 m. Você não provoca ataques de oportunidade. Adicionalmente, saltar custa 1 ação."
         },
         {
           "id": "limiar-paciencia",
@@ -593,7 +594,7 @@
           ],
           "icon": "📚",
           "req": "INT 16+",
-          "effect": "Ao rolar qualquer perícia, você pode pagar 5 de Stamina para aumentar 1 nível de treinamento nela. (Acumulativo)"
+          "effect": "Ao rolar qualquer perícia, você pode pagar 5 de Stamina para aumentar 1 nível de treinamento nela. (Acumulativo, até Lendário)"
         },
         {
           "id": "limiar-olhos-analiticos",
@@ -619,7 +620,7 @@
           ],
           "icon": "📚",
           "req": "INT 16+",
-          "effect": "Aumente 2 níveis de treinamento em Conhecimento. Adicionalmente, Você pode fazer testes de Conhecimento sobre qualquer tópico"
+          "effect": "Aumente 2 níveis de treinamento em Conhecimento. Adicionalmente, Você pode fazer testes de Conhecimento sobre qualquer tópico."
         },
         {
           "id": "limiar-comandante-de-guerra",
@@ -632,7 +633,7 @@
           ],
           "icon": "📚",
           "req": "INT 16+",
-          "effect": "Aumente 2 níveis de treinamento em Motivar. Você pode usar a perícia motivar no lugar de Convencer. Adicionalmente, 1x/rodada (1 ação): Um aliado em 9m ataca imediatamente como reação com +2 em Atacar."
+          "effect": "Aumente 2 níveis de treinamento em Motivar. Você pode usar a perícia motivar no lugar de Convencimento. Adicionalmente, 1x/rodada (1 ação): Um aliado em 9m ataca imediatamente como reação com +2 em Atacar."
         },
         {
           "id": "limiar-contra-magica-instintiva",
@@ -780,7 +781,7 @@
           ],
           "icon": "🔮",
           "req": "SAB 16+",
-          "effect": "Aumente 2 níveis de treinamento em Intuição. Você pode sentir emoções ocultas e detectar se alguém esta mentindo automaticamente. Adicionalmente, você pode realizar testes de Intuição para qualquer interação"
+          "effect": "Aumente 2 níveis de treinamento em Intuição. Você pode sentir emoções ocultas e detectar se alguém esta mentindo automaticamente. Adicionalmente, você pode realizar testes de Intuição para qualquer interação."
         },
         {
           "id": "limiar-rastreador-sobrenatural",
@@ -1169,17 +1170,6 @@
           "req": "INT 22+"
         },
         {
-          "id": "limiar-mestre-teurgo-supremo",
-          "nome": "Mestre Teurgo Supremo",
-          "ordem": [
-            "icon",
-            "req",
-            "name"
-          ],
-          "icon": "⭐",
-          "req": "INT 22+, SAB 18+, DES 16+"
-        },
-        {
           "id": "limiar-grande-eter",
           "nome": "Grande Éter",
           "ordem": [
@@ -1257,6 +1247,28 @@
           "req": "SAB 18+, CON 14+"
         },
         {
+          "id": "limiar-mestre-teurgo-supremo",
+          "nome": "Mestre Teurgo Supremo",
+          "ordem": [
+            "icon",
+            "req",
+            "name"
+          ],
+          "icon": "⭐",
+          "req": "INT 22+, SAB 18+, DES 16+"
+        },
+        {
+          "id": "limiar-tanque-absoluto",
+          "nome": "Tanque Absoluto",
+          "ordem": [
+            "icon",
+            "req",
+            "name"
+          ],
+          "icon": "⭐",
+          "req": "FOR 16+, CON 16+, SAB 16+"
+        },
+        {
           "id": "limiar-deus-da-guerra",
           "nome": "Deus da Guerra",
           "ordem": [
@@ -1277,17 +1289,6 @@
           ],
           "icon": "⭐",
           "req": "INT 20+, SAB 20+, DES 16+"
-        },
-        {
-          "id": "limiar-tanque-absoluto",
-          "nome": "Tanque Absoluto",
-          "ordem": [
-            "icon",
-            "req",
-            "name"
-          ],
-          "icon": "⭐",
-          "req": "FOR 16+, CON 16+, SAB 16+"
         },
         {
           "id": "limiar-artista-marcial-supremo",
@@ -1770,17 +1771,6 @@
         "desc": "Você enxerga perfeitamente no escuro até 18m."
       },
       {
-        "id": "abismo-pele-morta",
-        "nome": "Pele Morta",
-        "cardAttrs": "",
-        "tituloAttrs": "style=\"color: #4ade80;\"",
-        "custo": "2 Dor",
-        "tipo": "spend",
-        "iconAttrs": "",
-        "iconeSvg": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z\"/></svg>",
-        "desc": "Você não sangra e é incombustível. Imune a <em>Sangramento</em> e <em>Em Chamas</em>."
-      },
-      {
         "id": "abismo-olhar-do-vazio",
         "nome": "Olhar do Vazio",
         "cardAttrs": "",
@@ -1790,6 +1780,17 @@
         "iconAttrs": "",
         "iconeSvg": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg>",
         "desc": "Força uma criatura que te veja a contemplar o vazio, Vontade contra seu CD ou fica <em>Paralisada</em> por 1 rodada. (1x/Descanso Longo)"
+      },
+      {
+        "id": "abismo-pele-morta",
+        "nome": "Pele Morta",
+        "cardAttrs": "",
+        "tituloAttrs": "style=\"color: #4ade80;\"",
+        "custo": "2 Dor",
+        "tipo": "spend",
+        "iconAttrs": "",
+        "iconeSvg": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z\"/></svg>",
+        "desc": "Você não sangra e é incombustível. Imune a <em>Sangramento</em> e <em>Em Chamas</em>."
       },
       {
         "id": "abismo-bencao-de-poder",
@@ -1858,6 +1859,17 @@
         "desc": "Ao tocar uma criatura morta, você pode absorver um fragmento de conhecimento: ganhe 1 nível de Treinamento temporário em 1 perícia que ela tinha por 24h."
       },
       {
+        "id": "abismo-guardiao-da-morte",
+        "nome": "Guardião da Morte",
+        "cardAttrs": "",
+        "tituloAttrs": "style=\"color: #4ade80;\"",
+        "custo": "3 Dor",
+        "tipo": "spend",
+        "iconAttrs": "",
+        "iconeSvg": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z\"/></svg>",
+        "desc": "Quando um aliado em 9m seria reduzido a 0 Saúde, você pode usar sua reação para transferir o dano para você. 1x/descanso longo."
+      },
+      {
         "id": "abismo-translocacao",
         "nome": "Translocação",
         "cardAttrs": "",
@@ -1889,17 +1901,6 @@
         "iconAttrs": "",
         "iconeSvg": "<svg viewBox=\"0 0 24 24\"><path d=\"M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z\"/></svg>",
         "desc": "Você recupera 2d6 Saúde ao comer carne de criaturas que acabou de matar e consegue ver memórias da vida desta criatura."
-      },
-      {
-        "id": "abismo-guardiao-da-morte",
-        "nome": "Guardião da Morte",
-        "cardAttrs": "",
-        "tituloAttrs": "style=\"color: #4ade80;\"",
-        "custo": "3 Dor",
-        "tipo": "spend",
-        "iconAttrs": "",
-        "iconeSvg": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z\"/></svg>",
-        "desc": "Quando um aliado em 9m seria reduzido a 0 Saúde, você pode usar sua reação para transferir o dano para você. 1x/descanso longo."
       },
       {
         "id": "abismo-devorador-de-magos",

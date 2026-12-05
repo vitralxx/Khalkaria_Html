@@ -10,7 +10,7 @@
   "automato-auto-reparador": {
    "decisao": "03 §18",
    "item": "Kit de Manutenção",
-   "longo": "Cria 1 Kit de Manutenção por descanso longo.",
+   "longo": "Você possui um órgão-biônico que cria 1 Item:Kit de manutenção por descanso longo.",
    "tipo": "tecnologia"
   },
   "teurgo-eterno-aprendiz": {
@@ -21,38 +21,36 @@
  },
  "contagem": {
   "aoDescansar": 3,
-  "decididos": 7,
+  "decididos": 6,
   "foraDoCatalogo": 2,
-  "lidos": 51,
-  "naoParseados": 0,
+  "lidos": 54,
+  "naoParseados": 5,
   "porFormula": {
-   "comMod": 2,
+   "comMod": 1,
    "comNivel": 0,
-   "constante": 48,
-   "porNivel": 1
+   "constante": 53,
+   "porNivel": 0
   },
   "porPeriodo": {
-   "cena": 1,
-   "combate": 6,
-   "curto": 6,
+   "combate": 5,
+   "curto": 7,
    "dia": 2,
-   "longo": 26,
-   "rodada": 4,
-   "turno": 6
+   "longo": 25,
+   "rodada": 6,
+   "turno": 9
   },
   "porTipo": {
    "beneficio": 3,
    "carta": 8,
    "corrupcao": 2,
    "magia": 1,
-   "marca": 4,
+   "marca": 7,
    "origem": 3,
    "subespecie": 2,
-   "tecnica": 16,
-   "tecnologia": 1,
+   "tecnica": 17,
    "traco": 3,
-   "ultimate": 5,
-   "variante": 3
+   "ultimate": 6,
+   "variante": 2
   }
  },
  "decididos": [
@@ -71,12 +69,6 @@
   {
    "decisao": "03 §18",
    "id": "batedor-cobra",
-   "motivo": "não se aplica (o Batedor está em rework)",
-   "tipo": "tecnica"
-  },
-  {
-   "decisao": "03 §18",
-   "id": "batedor-conexoes-duvidosas",
    "motivo": "não se aplica (o Batedor está em rework)",
    "tipo": "tecnica"
   },
@@ -101,28 +93,26 @@
  ],
  "foraDoCatalogo": [
   {
-   "classe": "batedor",
-   "id": "batedor-recurso-instinto",
-   "motivo": "limites de GANHO do recurso (por rodada/cena), não contador de habilidade",
-   "tipo": "recurso-de-classe",
-   "trecho": "2x por rodada",
-   "trechos": [
-    "2x por rodada",
-    "1x/perícia",
-    "1x/rodada",
-    "1x/Rodada"
-   ]
-  },
-  {
    "classe": "monge",
    "id": "monge-recurso-fluxo",
    "motivo": "limites de GANHO do recurso (por rodada/cena), não contador de habilidade",
    "tipo": "recurso-de-classe",
-   "trecho": "2x por rodada",
+   "trecho": "1x por rodada",
    "trechos": [
-    "2x por rodada",
+    "1x por rodada",
+    "1x por rodada",
     "1x por rodada",
     "1x por rodada"
+   ]
+  },
+  {
+   "classe": "batedor",
+   "id": "batedor-pontape",
+   "motivo": "característica da classe, fora do catálogo da ficha: o limite fica marcado à mão",
+   "tipo": "caracteristica-de-classe",
+   "trecho": "1x/rodada",
+   "trechos": [
+    "1x/rodada"
    ]
   }
  ],
@@ -1691,7 +1681,38 @@
    }
   }
  },
- "naoParseados": [],
+ "naoParseados": [
+  {
+   "id": "brutalista-comando-tatico",
+   "motivo": "cita limite de uso em forma não lida",
+   "tipo": "tecnica",
+   "trecho": "Você pode usar Comando Tático no máximo 1/2/3 vezes por rodada."
+  },
+  {
+   "id": "brutalista-fortaleza-de-aco",
+   "motivo": "cita limite de uso em forma não lida",
+   "tipo": "tecnica",
+   "trecho": "(1x/2x)/Rodada"
+  },
+  {
+   "id": "brutalista-frenesi",
+   "motivo": "cita limite de uso em forma não lida",
+   "tipo": "tecnica",
+   "trecho": "Você pode usar Frenesi 1/1/2 vez(es) por descanso longo."
+  },
+  {
+   "id": "monge-cadeia-de-golpes",
+   "motivo": "cita limite de uso em forma não lida",
+   "tipo": "tecnica",
+   "trecho": "Esse efeito pode encadear até 1/2/3 vezes por turno."
+  },
+  {
+   "id": "monge-concentracao-do-mestre",
+   "motivo": "cita limite de uso em forma não lida",
+   "tipo": "tecnica",
+   "trecho": "Ao receber dano, pode negar a perda de fluxo 1x/2x/Descanso Longo."
+  }
+ ],
  "porId": {
   "abismo-guardiao-da-morte": {
    "max": {
@@ -1758,6 +1779,19 @@
    "tipo": "marca",
    "trecho": "Uma vez por descanso longo"
   },
+  "alquimista-telemedicina": {
+   "max": {
+    "termos": [
+     {
+      "const": 1
+     }
+    ],
+    "texto": "Uma"
+   },
+   "periodo": "rodada",
+   "tipo": "tecnica",
+   "trecho": "Uma vez por rodada"
+  },
   "anao-resiliencia-ana": {
    "max": {
     "termos": [
@@ -1771,20 +1805,7 @@
    "tipo": "traco",
    "trecho": "Uma vez por descanso longo"
   },
-  "automato-nucleo-duplo": {
-   "max": {
-    "termos": [
-     {
-      "const": 1
-     }
-    ],
-    "texto": "uma"
-   },
-   "periodo": "longo",
-   "tipo": "tecnologia",
-   "trecho": "uma vez por descanso longo"
-  },
-  "batedor-olho-no-lance": {
+  "batedor-cicatrizes-da-jornada": {
    "max": {
     "termos": [
      {
@@ -1793,9 +1814,74 @@
     ],
     "texto": "1"
    },
-   "periodo": "cena",
+   "periodo": "longo",
+   "tipo": "marca",
+   "trecho": "1x/descanso longo"
+  },
+  "batedor-cleptomaniaco": {
+   "max": {
+    "termos": [
+     {
+      "const": 1
+     }
+    ],
+    "texto": "1"
+   },
+   "periodo": "longo",
+   "tipo": "marca",
+   "trecho": "1x/descanso longo"
+  },
+  "batedor-comprar-protecao": {
+   "max": {
+    "termos": [
+     {
+      "const": 1
+     }
+    ],
+    "texto": "1"
+   },
+   "periodo": "rodada",
    "tipo": "tecnica",
-   "trecho": "1x/cena"
+   "trecho": "1x/rodada"
+  },
+  "batedor-rasgar-o-mapa": {
+   "max": {
+    "termos": [
+     {
+      "const": 2
+     }
+    ],
+    "texto": "2"
+   },
+   "periodo": "turno",
+   "tipo": "tecnica",
+   "trecho": "2x/Turno"
+  },
+  "batedor-silencio": {
+   "max": {
+    "termos": [
+     {
+      "const": 1
+     }
+    ],
+    "texto": "Uma"
+   },
+   "periodo": "rodada",
+   "tipo": "ultimate",
+   "trecho": "Uma vez por rodada"
+  },
+  "batedor-varredura": {
+   "max": {
+    "termos": [
+     {
+      "const": 1
+     }
+    ],
+    "texto": "Uma"
+   },
+   "periodo": "turno",
+   "tipo": "tecnica",
+   "trecho": "Uma vez por turno"
   },
   "brutalista-a-ultima-parede": {
    "max": {
@@ -1810,47 +1896,44 @@
    "tipo": "ultimate",
    "trecho": "Uma vez por combate"
   },
-  "brutalista-comando-tatico": {
+  "brutalista-abrir-a-guarda": {
    "max": {
     "termos": [
      {
-      "const": 2
+      "const": 1
      }
     ],
-    "texto": "2"
+    "texto": "1"
    },
-   "periodo": "rodada",
+   "periodo": "turno",
    "tipo": "tecnica",
-   "trecho": "2 vezes por rodada"
+   "trecho": "1x/Turno"
   },
-  "brutalista-fortaleza-de-aco": {
-   "decisao": "03 §18",
+  "brutalista-elevar-a-moral": {
    "max": {
-    "minimo": 1,
     "termos": [
      {
-      "fator": 1,
-      "mod": "CON"
+      "const": 1
      }
     ],
-    "texto": "mod. de Constituição (mínimo 1)"
-   },
-   "periodo": "combate",
-   "tipo": "tecnica",
-   "trecho": "um número de vezes igual ao seu mod. de Constituição (mínimo 1) por combate"
-  },
-  "brutalista-frenesi": {
-   "decisao": "03 §18",
-   "max": {
-    "porNivel": {
-     "1": 1,
-     "4": 2
-    },
-    "texto": "1; 2 no nível 4"
+    "texto": "1"
    },
    "periodo": "longo",
    "tipo": "tecnica",
-   "trecho": "Você pode usar Frenesi 1 vez por descanso longo no nível 2 e 2 vezes no nível 4."
+   "trecho": "1x/Descanso Longo"
+  },
+  "brutalista-guardiao": {
+   "max": {
+    "termos": [
+     {
+      "const": 1
+     }
+    ],
+    "texto": "1"
+   },
+   "periodo": "rodada",
+   "tipo": "tecnica",
+   "trecho": "1x/Rodada"
   },
   "brutalista-hoje-nao": {
    "max": {
@@ -1865,7 +1948,7 @@
    "tipo": "tecnica",
    "trecho": "Uma vez por descanso longo"
   },
-  "brutalista-ignorar-dor": {
+  "brutalista-vicio-em-sangue": {
    "max": {
     "termos": [
      {
@@ -1874,22 +1957,9 @@
     ],
     "texto": "1"
    },
-   "periodo": "longo",
-   "tipo": "tecnica",
-   "trecho": "1 vez por descanso longo"
-  },
-  "brutalista-o-experiente": {
-   "max": {
-    "termos": [
-     {
-      "const": 1
-     }
-    ],
-    "texto": "Uma"
-   },
    "periodo": "turno",
-   "tipo": "tecnica",
-   "trecho": "Uma vez por turno"
+   "tipo": "marca",
+   "trecho": "1x/turno"
   },
   "corrompido-morto": {
    "max": {
@@ -1930,6 +2000,19 @@
    "tipo": "traco",
    "trecho": "1x/Descanso Curto"
   },
+  "espadachim-adrenalina-sanguinea": {
+   "max": {
+    "termos": [
+     {
+      "const": 1
+     }
+    ],
+    "texto": "1"
+   },
+   "periodo": "turno",
+   "tipo": "tecnica",
+   "trecho": "1x/Turno"
+  },
   "espadachim-brecha": {
    "max": {
     "termos": [
@@ -1941,7 +2024,7 @@
    },
    "periodo": "turno",
    "tipo": "tecnica",
-   "trecho": "1 vez por turno"
+   "trecho": "1x/turno"
   },
   "espadachim-cicatrizes": {
    "max": {
@@ -1991,9 +2074,9 @@
     ],
     "texto": "1"
    },
-   "periodo": "turno",
+   "periodo": "curto",
    "tipo": "tecnica",
-   "trecho": "1 vez por turno"
+   "trecho": "1x/descanso curto"
   },
   "espadachim-sentenca-final": {
    "max": {
@@ -2020,19 +2103,6 @@
    "periodo": "longo",
    "tipo": "tecnica",
    "trecho": "3x/descanso longo"
-  },
-  "humano-estudioso": {
-   "max": {
-    "termos": [
-     {
-      "const": 1
-     }
-    ],
-    "texto": "1"
-   },
-   "periodo": "longo",
-   "tipo": "variante",
-   "trecho": "1 vez por descanso longo"
   },
   "humano-persistencia-humana": {
    "max": {
@@ -2075,7 +2145,7 @@
    },
    "periodo": "longo",
    "tipo": "variante",
-   "trecho": "1 vez por descanso longo"
+   "trecho": "1x/descanso longo"
   },
   "inseto-barata": {
    "max": {
@@ -2221,20 +2291,7 @@
    "tipo": "magia",
    "trecho": "uma vez por combate"
   },
-  "monge-cadeia-de-golpes": {
-   "max": {
-    "termos": [
-     {
-      "const": 2
-     }
-    ],
-    "texto": "2"
-   },
-   "periodo": "turno",
-   "tipo": "tecnica",
-   "trecho": "2 vezes por turno"
-  },
-  "monge-danca-do-monge": {
+  "monge-golpe-sequencial": {
    "max": {
     "termos": [
      {
@@ -2243,9 +2300,9 @@
     ],
     "texto": "1"
    },
-   "periodo": "rodada",
+   "periodo": "turno",
    "tipo": "tecnica",
-   "trecho": "1x/Rodada"
+   "trecho": "1x/turno"
   },
   "monge-insurgencia": {
    "max": {

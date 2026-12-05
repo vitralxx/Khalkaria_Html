@@ -3284,6 +3284,42 @@
     ],
     "conhecimento": [
       {
+        "id": "magia-dadiva-de-kha",
+        "nome": "Dádiva de Kha",
+        "escola": "conhecimento",
+        "nivel": 5,
+        "custoBase": 8,
+        "stats": [
+          {
+            "caracteristica": "Ação",
+            "valor": "3 Ações",
+            "mod": false
+          },
+          {
+            "caracteristica": "Alcance",
+            "valor": "Pessoal",
+            "mod": false
+          },
+          {
+            "caracteristica": "Intensidade",
+            "valor": "Apenas Transbordante",
+            "mod": false
+          },
+          {
+            "caracteristica": "Efeito",
+            "valor": "Você assume que seu personagem conhece uma informação que ele não deveria saber. Escolha uma informação que você(jogador) sabe, seu personagem, agora, também sabe dela.",
+            "mod": false
+          },
+          {
+            "caracteristica": "Trade-Off",
+            "valor": "Falha no teste de Vontade (Transbordante): você perde grande parte da sua memória, recuperando-a gradualmente ao longo do tempo.",
+            "mod": false
+          }
+        ],
+        "descricao": "Você derrama todo o seu potencial arcano em uma súplica profana ao deus primordial Kha. Aquele que teceu o universo com as próprias mãos e cujos olhos enxergam além do véu do tempo. Por um instante terrível e sagrado, sua alma toca a mente de Kha e você <em>sente o que não deveria ser sentido</em>: uma verdade arrancada do tecido da realidade, um conhecimento que não pertence a você, que jamais pertenceria a nenhum ser mortal. Isso não é visão. Não é profecia. É uma violação. Essa magia só pode ser canalizada na <strong>Intensidade:</strong> <em>Transbordante;</em> caso você falhe no teste de vontade da canalização você perde grande parte de sua memória, recuperando-as ao longo de uma semana.",
+        "tradeoff": true
+      },
+      {
         "id": "magia-necropsia-primordial",
         "nome": "Necropsia Primordial",
         "escola": "conhecimento",
@@ -3450,42 +3486,6 @@
           }
         ],
         "descricao": "Você não invade. Você substitui. Num ato de violência mística sem precedente, sua consciência abandona seu próprio corpo e se instala na carne de outro ser, empurrando a alma original para um plano atemporal suspenso, onde ela não age, não sente, não envelhece. Apenas espera.",
-        "tradeoff": true
-      },
-      {
-        "id": "magia-dadiva-de-kha",
-        "nome": "Dádiva de Kha",
-        "escola": "conhecimento",
-        "nivel": 5,
-        "custoBase": 8,
-        "stats": [
-          {
-            "caracteristica": "Ação",
-            "valor": "3 Ações",
-            "mod": false
-          },
-          {
-            "caracteristica": "Alcance",
-            "valor": "Pessoal",
-            "mod": false
-          },
-          {
-            "caracteristica": "Intensidade",
-            "valor": "Apenas Transbordante",
-            "mod": false
-          },
-          {
-            "caracteristica": "Efeito",
-            "valor": "Você assume que seu personagem conhece uma informação que ele não deveria saber. Escolha uma informação que você(jogador) sabe, seu personagem, agora, também sabe dela.",
-            "mod": false
-          },
-          {
-            "caracteristica": "Trade-Off",
-            "valor": "Falha no teste de Vontade (Transbordante): você perde grande parte da sua memória, recuperando-a gradualmente ao longo do tempo.",
-            "mod": false
-          }
-        ],
-        "descricao": "Você derrama todo o seu potencial arcano em uma súplica profana ao deus primordial Kha. Aquele que teceu o universo com as próprias mãos e cujos olhos enxergam além do véu do tempo. Por um instante terrível e sagrado, sua alma toca a mente de Kha e você <em>sente o que não deveria ser sentido</em>: uma verdade arrancada do tecido da realidade, um conhecimento que não pertence a você, que jamais pertenceria a nenhum ser mortal. Isso não é visão. Não é profecia. É uma violação. Essa magia só pode ser canalizada na <strong>Intensidade:</strong> <em>Transbordante;</em> caso você falhe no teste de vontade da canalização você perde grande parte de sua memória, recuperando-as ao longo de uma semana.",
         "tradeoff": true
       }
     ]

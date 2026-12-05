@@ -7736,6 +7736,81 @@
    "modulacoes": null
   },
   {
+   "id": "magia-dadiva-de-kha",
+   "tipo": "magia",
+   "nome": "Dádiva de Kha",
+   "icone": null,
+   "resumo": "Você derrama todo o seu potencial arcano em uma súplica profana ao deus primordial Kha. Aquele que teceu o universo com as próprias mãos e cujos olhos enxergam além do véu do tempo. Por um instante terrível e sagrado, sua alma toca a mente de Kha e você sente o que não deveria ser sentido: uma verdade arrancada do tecido da realidade, um conhecimento que não pertence a você, que jamais pertenceria a nenhum ser mortal. Isso não é visão. Não é profecia. É uma violação. Essa magia só pode ser canalizada na Intensidade: Transbordante; caso você falhe no teste de vontade da canalização você perde grande parte de sua memória, recuperando-as ao longo de uma semana.",
+   "nivel": 5,
+   "escola": "conhecimento",
+   "custoBase": 8,
+   "tradeoff": true,
+   "acoes": {
+    "texto": "3 Ações",
+    "formato": "acoes",
+    "n": 3
+   },
+   "intensidadesPermitidas": [
+    "transbordante"
+   ],
+   "intensidadeTexto": "Apenas Transbordante",
+   "sustentada": false,
+   "sustentacao": null,
+   "stats": [
+    {
+     "caracteristica": "Ação",
+     "chave": "acao",
+     "rotulo": "Ação",
+     "valor": "3 Ações",
+     "mod": false,
+     "formato": "sem-barras",
+     "leitura": "sem-barras",
+     "porIntensidade": null
+    },
+    {
+     "caracteristica": "Alcance",
+     "chave": "alcance",
+     "rotulo": "Alcance",
+     "valor": "Pessoal",
+     "mod": false,
+     "formato": "sem-barras",
+     "leitura": "sem-barras",
+     "porIntensidade": null
+    },
+    {
+     "caracteristica": "Intensidade",
+     "chave": "intensidade",
+     "rotulo": "Intensidade",
+     "valor": "Apenas Transbordante",
+     "mod": false,
+     "formato": "sem-barras",
+     "leitura": "sem-barras",
+     "porIntensidade": null
+    },
+    {
+     "caracteristica": "Efeito",
+     "chave": "efeito",
+     "rotulo": "Efeito",
+     "valor": "Você assume que seu personagem conhece uma informação que ele não deveria saber. Escolha uma informação que você(jogador) sabe, seu personagem, agora, também sabe dela.",
+     "mod": false,
+     "formato": "sem-barras",
+     "leitura": "sem-barras",
+     "porIntensidade": null
+    },
+    {
+     "caracteristica": "Trade-Off",
+     "chave": "tradeoff",
+     "rotulo": "Trade-Off",
+     "valor": "Falha no teste de Vontade (Transbordante): você perde grande parte da sua memória, recuperando-a gradualmente ao longo do tempo.",
+     "mod": false,
+     "formato": "sem-barras",
+     "leitura": "sem-barras",
+     "porIntensidade": null
+    }
+   ],
+   "modulacoes": null
+  },
+  {
    "id": "magia-necropsia-primordial",
    "tipo": "magia",
    "nome": "Necropsia Primordial",
@@ -8077,81 +8152,6 @@
      "chave": "tradeoff",
      "rotulo": "Trade-Off",
      "valor": "A magia não pode ser encerrada antecipadamente por nenhum meio — nem pelo conjurador, nem por Dissipar Magia, nem por Contramedida. As 3 rodadas correm até o fim. Se o corpo possuído morrer durante esse período, sua consciência se dissolve junto com ele: seu corpo original cai inerte imediatamente, tornando-se <strong>sem vida</strong>. Não morto, sem vida. Ressurreição normal não funciona.",
-     "mod": false,
-     "formato": "sem-barras",
-     "leitura": "sem-barras",
-     "porIntensidade": null
-    }
-   ],
-   "modulacoes": null
-  },
-  {
-   "id": "magia-dadiva-de-kha",
-   "tipo": "magia",
-   "nome": "Dádiva de Kha",
-   "icone": null,
-   "resumo": "Você derrama todo o seu potencial arcano em uma súplica profana ao deus primordial Kha. Aquele que teceu o universo com as próprias mãos e cujos olhos enxergam além do véu do tempo. Por um instante terrível e sagrado, sua alma toca a mente de Kha e você sente o que não deveria ser sentido: uma verdade arrancada do tecido da realidade, um conhecimento que não pertence a você, que jamais pertenceria a nenhum ser mortal. Isso não é visão. Não é profecia. É uma violação. Essa magia só pode ser canalizada na Intensidade: Transbordante; caso você falhe no teste de vontade da canalização você perde grande parte de sua memória, recuperando-as ao longo de uma semana.",
-   "nivel": 5,
-   "escola": "conhecimento",
-   "custoBase": 8,
-   "tradeoff": true,
-   "acoes": {
-    "texto": "3 Ações",
-    "formato": "acoes",
-    "n": 3
-   },
-   "intensidadesPermitidas": [
-    "transbordante"
-   ],
-   "intensidadeTexto": "Apenas Transbordante",
-   "sustentada": false,
-   "sustentacao": null,
-   "stats": [
-    {
-     "caracteristica": "Ação",
-     "chave": "acao",
-     "rotulo": "Ação",
-     "valor": "3 Ações",
-     "mod": false,
-     "formato": "sem-barras",
-     "leitura": "sem-barras",
-     "porIntensidade": null
-    },
-    {
-     "caracteristica": "Alcance",
-     "chave": "alcance",
-     "rotulo": "Alcance",
-     "valor": "Pessoal",
-     "mod": false,
-     "formato": "sem-barras",
-     "leitura": "sem-barras",
-     "porIntensidade": null
-    },
-    {
-     "caracteristica": "Intensidade",
-     "chave": "intensidade",
-     "rotulo": "Intensidade",
-     "valor": "Apenas Transbordante",
-     "mod": false,
-     "formato": "sem-barras",
-     "leitura": "sem-barras",
-     "porIntensidade": null
-    },
-    {
-     "caracteristica": "Efeito",
-     "chave": "efeito",
-     "rotulo": "Efeito",
-     "valor": "Você assume que seu personagem conhece uma informação que ele não deveria saber. Escolha uma informação que você(jogador) sabe, seu personagem, agora, também sabe dela.",
-     "mod": false,
-     "formato": "sem-barras",
-     "leitura": "sem-barras",
-     "porIntensidade": null
-    },
-    {
-     "caracteristica": "Trade-Off",
-     "chave": "tradeoff",
-     "rotulo": "Trade-Off",
-     "valor": "Falha no teste de Vontade (Transbordante): você perde grande parte da sua memória, recuperando-a gradualmente ao longo do tempo.",
      "mod": false,
      "formato": "sem-barras",
      "leitura": "sem-barras",

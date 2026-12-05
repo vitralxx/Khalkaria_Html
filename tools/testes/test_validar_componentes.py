@@ -192,10 +192,11 @@ class TestRepoReal(Base):
         self.assertIn('pages/classes/monge.html: .companion-card caiu', out)
 
     def test_d100_vira_lista(self):
-        self.quebra('batedor', '<table class="d100-table">', '<table>')
+        # o Batedor final (Notion, 2026-11) não tem mais tabela d100; o Teurgo tem
+        self.quebra('teurgo', '<table class="d100-table">', '<table>')
         f, out = self.roda()
         self.assertEqual(f, ['componentes'])
-        self.assertIn('pages/classes/batedor.html: .d100-table caiu', out)
+        self.assertIn('pages/classes/teurgo.html: .d100-table caiu', out)
 
     def test_sub_habilidade_some(self):
         self.quebra('teurgo', 'class="sub-ability"', 'class="y"')

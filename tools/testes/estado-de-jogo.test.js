@@ -177,18 +177,28 @@ test('faixa Em jogo: recursos, condições com origem, + Condição sem as deriv
   assert.ok(ids(ed.jogo.rec).every((i) => ids(sem).indexOf(i) < 0), 'ids da faixa são novos');
 });
 
-test('usos por decisão do Pedro (03 §18): Frenesi por nível e Fortaleza de Aço com mínimo 1', () => {
+test('usos com máximo por nível e com Mod. e mínimo 1 (as formas das decisões do 03 §18); Frenesi e Fortaleza de Aço voltaram ao Pedro', () => {
+  // o Notion reescreveu os dois ("1/1/2 vez(es) por descanso longo" e "(1x/2x)/Rodada", a escala
+  // por campo): as decisões antigas saíram e eles voltaram a "não lidos", pendentes do Pedro
+  ['brutalista-frenesi', 'brutalista-fortaleza-de-aco'].forEach((id) => {
+    assert.equal(USOS.porId[id], undefined, id);
+    assert.ok(USOS.naoParseados.some((x) => x.id === id), id + ' em naoParseados');
+  });
+  // as duas formas do máximo, como o gerar_usos.py gravava as decisões (Frenesi e Fortaleza de Aço de antes)
   const f = ficha();
-  const fr = USOS.porId['brutalista-frenesi'];
+  const fr = { periodo: 'longo', tipo: 'tecnica', max: { texto: '1; 2 no nível 4', porNivel: { 1: 1, 4: 2 } } };
   f.meta.nivel = 2;
   assert.equal(ED.maxUsos(fr, f, {}).valor, 1);
   f.meta.nivel = 4;
   assert.equal(ED.maxUsos(fr, f, {}).valor, 2);
-  const fo = USOS.porId['brutalista-fortaleza-de-aco'];
-  assert.equal(fo.periodo, 'combate', 'por combate: a Mesa conta');
+  const fo = { periodo: 'combate', tipo: 'tecnica', max: { texto: 'mod. de Constituição (mínimo 1)', termos: [{ mod: 'CON', fator: 1 }], minimo: 1 } };
   const m = ED.maxUsos(fo, f, { 'atributo.CON.mod': { valor: -1 } });
   assert.deepEqual([m.valor, m.minimo], [1, 1]);
   assert.equal(ED.maxUsos(fo, f, { 'atributo.CON.mod': { valor: 3 } }).valor, 3);
+  // e o Mod. num uso lido do texto: Persistência Humana, 1 + Mod. de Sabedoria por descanso longo
+  const ph = USOS.porId['humano-persistencia-humana'];
+  assert.equal(ph.periodo, 'longo');
+  assert.equal(ED.maxUsos(ph, f, { 'atributo.SAB.mod': { valor: 2 } }).valor, 3);
 });
 
 test('no descanso: lembretes do texto e o Kit de Manutenção soma na pilha (Auto-Reparador)', () => {
@@ -201,7 +211,7 @@ test('no descanso: lembretes do texto e o Kit de Manutenção soma na pilha (Aut
   assert.equal(c.ok, false);
   assert.match(c.erro, /Munição Especial: Durante um descanso curto, você pode criar 1 Munição Especial como ação de descanso curto/);
   const l0 = ED.acao(f, 'descanso.longo', 'completo', op);
-  assert.match(l0.erro || l0.aviso, /Auto-Reparador: Cria 1 Kit de Manutenção por descanso longo \(adicione pelo Bazar\)/);
+  assert.match(l0.erro || l0.aviso, /Auto-Reparador: Você possui um órgão-biônico que cria 1 Item:Kit de manutenção por descanso longo \(adicione pelo Bazar\)/);
   // com a pilha: +1
   f.inventario.bugigangas = [{ uid: 'i1', nome: 'Kit de Manutenção', categoria: 'Consumível', qtd: 2 }];
   const r = ED.acao(f, 'descanso.longo', 'completo', op);
@@ -214,14 +224,14 @@ test('no descanso: lembretes do texto e o Kit de Manutenção soma na pilha (Aut
 test('usos da variante (03 §18): guardados na referência da identidade, zerados no descanso e na troca', () => {
   const f = ficha();
   f.identidade.raca = { id: 'raca-humano', nome: 'Humano' };
-  f.identidade.variante = { id: 'humano-estudioso', nome: 'Estudioso' };
-  assert.equal(USOS.porId['humano-estudioso'].periodo, 'longo');
+  f.identidade.variante = { id: 'humano-popular', nome: 'Popular' };
+  assert.equal(USOS.porId['humano-popular'].periodo, 'longo');
   const op = { usos: USOS.porId };
   let g = aplica(f, ED.acao(f, 'uso.gastar', 'identidade.variante', op));
-  assert.deepEqual(g.identidade.variante, { id: 'humano-estudioso', nome: 'Estudioso', estado: { usos: { gastos: 1 } } });
+  assert.deepEqual(g.identidade.variante, { id: 'humano-popular', nome: 'Popular', estado: { usos: { gastos: 1 } } });
   const sem = ED.acao(g, 'uso.gastar', 'identidade.variante', op);
   assert.equal(sem.ok, false);
-  assert.match(sem.erro, /Estudioso: sem usos até o descanso longo/);
+  assert.match(sem.erro, /Popular: sem usos até o descanso longo/);
   assert.equal(ED.acao(g, 'uso.gastar', 'identidade.classe', op).ok, false, 'só variante e subespécie');
   g = aplica(g, ED.acao(g, 'descanso.longo', 'completo', op));
   assert.equal(g.identidade.variante.estado.usos.gastos, 0);

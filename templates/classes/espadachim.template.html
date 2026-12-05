@@ -521,38 +521,26 @@
                 <tr>
                     <th>{{classe.progressao.colunas.0}}</th>
                     <th>{{classe.progressao.colunas.1}}</th>
-                    <th>{{classe.progressao.colunas.2}}</th>
-                    <th>{{classe.progressao.colunas.3}}</th>
                 </tr>
                 <tr>
                     <td class="level">{{classe.progressao.linhas.0.0}}</td>
                     <td>{{classe.progressao.linhas.0.1}}</td>
-                    <td>{{classe.progressao.linhas.0.2}}</td>
-                    <td>{{classe.progressao.linhas.0.3}}</td>
                 </tr>
                 <tr>
                     <td class="level">{{classe.progressao.linhas.1.0}}</td>
                     <td>{{classe.progressao.linhas.1.1}}</td>
-                    <td>{{classe.progressao.linhas.1.2}}</td>
-                    <td>{{classe.progressao.linhas.1.3}}</td>
                 </tr>
                 <tr>
                     <td class="level">{{classe.progressao.linhas.2.0}}</td>
                     <td>{{classe.progressao.linhas.2.1}}</td>
-                    <td>{{classe.progressao.linhas.2.2}}</td>
-                    <td>{{classe.progressao.linhas.2.3}}</td>
                 </tr>
                 <tr>
                     <td class="level">{{classe.progressao.linhas.3.0}}</td>
                     <td>{{classe.progressao.linhas.3.1}}</td>
-                    <td>{{classe.progressao.linhas.3.2}}</td>
-                    <td>{{classe.progressao.linhas.3.3}}</td>
                 </tr>
                 <tr>
                     <td class="level">{{classe.progressao.linhas.4.0}}</td>
                     <td>{{classe.progressao.linhas.4.1}}</td>
-                    <td>{{classe.progressao.linhas.4.2}}</td>
-                    <td>{{classe.progressao.linhas.4.3}}</td>
                 </tr>
             </table>
 
@@ -613,12 +601,24 @@
             <p style="color: var(--text-muted); margin-bottom: 1rem;">
                 {{classe.ramosTexto.0}}
             </p>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                {{classe.ramosTexto.1}}
+            </p>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                {{classe.ramosTexto.2}}
+            </p>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                {{classe.ramosTexto.3}}
+            </p>
+            <div class="warning-box">{{classe.tier3.aviso}}</div>
+            <div class="rule-box"><p>{{classe.tier3.regra}}</p></div>
 
             <div class="ramos-container">
                 <!-- GUARDA-LÂMINA -->
                 <div class="ramo-section ramo-guarda">
                     <div class="ramo-header">
                         <h3>{{classe.ramos.0.nome}}</h3>
+                        <p><strong>{{classe.ramos.0.subtitulo}}</strong></p>
                         <p>{{classe.ramos.0.descricao}}</p>
                     </div>
                     <div class="ramo-body">
@@ -671,6 +671,7 @@
                 <div class="ramo-section ramo-oprimido">
                     <div class="ramo-header">
                         <h3>{{classe.ramos.1.nome}}</h3>
+                        <p><strong>{{classe.ramos.1.subtitulo}}</strong></p>
                         <p>{{classe.ramos.1.descricao}}</p>
                     </div>
                     <div class="ramo-body">
@@ -723,6 +724,7 @@
                 <div class="ramo-section ramo-exilado">
                     <div class="ramo-header">
                         <h3>{{classe.ramos.2.nome}}</h3>
+                        <p><strong>{{classe.ramos.2.subtitulo}}</strong></p>
                         <p>{{classe.ramos.2.descricao}}</p>
                     </div>
                     <div class="ramo-body">

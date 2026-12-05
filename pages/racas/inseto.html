@@ -7,10 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/tokens.css?v=e634c6c1" data-tokens>
-    <link rel="stylesheet" href="../../css/style.css?v=e634c6c1">
-    <link rel="stylesheet" href="../../css/componentes.css?v=e634c6c1" data-componentes>
-    <link rel="stylesheet" href="../../css/racas.css?v=e634c6c1">
+    <link rel="stylesheet" href="../../css/tokens.css?v=3f82aa79" data-tokens>
+    <link rel="stylesheet" href="../../css/style.css?v=3f82aa79">
+    <link rel="stylesheet" href="../../css/componentes.css?v=3f82aa79" data-componentes>
+    <link rel="stylesheet" href="../../css/racas.css?v=3f82aa79">
     <style>
         @media(max-width:800px){.raca-header{grid-template-columns:1fr}}
         .raca-image-container{background:var(--bg-tertiary);border:1px solid var(--border-color);border-radius:12px;height:400px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);overflow:hidden}
@@ -31,7 +31,7 @@
         .subspecie-physical{font-size:0.85rem;color:var(--text-muted);margin-top:1rem;padding-top:0.75rem;border-top:1px dashed var(--border-color)}
     </style>
     <script data-nav-boot>(function(){try{var s=JSON.parse(localStorage.getItem('khalkaria_nav')||'{}'),h=document.documentElement;if(s.trilho)h.setAttribute('data-nav','trilho');if(s.fechados&&s.fechados.length)h.setAttribute('data-nav-fechados',s.fechados.join(' '))}catch(e){}var m='',r=false;try{m=localStorage.getItem('khalkaria_movimento')}catch(e){}r=m==='reduzido';if(!r&&m!=='normal')try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}document.documentElement.setAttribute('data-movimento',r?'reduzido':'normal');var p=false;try{p=!(typeof KH_VIRADA!=='undefined'&&KH_VIRADA===false)&&!!localStorage}catch(e){}if(!p)try{p=localStorage.getItem('khalkaria_ficha_previa')==='1'}catch(e){}if(!p)try{var q=/[?&]ficha=([^&#]*)/.exec(location.search);p=!!q&&decodeURIComponent(q[1])==='v3'}catch(e){}if(p){var d='trilho';document.documentElement.setAttribute('data-ficha-previa','');try{if(localStorage.getItem('khalkaria_ficha3_dock')==='aberto')d='aberto'}catch(e){}document.documentElement.setAttribute('data-ficha3',d)}})()</script>
-    <link rel="stylesheet" href="../../css/ficha.css?v=e634c6c1" data-ficha-css>
+    <link rel="stylesheet" href="../../css/ficha.css?v=3f82aa79" data-ficha-css>
 </head>
 <body>
     <button class="menu-toggle">☰ Menu</button>
@@ -114,7 +114,7 @@
                     <h1>Inseto</h1>
                     <p class="raca-tagline">Insetos humanoides inteligentes, segregados em diversos clãs.</p>
                     
-                    <p>Os insetoides são bastante modulares e cada subespécie possui suas características genéticas. A maioria dos insetos são universalmente odiados por outras raças.</p>
+                    <p>Os insetoides são insetos humanoides e inteligentes, presentes em diversos clãs que demarcam e segregam cada subespécie de inseto. Os insetos são bastante modulares e cada subespécie possui suas características genéticas. A maioria dos insetos são universalmente odiados por outras raças.</p>
                     
                     <div class="stats-grid">
                         <div class="stat-box">
@@ -146,7 +146,7 @@
             
             <div class="trait-card" data-kf-tipo="traco" data-kf-id="inseto-antena-sensorial" data-prever="traco:inseto-antena-sensorial"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Antena Sensorial"></button><span class="ent-alca" hidden aria-hidden="true"></span>
                 <h4>Antena Sensorial</h4>
-                <p>Pode se comunicar com outros insetos remotamente e detector natural à energia mística.</p>
+                <p>Pode se comunicar com outros insetos remotamente e é detector natural à energia mística.</p>
             </div>
             
             <div class="trait-card" data-kf-tipo="traco" data-kf-id="inseto-segregado" data-prever="traco:inseto-segregado"><button type="button" class="ent-add" hidden aria-keyshortcuts="A" aria-label="Levar para a ficha: Segregado"></button><span class="ent-alca" hidden aria-hidden="true"></span>
@@ -156,7 +156,7 @@
             
             <h3 id="relacoes-sociais" class="section-title">Relações Sociais</h3>
             <div class="content-card">
-                <p>Os insetos são ativamente caçados e mortos à vista de outras raças. Por isso possuem um senso de pertencimento de raça bastante forte.</p>
+                <p>Os insetos são ativamente caçados e mortos à vista de outras raças. Por isso possuem um senso de pertencimento de raça, bastante forte.</p>
             </div>
             
             <div class="variant-section">
@@ -245,8 +245,7 @@
                         <h5>Características de Subespécie</h5>
                         <ul>
                             <li>Ao ficar com 0 de saúde ou menos, fica com 1 de saúde. (1x/Descanso Longo)</li>
-                            <li>Recupera 1d4 de saúde por rodada se estiver escondido.</li>
-                            <li>Usa 2 ações (em vez de 3) para se esconder.</li>
+                            <li>Recupera 1d4 de saúde por rodada se estiver escondido. Adicionalmente, você gasta -1 ação para se esconder. (Min. 1)</li>
                             <li>Você é imune a Envenenamento.</li>
                         </ul>
                     </div>
@@ -262,9 +261,9 @@
             </div>
         </main>
     </div>
-    <script src="../../js/kh-ui.js?v=e634c6c1" data-kh-ui></script>
-    <script src="../../js/main.js?v=e634c6c1"></script>
-    <script src="../../js/utils.js?v=e634c6c1"></script>
-    <script src="../../js/nav.js?v=e634c6c1" data-nav-js></script>
+    <script src="../../js/kh-ui.js?v=3f82aa79" data-kh-ui></script>
+    <script src="../../js/main.js?v=3f82aa79"></script>
+    <script src="../../js/utils.js?v=3f82aa79"></script>
+    <script src="../../js/nav.js?v=3f82aa79" data-nav-js></script>
 </body>
 </html>

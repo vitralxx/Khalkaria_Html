@@ -29,11 +29,13 @@ const IDX = E.indiceCatalogo(A.entradasCatalogo(), 'teste-1');
 const semUid = (x) => JSON.parse(JSON.stringify(x, (k, v) => (k === 'uid' ? undefined : v)));
 const op = (extra) => Object.assign({ agora: () => AGORA, aleatorio: A.semente(7), catalogo: IDX }, extra || {});
 const porNome = (f, nome) => f.entradas.find((e) => e.migradoDe && e.migradoDe.nome === nome);
-// Calculado da Lira (Batedor nv2, V4 G7; DES 16 +3, CON 12 +1, SAB 15 +2),
-// conta feita à mão pelo contrato regras-ficha/1.1 no lugar do KhRegras (F3b):
-// Evasão Passiva 10+3 = 13; Instinto máx. 5; Saúde 10+4·2+1·2 = 20;
-// Stamina 8+7·2+3·2 = 28; CD 10+3+2 = 15.
-const CALC_LIRA = { 'evasao.passiva': 13, 'recurso.classe.max': 5, 'recurso.saude.max': 20, 'recurso.stamina.max': 28, cd: 15 };
+// Calculado da Lira (Batedor final nv2, V3 G8; DES 16 +3, CON 12 +1, INT 11 +0, SAB 15 +2),
+// conta feita à mão pelo contrato regras-ficha/1.1 no lugar do KhRegras (F3b), com o
+// Batedor do Notion (2026-11-26): Evasão Passiva 10+3 = 13; Saúde 10+3·2+1·2 = 18;
+// Stamina 8+8·2+3·2 = 30; CD 10+3+maior(2, 0) = 15. O recurso de classe do Batedor
+// final (Mapa e Pontapé) não é contador e ainda não está no contrato: sem número, e o
+// Instinto 5 digitado na v2 fica como ajuste (nunca some calado).
+const CALC_LIRA = { 'evasao.passiva': 13, 'recurso.saude.max': 18, 'recurso.stamina.max': 30, cd: 15 };
 const calcTeste = (f) => (f.meta.nome === 'Lira Vento-Sul' ? CALC_LIRA : {});
 
 // ---------------- carga ----------------
@@ -99,8 +101,8 @@ test('v2 -> v3: identidade por id, entradas por referência, órfãs com cache',
   assert.equal(f.identidade.ramo.id, 'batedor-ramo-do-cartografo', 'ramo pelo apelido "Cartógrafo"');
   assert.equal(f.identidade.origem.id, 'origem-cacador', '"Caçador" é origem aqui, não a técnica');
   const ids = (nome) => { const e = porNome(f, nome); return e && [e.tipo, e.id]; };
-  assert.deepEqual(ids('Oportunista'), ['tecnica', 'batedor-oportunista'], 'desempata pela classe');
-  assert.deepEqual(ids('Atento'), ['tecnica', 'batedor-atento']);
+  assert.deepEqual(ids('Ocultar-se'), ['tecnica', 'batedor-ocultar-se']);
+  assert.deepEqual(ids('Bote'), ['tecnica', 'batedor-bote']);
   assert.deepEqual(ids('Visão Térmica'), ['tecnologia', 'automato-visao-termica']);
   assert.deepEqual(ids('Cicatrizes da Jornada'), ['marca', 'batedor-cicatrizes-da-jornada']);
   assert.deepEqual(ids('Silêncio'), ['ultimate', 'batedor-silencio']);
@@ -116,6 +118,12 @@ test('v2 -> v3: identidade por id, entradas por referência, órfãs com cache',
   assert.deepEqual(amb.orfao.candidatos.sort(), ['tecnica:artilheiro-passo-do-vento', 'tecnica:monge-passo-do-vento']);
   assert.equal(amb.cache.nome, 'Passo do Vento');
   assert.equal(amb.cache.resumo, 'Duas classes têm uma técnica com este nome.');
+  // o mesmo nome em duas classes: a da ficha desempata (o Batedor final não divide nome de
+  // técnica com outra classe; o par que ficou no catálogo é o Passo do Vento, Monge e Artilheiro)
+  const monge = JSON.parse(JSON.stringify(V2));
+  monge.meta.classe = 'Monge'; monge.meta.ramo = '';
+  const pv = porNome(E.migrar(monge, op()).ficha, 'Passo do Vento');
+  assert.deepEqual([pv.tipo, pv.id, pv.orfao], ['tecnica', 'monge-passo-do-vento', undefined], 'desempata pela classe');
   const sem = porNome(f, 'Golpe Esquecido');
   assert.deepEqual([sem.id, sem.orfao.motivo, sem.cache.nome], [null, 'sem-par', 'Golpe Esquecido']);
   assert.deepEqual(sem.migradoDe, { id: 'tecnica-golpe-esquecido', tipo: 'tecnica', nome: 'Golpe Esquecido', efeitoNoTotal: true });
@@ -188,8 +196,14 @@ test('migração sem catálogo: identidade só com nome, entradas órfãs "sem-c
   assert.ok(f.entradas.every((e) => e.id === null && e.orfao.motivo === 'sem-catalogo'));
   f.identidade.classe = { id: 'classe-batedor', nome: 'Batedor' };   // o que a UI faria ao escolher
   assert.equal(E.reassociar(f, IDX), 11);
-  assert.equal(porNome(f, 'Oportunista').id, 'batedor-oportunista');
+  assert.equal(porNome(f, 'Ocultar-se').id, 'batedor-ocultar-se');
   assert.equal(porNome(f, 'Passo do Vento').orfao.motivo, 'ambiguo');
+  assert.equal(porNome(f, 'Golpe Esquecido').orfao.motivo, 'sem-par');
+  assert.deepEqual(validar(S, f), []);
+  // a classe desempata também no reassociar: com o Monge, o Passo do Vento acha o par
+  f.identidade.classe = { id: 'classe-monge', nome: 'Monge' };
+  assert.equal(E.reassociar(f, IDX), 1);
+  assert.equal(porNome(f, 'Passo do Vento').id, 'monge-passo-do-vento');
   assert.equal(porNome(f, 'Golpe Esquecido').orfao.motivo, 'sem-par');
   assert.deepEqual(validar(S, f), []);
 });
@@ -549,14 +563,15 @@ test('mods das migradas: sem catálogo nascem [] e o reassociar/reconciliar pree
   assert.deepEqual(e.mods, MODS_TESTE['limiar-sombra-dancante'], 'catálogo sem Mods não apaga o snapshot');
 });
 
-test('poda: com o calculado do contrato, a fixture migra só com saude.max e stamina.max', () => {
+test('poda: com o calculado do contrato, a fixture migra só com saude.max, stamina.max e o Instinto (classe.max, sem número no Batedor final)', () => {
   const f = E.migrar(V2, op({ calculado: CALC_LIRA })).ficha;
-  assert.deepEqual(Object.keys(f.ajustes).sort(), ['recurso.saude.max', 'recurso.stamina.max']);
+  assert.deepEqual(Object.keys(f.ajustes).sort(), ['recurso.classe.max', 'recurso.saude.max', 'recurso.stamina.max']);
+  assert.equal(f.ajustes['recurso.classe.max'].calculadoEm, null, 'sem contador no contrato: fica, para conferir');
   assert.ok(!('ajustesPendentesDePoda' in f.migracao));
   const sombra = E.sombra(A.soLeitura({ khalkaria_ficha: JSON.stringify(V2) }), op());
   assert.equal(sombra.ficha.migracao.ajustesPendentesDePoda, true, 'a sombra sem motor sai provisória');
   E.podarAjustesMigrados(sombra.ficha, CALC_LIRA);
-  assert.deepEqual(Object.keys(sombra.ficha.ajustes).sort(), ['recurso.saude.max', 'recurso.stamina.max']);
+  assert.deepEqual(Object.keys(sombra.ficha.ajustes).sort(), ['recurso.classe.max', 'recurso.saude.max', 'recurso.stamina.max']);
 });
 
 test('armazém não grava ficha com poda pendente (import sem calculado, gravar)', () => {
@@ -567,7 +582,7 @@ test('armazém não grava ficha com poda pendente (import sem calculado, gravar)
   const r = a.importar(JSON.stringify(V2), { calculado: CALC_LIRA });
   assert.equal(r.ok, true);
   const f = a.ler(r.ids[0]);
-  assert.deepEqual(Object.keys(f.ajustes).sort(), ['recurso.saude.max', 'recurso.stamina.max']);
+  assert.deepEqual(Object.keys(f.ajustes).sort(), ['recurso.classe.max', 'recurso.saude.max', 'recurso.stamina.max']);
   f.migracao.ajustesPendentesDePoda = true;
   assert.equal(a.gravar(f).erro, 'poda-pendente');
 });
@@ -732,8 +747,8 @@ test('projetarV2: a edição da v3 vai para a v2 no que não tem perda; com perd
   f.resistencias.tipos.frio.R = true; f.resistencias.tipos.frio.ae = 2;
   f.resistencias.tipos.cortante.R = false;                 // os 3 do Ordinário deixam de estar iguais
   f.resistencias.tipos.veneno.V = true; f.resistencias.aeTodos = 1;
-  const atento = porNome(f, 'Atento');
-  f.entradas = f.entradas.filter((e) => e !== atento);
+  const bote = porNome(f, 'Bote');
+  f.entradas = f.entradas.filter((e) => e !== bote);
   f.entradas.push({ uid: 'umagianova1', tipo: 'magia', id: null, estado: E.estadoPadrao('magia'),
     cache: { nome: 'Dardo Arcano', resumo: 'Dardo.', versaoCatalogo: '' }, mods: [] });
   f.entradas.push({ uid: 'uracanova01', tipo: 'raca', id: 'raca-humano', estado: {},
@@ -753,7 +768,7 @@ test('projetarV2: a edição da v3 vai para a v2 no que não tem perda; com perd
   assert.deepEqual(v2.resistencias.fogo, { R: false, I: false, ae: 0 });
   assert.deepEqual(v2.resistencias.frio, { R: true, I: false, ae: 2 });
   // entradas: a removida sai, a magia nova vira card do grimório, a de raça não tem card
-  assert.ok(!v2.tecnicas.some((t) => t.id === atento.migradoDe.id));
+  assert.ok(!v2.tecnicas.some((t) => t.id === bote.migradoDe.id));
   assert.deepEqual(v2.grimorio.map((g) => g.id), ['magia-fagulha', 'magia-dardo-arcano']);
   assert.deepEqual(v2.grimorio[1], { id: 'magia-dardo-arcano', tipo: 'magia', nome: 'Dardo Arcano', descricao: 'Dardo.' });
   assert.ok(!['tecnicas', 'grimorio', 'cartasLimiar'].some((l) => v2[l].some((e) => e.nome === 'Humano')));
@@ -763,7 +778,7 @@ test('projetarV2: a edição da v3 vai para a v2 no que não tem perda; com perd
   assert.equal(por['derivadosManuais.cd'].v3.valor, 17);
   assert.equal(por['derivadosManuais.cd'].v2, 0);
   ['resistencias.ordinario', 'resistencias.veneno.V', 'resistencias.aeTodos', 'recursos.saude.temporaria',
-    'entradas.uracanova01', 'tecnicas.' + atento.migradoDe.id].forEach((c) => assert.ok(por[c], c));
+    'entradas.uracanova01', 'tecnicas.' + bote.migradoDe.id].forEach((c) => assert.ok(por[c], c));
   assert.equal(por['resistencias.ordinario'].v3.cortante.R, false);
   // sem v2 atual: a memória da ficha (os números da v2 que ela absorveu), nunca o número da v3
   const sem = E.projetarV2(f, null).v2;
@@ -998,14 +1013,14 @@ test('reimportarV2: merge por campo; o que só existe na v3 fica (uid, estado, p
   v2.resistencias.fogo.R = true;                            // sem perda: entra
   v2.resistencias.ordinario.I = true;                       // com perda: não entra
   v2.atributos.for = 17; v2.derivadosManuais.cd = 20; v2.pericias.atacar = 6;   // com perda: não entram
-  const atento = porNome(projetada, 'Atento');
-  v2.tecnicas = v2.tecnicas.filter((t) => t.id !== atento.migradoDe.id);
+  const bote = porNome(projetada, 'Bote');
+  v2.tecnicas = v2.tecnicas.filter((t) => t.id !== bote.migradoDe.id);
   v2.cartasLimiar.push({ id: 'carta-pernas-incansaveis', tipo: 'carta', nome: 'Pernas Incansáveis', descricao: 'Nova.' });
   st.setItem(LS2, JSON.stringify(v2));
   const r = E.reimportarV2(projetada, v2, o);
   const nova = r.ficha.entradas.find((e) => e.id === 'limiar-pernas-incansaveis');
   assert.ok(nova, 'a carta nova entrou pelo catálogo');
-  assert.deepEqual(r.mudou.slice().sort(), ['entradas.' + atento.uid, 'entradas.' + nova.uid, 'inventario.sins',
+  assert.deepEqual(r.mudou.slice().sort(), ['entradas.' + bote.uid, 'entradas.' + nova.uid, 'inventario.sins',
     'meta.nome', 'recursos.saude.atual', 'resistencias.fogo.R'].sort());
   const x = r.ficha;
   assert.deepEqual([x.meta.nome, x.recursos.saude.atual, x.inventario.sins, x.resistencias.tipos.fogo.R], ['Lira Revertida', 5, 50, true]);
@@ -1021,7 +1036,7 @@ test('reimportarV2: merge por campo; o que só existe na v3 fica (uid, estado, p
   assert.equal(x.resistencias.tipos.fogo.V, true);
   assert.deepEqual(x.entradas.find((e) => e.uid === mag.uid).estado, { intensidade: 'forcada', sustentando: true });
   assert.deepEqual(x.entradas.filter((e) => e !== nova).map((e) => e.uid),
-    projetada.entradas.filter((e) => e.uid !== atento.uid).map((e) => e.uid), 'uids e ordem das que ficaram');
+    projetada.entradas.filter((e) => e.uid !== bote.uid).map((e) => e.uid), 'uids e ordem das que ficaram');
   assert.deepEqual([nova.tipo, nova.estado.posicaoNaMao, nova.migradoDe.efeitoNoTotal], ['carta', null, false]);
   assert.deepEqual(so(x.vinculoV2, 'revV2', 'salvoEmV2'), { revV2: v2.rev, salvoEmV2: v2.salvoEm });
   // o que tem perda e a v2 mudou não entra, mas sai em 'perdas' com o antes e o depois

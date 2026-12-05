@@ -1111,7 +1111,7 @@ test('página, a edição (espião): sem o Ensaio só leitura; com ele, nome, gr
   assert.equal(barra.hidden, false);
   const bt = (a) => barra.querySelector('[data-ked="' + a + '"]');
   assert.equal(bt('desfazer').getAttribute('aria-disabled'), 'true');
-  assert.equal(bt('ajustes').textContent, 'Ajustes (2)', 'os 2 ajustes migrados da ficha atual');
+  assert.equal(bt('ajustes').textContent, 'Ajustes (3)', 'os 3 ajustes migrados da ficha atual (Saúde, Stamina e o Instinto da v2, sem contador no Batedor final)');
   const arm = j.sb.KhEnsaio.armazem(j.ss), id = arm.ativa();
   const ficha = () => copia(arm.ler(id));
   const ed = (c) => fp.querySelector('[data-ed="' + c + '"]');
@@ -1192,7 +1192,7 @@ test('página, a edição (espião): sem o Ensaio só leitura; com ele, nome, gr
   assert.deepEqual([ficha().ajustes['atributo.DES.mod'].valor, ficha().ajustes['atributo.DES.mod'].motivo], [5, 'Bênção']);
   assert.ok(conta('atributo.DES.mod').hasAttribute('data-ajustado'));
   assert.equal(Number(fp.querySelector('[data-caminho="evasao.passiva"] .fp-v').textContent), evasao0 + 2, 'a Evasão acompanha');
-  assert.equal(bt('ajustes').textContent, 'Ajustes (3)');
+  assert.equal(bt('ajustes').textContent, 'Ajustes (4)');
   // Diferença: o modo troca no pop-over (o texto digitado fica), Esc fecha sem gravar
   j.clica(conta('cd'));
   pop = fp.querySelector('.ke-pop');
@@ -1227,18 +1227,18 @@ test('página, a edição (espião): sem o Ensaio só leitura; com ele, nome, gr
   assert.ok(aj);
   assert.equal(bt('ajustes').getAttribute('aria-expanded'), 'true');
   assert.deepEqual(aj.querySelectorAll('tbody tr').map((t) => t.getAttribute('data-caminho')),
-    ['atributo.DES.mod', 'cd', 'recurso.saude.max', 'recurso.stamina.max']);
+    ['atributo.DES.mod', 'cd', 'recurso.classe.max', 'recurso.saude.max', 'recurso.stamina.max']);
   j.muda(aj.querySelector('[data-ked-todos]'), { checked: true });
-  assert.equal(barra.querySelector('[data-ked="remover-sel"]').textContent, 'Remover 4 selecionados');
+  assert.equal(barra.querySelector('[data-ked="remover-sel"]').textContent, 'Remover 5 selecionados');
   j.muda(barra.querySelector('[data-ked-sel][value="recurso.stamina.max"]'), { checked: false, value: 'recurso.stamina.max' });
   j.clica(barra.querySelector('[data-ked="remover-sel"]'));
   assert.deepEqual(Object.keys(ficha().ajustes), ['recurso.stamina.max']);
   assert.equal(bt('ajustes').textContent, 'Ajustes (1)');
-  assert.equal(bt('desfazer').getAttribute('title'), 'Desfazer: Remover 3 ajustes (Ctrl+Z)');
+  assert.equal(bt('desfazer').getAttribute('title'), 'Desfazer: Remover 4 ajustes (Ctrl+Z)');
   // ---- Desfazer pelo botão; Ctrl+Z fora de campo; Ctrl+Y refaz
   j.clica(bt('desfazer'));
-  assert.equal(Object.keys(ficha().ajustes).length, 4, 'o lote volta num passo');
-  assert.equal(barra.querySelector('.ke-ed-msg').textContent, 'Desfeito: Remover 3 ajustes.');
+  assert.equal(Object.keys(ficha().ajustes).length, 5, 'o lote volta num passo');
+  assert.equal(barra.querySelector('.ke-ed-msg').textContent, 'Desfeito: Remover 4 ajustes.');
   const ev = ctrl(j, fp.querySelector('.fp-titulo') || j.doc.body, 'z');
   assert.equal(ev.defaultPrevented, true, 'o Ctrl+Z do ensaio consome');
   assert.equal(ficha().ajustes.cd, undefined, 'Ctrl+Z desfez o ajuste da CD');

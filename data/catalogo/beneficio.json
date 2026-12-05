@@ -19,18 +19,6 @@
    "custoTexto": "1 Dor"
   },
   {
-   "id": "abismo-pele-morta",
-   "tipo": "beneficio",
-   "nome": "Pele Morta",
-   "icone": null,
-   "resumo": "Você não sangra e é incombustível. Imune a Sangramento e Em Chamas.",
-   "custo": {
-    "dor": 2,
-    "sentido": "gasta"
-   },
-   "custoTexto": "2 Dor"
-  },
-  {
    "id": "abismo-olhar-do-vazio",
    "tipo": "beneficio",
    "nome": "Olhar do Vazio",
@@ -41,6 +29,18 @@
     "sentido": "gasta"
    },
    "custoTexto": "1 Dor"
+  },
+  {
+   "id": "abismo-pele-morta",
+   "tipo": "beneficio",
+   "nome": "Pele Morta",
+   "icone": null,
+   "resumo": "Você não sangra e é incombustível. Imune a Sangramento e Em Chamas.",
+   "custo": {
+    "dor": 2,
+    "sentido": "gasta"
+   },
+   "custoTexto": "2 Dor"
   },
   {
    "id": "abismo-bencao-de-poder",
@@ -115,6 +115,18 @@
    "custoTexto": "3 Dor"
   },
   {
+   "id": "abismo-guardiao-da-morte",
+   "tipo": "beneficio",
+   "nome": "Guardião da Morte",
+   "icone": null,
+   "resumo": "Quando um aliado em 9m seria reduzido a 0 Saúde, você pode usar sua reação para transferir o dano para você. 1x/descanso longo.",
+   "custo": {
+    "dor": 3,
+    "sentido": "gasta"
+   },
+   "custoTexto": "3 Dor"
+  },
+  {
    "id": "abismo-translocacao",
    "tipo": "beneficio",
    "nome": "Translocação",
@@ -144,18 +156,6 @@
    "nome": "Canibal",
    "icone": null,
    "resumo": "Você recupera 2d6 Saúde ao comer carne de criaturas que acabou de matar e consegue ver memórias da vida desta criatura.",
-   "custo": {
-    "dor": 3,
-    "sentido": "gasta"
-   },
-   "custoTexto": "3 Dor"
-  },
-  {
-   "id": "abismo-guardiao-da-morte",
-   "tipo": "beneficio",
-   "nome": "Guardião da Morte",
-   "icone": null,
-   "resumo": "Quando um aliado em 9m seria reduzido a 0 Saúde, você pode usar sua reação para transferir o dano para você. 1x/descanso longo.",
    "custo": {
     "dor": 3,
     "sentido": "gasta"

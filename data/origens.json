@@ -237,8 +237,8 @@
           }
         ],
         "habilidade": {
-          "id": "origem-artesao-a-forja",
-          "nome": "✨ A Forja",
+          "id": "origem-artesao-artesanato",
+          "nome": "✨ Artesanato",
           "texto": "<p>Você ignora as adversidades de uma falha crítica na fabricação de Bugigangas, Consumíveis e Munições. A cada vez que você fabricar um item de raridade acima de ordinário que nunca havia fabricado antes, ganhe 1 nível de treinamento na perícia Ofício(Engenharia). Você pode fabricar Bugigangas, Consumíveis e Munições em descansos curtos, com um aumento de +2 na CD de fabricação.</p>"
         }
       }
@@ -253,13 +253,13 @@
       "origem": {
         "sins": "2d6+5",
         "treinamento": {
-          "texto": "Sobrevivência",
+          "texto": "Fortitude",
           "termos": [
             {
               "tipo": "pericia",
               "quantidade": 1,
               "opcoes": [
-                "sobrevivencia"
+                "fortitude"
               ]
             }
           ]
@@ -317,7 +317,7 @@
         "habilidade": {
           "id": "origem-lenhador-lenhar",
           "nome": "✨ Lenhar",
-          "texto": "<ul>\n                            <li>Você pode arremessar armas pesadas como 3 ações; no acerto, você causa o dano máximo da arma. <strong>1x/Combate</strong>.</li>\n                            <li>Você pode cortar árvores e adquirir madeira como uma ação de descanso longo. Ao fazer isso, role um teste de <strong>Sobrevivência</strong>:</li>\n                        </ul>\n                        <ul class=\"faixas\">\n                            <li><b>10+</b> <span>2 Madeiras Comum</span></li>\n                            <li><b>15+</b> <span>4 Madeiras Comum</span></li>\n                            <li><b>20+</b> <span>2 Madeiras Nobres</span></li>\n                            <li><b>25+</b> <span>4 Madeiras Nobres</span></li>\n                            <li><b>30+</b> <span>2 Madeiras Místicas</span></li>\n                        </ul>"
+          "texto": "<ul>\n                            <li>Você pode arremessar armas pesadas como 3 ações, no acerto você causa o dano máximo da arma. <strong>1x/Combate</strong></li>\n                            <li>Você pode cortar árvores e adquirir madeira como uma ação de descanso longo. Ao fazer isso, role um teste de <strong>Sobrevivência</strong>:</li>\n                        </ul>\n                        <ul class=\"faixas\">\n                            <li><b>10+</b> <span>2 Madeiras Comum</span></li>\n                            <li><b>15+</b> <span>4 Madeiras Comum</span></li>\n                            <li><b>20+</b> <span>2 Madeiras Nobres</span></li>\n                            <li><b>25+</b> <span>4 Madeiras Nobres</span></li>\n                            <li><b>30+</b> <span>2 Madeiras Místicas</span></li>\n                        </ul>"
         }
       }
     },
@@ -331,13 +331,13 @@
       "origem": {
         "sins": "2d6+5",
         "treinamento": {
-          "texto": "Sobrevivência",
+          "texto": "Investigação",
           "termos": [
             {
               "tipo": "pericia",
               "quantidade": 1,
               "opcoes": [
-                "sobrevivencia"
+                "investigacao"
               ]
             }
           ]
@@ -395,7 +395,7 @@
         "habilidade": {
           "id": "origem-mineiro-minerar",
           "nome": "✨ Minerar",
-          "texto": "<ul>\n                            <li>Você pode gastar +1 ação no ataque padrão da sua arma equipada para receber <strong>+2 de Margem de Ameaça</strong>. <strong>1x/Turno</strong>.</li>\n                            <li>Você pode minerar em sítios de mineração e adquirir minerais como uma ação de descanso longo. Ao fazer isso, role um teste de <strong>Sobrevivência</strong>:</li>\n                        </ul>\n                        <ul class=\"faixas\">\n                            <li><b>10+</b> <span>2 Cobres</span></li>\n                            <li><b>15+</b> <span>1 Cobre e 1 Ferro</span></li>\n                            <li><b>20+</b> <span>2 Ferros</span></li>\n                            <li><b>25+</b> <span>1 Ferro e 1 Kali</span></li>\n                            <li><b>30+</b> <span>2 Kali</span></li>\n                        </ul>"
+          "texto": "<ul>\n                            <li>Você pode gastar +1 ação no ataque padrão da sua arma equipada para receber <strong>+2 Margem de Ameaça</strong>. <strong>1x/Turno</strong></li>\n                            <li>Você pode minerar em sítios de mineração e adquirir minerais como uma ação de descanso longo. Ao fazer isso, role um teste de <strong>Sobrevivência</strong>:</li>\n                        </ul>\n                        <ul class=\"faixas\">\n                            <li><b>10+</b> <span>2 Cobres</span></li>\n                            <li><b>15+</b> <span>1 Cobre e 1 Ferro</span></li>\n                            <li><b>20+</b> <span>2 Ferros</span></li>\n                            <li><b>25+</b> <span>1 Ferro e 1 Kali</span></li>\n                            <li><b>30+</b> <span>2 Kali</span></li>\n                        </ul>"
         }
       }
     },
@@ -409,13 +409,13 @@
       "origem": {
         "sins": "1d6",
         "treinamento": {
-          "texto": "Sobrevivência, Armas à Distância",
+          "texto": "Furtividade, Armas À Distância",
           "termos": [
             {
               "tipo": "pericia",
               "quantidade": 1,
               "opcoes": [
-                "sobrevivencia"
+                "furtividade"
               ]
             },
             {
@@ -571,13 +571,12 @@
       "origem": {
         "sins": "2d6+5",
         "treinamento": {
-          "texto": "Sobrevivência ou Percepção, Armas À Distância",
+          "texto": "Percepção, Armas À Distância",
           "termos": [
             {
               "tipo": "pericia",
               "quantidade": 1,
               "opcoes": [
-                "sobrevivencia",
                 "percepcao"
               ]
             },
@@ -878,7 +877,7 @@
         "habilidade": {
           "id": "origem-soldado-veterano",
           "nome": "✨ Veterano",
-          "texto": "<p>Você não quebra facilmente. Você tem vantagem em testes de resistência contra condições mentais. Além disso, você tem reputação militar básica.</p>"
+          "texto": "<p>Você não quebra facilmente. Você tem vantagem em testes de resistência contra condições mentais que não sejam místicas. Além disso, você tem reputação militar básica.</p>"
         }
       }
     },
@@ -892,22 +891,20 @@
       "origem": {
         "sins": "2d6",
         "treinamento": {
-          "texto": "Percepção ou Movimento, Reflexos ou Sobrevivência",
+          "texto": "Percepção, Reflexos",
           "termos": [
             {
               "tipo": "pericia",
               "quantidade": 1,
               "opcoes": [
-                "percepcao",
-                "movimento"
+                "percepcao"
               ]
             },
             {
               "tipo": "pericia",
               "quantidade": 1,
               "opcoes": [
-                "reflexos",
-                "sobrevivencia"
+                "reflexos"
               ]
             }
           ]
@@ -1041,7 +1038,7 @@
       "origem": {
         "sins": "2d6+5",
         "treinamento": {
-          "texto": "Movimento, Sobrevivência, Armas à Distância",
+          "texto": "Movimento, Motivar, Armas à Distância",
           "termos": [
             {
               "tipo": "pericia",
@@ -1054,7 +1051,7 @@
               "tipo": "pericia",
               "quantidade": 1,
               "opcoes": [
-                "sobrevivencia"
+                "motivar"
               ]
             },
             {
@@ -1216,7 +1213,7 @@
       "origem": {
         "sins": "1d6+4",
         "treinamento": {
-          "texto": "Interação Social(Intuição)",
+          "texto": "Intuição",
           "termos": [
             {
               "tipo": "pericia",

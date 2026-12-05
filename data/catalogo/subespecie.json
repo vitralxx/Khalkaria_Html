@@ -29,7 +29,7 @@
    "tipo": "subespecie",
    "nome": "Barata",
    "icone": "🪳",
-   "resumo": "Atributos +2 Des, -1 Sab Movimento 10,5m Perícia Furtividade ou Crime Características de Subespécie Ao ficar com 0 de saúde ou menos, fica com 1 de saúde. (1x/Descanso Longo) Recupera 1d4 de saúde por rodada se estiver escondido. Usa 2 ações (em vez de 3) para se esconder. Você é imune a Envenenamento. Vida: 100-140 anos · Altura: 1,40m - 2,00m · Peso: 40kg - 90kg",
+   "resumo": "Atributos +2 Des, -1 Sab Movimento 10,5m Perícia Furtividade ou Crime Características de Subespécie Ao ficar com 0 de saúde ou menos, fica com 1 de saúde. (1x/Descanso Longo) Recupera 1d4 de saúde por rodada se estiver escondido. Adicionalmente, você gasta -1 ação para se esconder. (Min. 1) Você é imune a Envenenamento. Vida: 100-140 anos · Altura: 1,40m - 2,00m · Peso: 40kg - 90kg",
    "raca": "inseto",
    "card": "subspecie-card"
   }

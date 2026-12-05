@@ -256,10 +256,8 @@
     "espadachim-sentenca-final",
     "espadachim-cicatrizes",
     "espadachim-epifania",
-    "batedor-senhor-das-linhas",
+    "batedor-senhor-das-rotas",
     "batedor-silencio",
-    "batedor-suborno-irrecusavel",
-    "batedor-esquemas",
     "brutalista-a-ultima-parede",
     "brutalista-despertar-a-besta",
     "brutalista-campo-de-batalha",
@@ -344,32 +342,6 @@
    ]
   },
   {
-   "id": "batedor-sexto-sentido",
-   "nome": "Sexto Sentido (habilidade de Instinto)",
-   "fonte": "Batedor > Característica de classe (Instinto)",
-   "tipo": "ambigua-para-ficha",
-   "trecho": "Adicione +2 à sua evasão durante esse turno.",
-   "regraAtual": "data/classes/batedor.json, recurso.habilidades[sexto-sentido]: acao \"Ação Livre\", custo \"2\" (Instinto). A Evasão agora tem duas partes: Passiva (10 + Mod.DES) e Ativa (Passiva + dado de Defender, 1 reação, só contra o agressor daquele turno). Fontes: PD8 e Sistema > Defesa. O texto não diz em qual das duas entra o +2. \"Durante esse turno\" só serve se a Ação Livre puder ser usada no turno do inimigo, e o Sistema não diz isso: só \"Ações livres não têm limite por turno\" (PD18). O contrato registra \"batedor-sexto-sentido\" com valor 2 e duração \"turno\", sem resolver de quem é o turno.",
-   "gravidade": "media",
-   "paraQuem": "balanceamento",
-   "tecnicas": [
-    "batedor-recurso-instinto"
-   ]
-  },
-  {
-   "id": "batedor-recurso-instinto",
-   "nome": "Instinto (ganho/perda por perícia)",
-   "fonte": "Batedor > Característica de classe",
-   "tipo": "ambigua-para-ficha",
-   "trecho": "Perícia: Ao suceder em qualquer perícia → +1 Instinto : Máx. 2x por rodada, Máx. 1x/perícia a cada cena / Perícia: Ao falhar qualquer perícia → =0 Instinto",
-   "regraAtual": "Atacar e Defender são perícias. Defender agora é um dado somado à Evasão (PD8), sem CD, e não tem \"sucesso\" nem \"falha\" próprios. Assim, a esquiva conta duas vezes (\"Esquiva: Ao esquivar\" e \"suceder em perícia\") ou nenhuma? O contrato (classes.batedor.recursos._alertaDeDesenho) já marca como BUG CONHECIDO que errar um Atacar zera o Instinto em ~98% dos turnos, com status \"canonico-mas-em-rework\" (D79). A ficha não consegue automatizar ganho nem perda enquanto isso não fechar.",
-   "gravidade": "media",
-   "paraQuem": "balanceamento",
-   "tecnicas": [
-    "batedor-recurso-instinto"
-   ]
-  },
-  {
    "id": "batedor-silencio",
    "nome": "Silêncio",
    "fonte": "Batedor > Sem-Nome Tier 3 (Ultimate)",
@@ -396,32 +368,6 @@
    ]
   },
   {
-   "id": "batedor-mapa-mental",
-   "nome": "Mapa Mental",
-   "fonte": "Batedor > Cartógrafo Tier 2",
-   "tipo": "ambigua-para-ficha",
-   "trecho": "Você mentaliza o esboço de um mapa tático, ganhando seus benefícios nesta rodada.",
-   "regraAtual": "\"Seus benefícios\" aponta sem nome para os do Desenhar Mapa de Combate (também Cartógrafo Tier 2: não Desprevenido, Coordenação, Ponto Cego, Reposicionar). Não diz se exige ter essa técnica. O Tier 2 dá só 2 escolhas, e quem pega Mapa Mental sem Desenhar Mapa de Combate fica sem saber quais benefícios recebe. A ficha não consegue listar as ações liberadas.",
-   "gravidade": "media",
-   "paraQuem": "balanceamento",
-   "tecnicas": [
-    "batedor-mapa-mental"
-   ]
-  },
-  {
-   "id": "batedor-golpe-instinto",
-   "nome": "Golpe Instinto (habilidade de Instinto)",
-   "fonte": "Batedor > Característica de classe (Instinto)",
-   "tipo": "regra-desatualizada",
-   "trecho": "Reduz a margem de crítico do seu próximo ataque em 3 (17-20).",
-   "regraAtual": "O Sistema > Dano (D22) chama isso de \"Margem de Ameaça\", e ela é por arma (contrato testes.critico.margemDeAmeaca: padrao 20, porArma true). O \"(17-20)\" supõe margem 20. Com uma arma de margem 19, o texto aceita 16-20 (redução de 3) e 17-20 (o exemplo), e a ficha não sabe qual aplicar.",
-   "gravidade": "baixa",
-   "paraQuem": "balanceamento",
-   "tecnicas": [
-    "batedor-recurso-instinto"
-   ]
-  },
-  {
    "id": "batedor-senhor-das-linhas",
    "nome": "Senhor das Linhas",
    "fonte": "Batedor > Cartógrafo Tier 3 (Ultimate)",
@@ -431,46 +377,7 @@
    "gravidade": "baixa",
    "paraQuem": "pedro",
    "tecnicas": [
-    "batedor-senhor-das-linhas"
-   ]
-  },
-  {
-   "id": "batedor-desenhar-mapa-de-exploracao",
-   "nome": "Desenhar Mapa de Exploração",
-   "fonte": "Batedor > Cartógrafo Tier 1",
-   "tipo": "referencia-inexistente",
-   "trecho": "O Mapa de Exploração é um item de raridade Incomum. [...] +5 em Sobrevivência enquanto na região do mapa. -",
-   "regraAtual": "O CSV do Bazar (data/Bazar_Khalkaria_v26.csv) não tem nenhum item \"Mapa\". A ficha não consegue pôr o item no inventário pelo Bazar, só como entrada manual. O card termina num \"-\" solto (lista vazia no dado e no HTML), talvez um benefício que faltou no Notion.",
-   "gravidade": "baixa",
-   "paraQuem": "pedro",
-   "tecnicas": [
-    "batedor-desenhar-mapa-de-exploracao"
-   ]
-  },
-  {
-   "id": "batedor-artista-apaixonado",
-   "nome": "Artista Apaixonado",
-   "fonte": "Batedor > Cartógrafo Tier 1",
-   "tipo": "referencia-inexistente",
-   "trecho": "Os mapas que você fabrica contam como mercadoria Incomum.",
-   "regraAtual": "\"Mercadoria\" não é termo definido em sistema.json nem no CSV do Bazar (0 ocorrências). O Desenhar Mapa de Exploração já diz que o mapa é \"item de raridade Incomum\", então a técnica fica sem efeito que a ficha possa representar: preço de venda? raridade? Precisa dizer o que muda.",
-   "gravidade": "baixa",
-   "paraQuem": "pedro",
-   "tecnicas": [
-    "batedor-artista-apaixonado"
-   ]
-  },
-  {
-   "id": "batedor-lingua-prateada",
-   "nome": "Língua Prateada",
-   "fonte": "Batedor (técnica geral)",
-   "tipo": "ambigua-para-ficha",
-   "trecho": "1 Ação • 2 Stamina — Treinado em Convencimento. Adicionalmente, ao suceder em um teste de Convencimento contra um comerciante garante 25% de desconto em um item.",
-   "regraAtual": "O custo de ação e Stamina está preso a uma técnica cujo primeiro efeito é treino permanente (passivo) e o segundo é um gatilho de sucesso. Não diz o que é pago: o treino? o desconto? Contrato, vocabulario.custoTipo: a ficha precisa saber se o custo é \"fixo\" por uso ou se não se aplica.",
-   "gravidade": "baixa",
-   "paraQuem": "balanceamento",
-   "tecnicas": [
-    "batedor-lingua-prateada"
+    "batedor-senhor-das-rotas"
    ]
   },
   {
@@ -484,19 +391,6 @@
    "paraQuem": "balanceamento",
    "tecnicas": [
     "batedor-cobra"
-   ]
-  },
-  {
-   "id": "batedor-agiota",
-   "nome": "Agiota",
-   "fonte": "Batedor > Trambiqueiro Tier 1",
-   "tipo": "referencia-inexistente",
-   "trecho": "Caso o alvo não consiga pagar ele fica Endividado.",
-   "regraAtual": "\"Endividado\" é escrito como condição (\"fica X\"), mas não existe em data/condicoes.json nem nos aliases do contrato. O efeito está definido na própria técnica (+5 em Convencimento, mais suscetível a ordens). É o mesmo caso de \"Marcado\" na PD17: fica como texto da fonte, e a ficha não aplica.",
-   "gravidade": "baixa",
-   "paraQuem": "site",
-   "tecnicas": [
-    "batedor-agiota"
    ]
   },
   {
@@ -578,19 +472,6 @@
    ]
   },
   {
-   "id": "brutalista-formacao-de-combate",
-   "nome": "Formação de Combate",
-   "fonte": "Brutalista > Ramo do General > Tier 2",
-   "tipo": "ambigua-para-ficha",
-   "trecho": "2+ Aliados: +2 Atacar / 3+ Aliados: +1 Atacar / 4+ Aliados: +1,5 Movimento / ... 5+ Aliados: Quando um aliado dentro do alcance executa uma criatura, ele ganha 1 ação grátis.",
-   "regraAtual": "Não há regra que diga se os degraus se somam (3 aliados = +3 ou só +1?). \"Movimento\" é ao mesmo tempo perícia (data/pericias.json) e derivado em metros, e \"+1,5\" não diz qual dos dois. \"Executa\" pode ser matar ou a propriedade de arma Executar (data/sistema.json, Marcial Precisa: \"Executar — 1x/Turno não custa Stamina\"). A ficha não consegue calcular o bônus.",
-   "gravidade": "media",
-   "paraQuem": "balanceamento",
-   "tecnicas": [
-    "brutalista-formacao-de-combate"
-   ]
-  },
-  {
    "id": "brutalista-a-ultima-parede",
    "nome": "A Última Parede",
    "fonte": "Brutalista > Ramo do Colosso > Tier 3 (Ultimate)",
@@ -665,7 +546,7 @@
    "gravidade": "baixa",
    "paraQuem": "balanceamento",
    "tecnicas": [
-    "brutalista-plano-do-general"
+    "brutalista-transtorno-obsessivo-compulsivo"
    ]
   },
   {
@@ -1742,7 +1623,7 @@
    "gravidade": "baixa",
    "paraQuem": "balanceamento",
    "tecnicas": [
-    "artilheiro-balas-de-ferro"
+    "artilheiro-fragmentacao"
    ]
   },
   {
@@ -1877,7 +1758,7 @@
   },
   {
    "id": "origem-a-forja",
-   "nome": "A Forja (Ferreiro e Artesão)",
+   "nome": "A Forja (Ferreiro) e Artesanato (Artesão)",
    "fonte": "Origens Ferreiro e Artesão",
    "tipo": "ambigua-para-ficha",
    "trecho": "A cada vez que você fabricar um item de raridade acima de ordinário que nunca havia fabricado antes, ganhe 1 nível de treinamento na perícia Ofício(Ferraria).",
@@ -1886,7 +1767,7 @@
    "paraQuem": "balanceamento",
    "tecnicas": [
     "origem-ferreiro-a-forja",
-    "origem-artesao-a-forja"
+    "origem-artesao-artesanato"
    ]
   },
   {

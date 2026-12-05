@@ -143,7 +143,7 @@ test('acima do máximo: diz o que fazer, sem prometer corte; Stamina negativa e 
 // ---------------------------------------------------------------- 3. validações
 test('técnicas acima de 3 + nível, Tier acima do nível e do limite, Marcas acima do nível', () => {
   const f = ficha({ classe: 'espadachim', nivel: 1 });
-  ['espadachim-leitura-de-batalha', 'espadachim-peso-do-fracasso', 'espadachim-limiar-da-morte', 'espadachim-pedra-de-amolar',
+  ['espadachim-adrenalina', 'espadachim-peso-do-fracasso', 'espadachim-esperanca', 'espadachim-pedra-de-amolar',
     'espadachim-respiro-do-espadachim'].forEach((id) => f.entradas.push(entrada('tecnica', id)));
   f.entradas.push(entrada('tecnica', 'espadachim-contra-guarda', 'Contra-Guarda'), entrada('ultimate', 'espadachim-sentenca-final', 'Sentença Final'),
     entrada('marca', 'espadachim-disciplina', 'Disciplina'));
@@ -237,7 +237,7 @@ test('corrupção: o motor não avisa o teto (a regra de comparação está com 
 // ---------------------------------------------------------------- 4. fora das contas
 test('efeito com número no texto que o motor não lê: aviso agregado e lembrete na entrada, sem número inventado', () => {
   const f = ficha({ raca: 'gruto', classe: 'brutalista', variante: 'gruto-rokhan' });
-  f.entradas.push(entrada('corrupcao', 'corrompido-sangue-morto', 'Sangue Morto'), entrada('tecnica', 'espadachim-leitura-de-batalha'));
+  f.entradas.push(entrada('corrupcao', 'corrompido-sangue-morto', 'Sangue Morto'), entrada('tecnica', 'espadachim-adrenalina'));
   const sem = ficha({ raca: 'gruto', classe: 'brutalista' });
   const r = avalia(f);
   assert.equal(r.nos['recurso.saude.max'].valor, avalia(sem).nos['recurso.saude.max'].valor, 'o +10 do Rokhan não entra');
@@ -293,15 +293,22 @@ test('avisos de condição com texto; nada de "Motor:", códigos de decisão, "c
   assert.equal(t.motivo, 'Força fica em "Outros", sem Ae de categoria');
 });
 
-test('efeitos de item indisponíveis: uma linha só; o selo do Batedor diz o que pode mudar', () => {
+test('efeitos de item indisponíveis: uma linha só; o selo do medidor em revisão (o Instinto do Batedor antigo) diz o que pode mudar', () => {
   const f = ficha({ classe: 'batedor' });
   f.inventario.bugigangas.push(item('item-bigorna-portatil', 'Bigorna'));
   const l = P.listaAvisos({ estado: 'ok', ficha: f, av: R.avaliar(f, { efeitos: null }), avisosMigracao: [], semEfeitos: true });
   assert.equal(l.filter((x) => /Efeitos de item indisponíveis/.test(x)).length, 1);
-  const no = R.avaliar(f).nos['recurso.classe.max'];
+  // desde o Batedor final (2026-11-26) nenhuma classe tem medidor em revisão: o Batedor não tem mais medidor
+  assert.deepEqual(Object.keys(D.classes).filter((c) => D.classes[c].medidores.some((m) => D.selos[m.st] === 'avisoClasse')), []);
+  assert.ok(!R.avaliar(f).nos['recurso.classe.max'].selos.includes('avisoClasse'));
+  // o medidor em revisão, com o Instinto como o contrato rev. 12 o trazia (dado sintético): o selo e a nota
+  const Dx = JSON.parse(JSON.stringify(D));
+  Dx.classes.batedor.medidores = [{ fo: 'contrato:classes.batedor.recursos.0', id: 'instinto', inicio: 0, nome: 'Instinto', st: 'canonico-mas-em-rework',
+    max: { fo: 'contrato:classes.batedor.recursos.0.max', st: 'canonico-mas-em-rework', t: 'num', v: 5 } }];
+  const no = R.avaliar(f, { dados: Dx }).nos['recurso.classe.max'];
   assert.ok(no.selos.includes('avisoClasse'));
   assert.equal(no.notaSelo.avisoClasse, 'o Instinto está em revisão: o máximo (5) e o zeramento podem mudar');
-  const C = require('../../js/ficha/kh-conta.js').criar({ D, nos: { 'recurso.classe.max': no }, prefixo: 'kf3' });
+  const C = require('../../js/ficha/kh-conta.js').criar({ D: Dx, nos: { 'recurso.classe.max': no }, prefixo: 'kf3' });
   const h = C.conta('recurso.classe.max');
   assert.match(h, /title="classe em rework: o Instinto está em revisão: o máximo \(5\) e o zeramento podem mudar"/);
 });

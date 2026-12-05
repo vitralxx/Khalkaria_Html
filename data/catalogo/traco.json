@@ -29,7 +29,7 @@
    "tipo": "traco",
    "nome": "Resiliência Anã",
    "icone": null,
-   "resumo": "Uma vez por descanso longo, pode rolar um teste de Fortitude com Vantagem. Você precisa de apenas 4 horas para descansar completamente. Você é imune a Envenenamento.",
+   "resumo": "Uma vez por descanso longo, pode rolar um teste de Fortitude com Vantagem. Adicionalmente, você precisa de apenas 4 horas para descansar completamente e é imune a Envenenamento.",
    "raca": "anao",
    "card": "trait-card"
   },
@@ -38,7 +38,7 @@
    "tipo": "traco",
    "nome": "Treinamento Anão",
    "icone": null,
-   "resumo": "Anões são treinados a utilizar as armas que fabricam. Você começa treinado em Armas Marciais e Armas à Distância.",
+   "resumo": "Anões são treinados a utilizar as armas que os mesmos fabricam. Você começa treinado em Armas Marciais e Armas à Distância.",
    "raca": "anao",
    "card": "trait-card"
   },
@@ -65,7 +65,7 @@
    "tipo": "traco",
    "nome": "Amado",
    "icone": null,
-   "resumo": "Você pode tentar encantar uma criatura com sua aparência eloquente. Como 1 ação, uma criatura em até 9m deve fazer um teste de Vontade contra sua CD ou fica Enfeitiçada. A criatura fica enfeitiçada até passar no teste de Vontade no final de cada turno dela ou você atacar ela. Grutos tem vantagem no teste de resistência dessa característica. Você tem +2 em interação social(qualquer) contra criaturas que gostam de você.",
+   "resumo": "Você pode tentar encantar uma criatura com sua aparência eloquente, como 1 ação, uma criatura em até 9 m deve fazer um teste de Vontade contra sua CD ou fica Enfeitiçada. A criatura fica enfeitiçada até passar no teste de Vontade no final de cada turno dela ou ao você atacá-la. Grutos tem vantagem no teste de resistência dessa característica. Adicionalmente, Você tem +2 em interação social(qualquer) contra criaturas que gostem de você.",
    "raca": "dryad",
    "card": "trait-card"
   },
@@ -110,7 +110,7 @@
    "tipo": "traco",
    "nome": "Receptáculo Natural",
    "icone": null,
-   "resumo": "Você pode conjurar duas magias de nível 1, de qualquer escola, sem um foco designado. Ao fazer isso, rola Vontade (CD 12), recebendo 1d4 de dano Psíquico em caso de falha. Escolha-as dentre as listas de magia nível 1.",
+   "resumo": "Você pode conjurar duas magias de nível 1 de qualquer escola sem um foco designado, mas ao fazer isso rola Vontade (CD 12), recebendo 1d4 de dano Psíquico em caso de falha. Escolha-as dentre as listas de magia nível 1.",
    "raca": "corrompido",
    "card": "trait-card"
   },
@@ -128,7 +128,7 @@
    "tipo": "traco",
    "nome": "Natureza Dúbia",
    "icone": null,
-   "resumo": "Você possui -2 em testes de interação social (exceto intimidação) com seres humanoides que desconfiem de você. Emana misticidade naturalmente, sendo facilmente percebido por magias que detectem isso.",
+   "resumo": "Você possui -2 em testes de interação social(Qualquer), menos intimidação, com seres humanoides que desconfiem de você. Emana misticidade naturalmente, sendo facilmente percebido por magias que detectem isso.",
    "raca": "corrompido",
    "card": "trait-card"
   },
@@ -137,7 +137,7 @@
    "tipo": "traco",
    "nome": "Corpo Mecânico",
    "icone": null,
-   "resumo": "Você é imune a efeitos biológicos: Sangramento, Envenenamento, doenças. É vulnerável (2x dano) a dano elemental. Se alimenta de sucata.",
+   "resumo": "Você é imune a efeitos biológicos como: Sangramento, Envenenamento, doenças. É vulnerável (2x dano) a dano elemental. Se alimenta de sucata.",
    "raca": "automato",
    "card": "trait-card"
   },
@@ -164,7 +164,7 @@
    "tipo": "traco",
    "nome": "Antena Sensorial",
    "icone": null,
-   "resumo": "Pode se comunicar com outros insetos remotamente e detector natural à energia mística.",
+   "resumo": "Pode se comunicar com outros insetos remotamente e é detector natural à energia mística.",
    "raca": "inseto",
    "card": "trait-card"
   },
