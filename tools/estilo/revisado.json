@@ -44,6 +44,60 @@
       "caminho": "*>table.bz-tabela:1>thead:1>tr:1>th*",
       "prop": "top",
       "motivo": "Instabilidade de tempo da captura, não mudança de CSS (2026-10-19): com o painel do navegador oculto, a captura do Bazar às vezes pega a receita ainda com a classe de entrada (bz-rc-entra, raízes .anima) e a Lista com o cabeçalho fixo medido antes de a barra assentar (--bz-bar-h 52 ou 93 px). Três rodadas seguidas alternaram o sentido. Só a EXISTÊNCIA de elementos do painel da receita e o 'top' do cabeçalho da Lista ficam revisados; qualquer outra propriedade continua comparada."
+    },
+    {
+      "pagina": "*",
+      "caminho": "html:1",
+      "prop": "height",
+      "motivo": "Virada da ficha (F4.7, aprovada pelo Pedro em 2026-12-04): a ficha nova é a dos jogadores e não há mais a faixa do Ensaio. O html[data-virada] tira o pé de 3,5rem que o css/ficha-ensaio.css reservava para ela: o body perde o padding-bottom (56px), a página encolhe 56px e o voltar ao topo desce ao lugar de sempre (30px)."
+    },
+    {
+      "pagina": "*",
+      "caminho": "html:1>body:1",
+      "prop": "height",
+      "motivo": "Virada da ficha (F4.7, aprovada pelo Pedro em 2026-12-04): a ficha nova é a dos jogadores e não há mais a faixa do Ensaio. O html[data-virada] tira o pé de 3,5rem que o css/ficha-ensaio.css reservava para ela: o body perde o padding-bottom (56px), a página encolhe 56px e o voltar ao topo desce ao lugar de sempre (30px)."
+    },
+    {
+      "pagina": "*",
+      "caminho": "html:1>body:1",
+      "prop": "padding-bottom",
+      "antes": "56px",
+      "depois": "0px",
+      "motivo": "Virada da ficha (F4.7, aprovada pelo Pedro em 2026-12-04): a ficha nova é a dos jogadores e não há mais a faixa do Ensaio. O html[data-virada] tira o pé de 3,5rem que o css/ficha-ensaio.css reservava para ela: o body perde o padding-bottom (56px), a página encolhe 56px e o voltar ao topo desce ao lugar de sempre (30px)."
+    },
+    {
+      "pagina": "*",
+      "caminho": "*#backToTop*",
+      "prop": "bottom",
+      "antes": "86px",
+      "depois": "30px",
+      "motivo": "Virada da ficha (F4.7, aprovada pelo Pedro em 2026-12-04): a ficha nova é a dos jogadores e não há mais a faixa do Ensaio. O html[data-virada] tira o pé de 3,5rem que o css/ficha-ensaio.css reservava para ela: o body perde o padding-bottom (56px), a página encolhe 56px e o voltar ao topo desce ao lugar de sempre (30px)."
+    },
+    {
+      "pagina": "*",
+      "caminho": "*#backToTop*",
+      "prop": "top",
+      "motivo": "Virada da ficha (F4.7, aprovada pelo Pedro em 2026-12-04): a ficha nova é a dos jogadores e não há mais a faixa do Ensaio. O html[data-virada] tira o pé de 3,5rem que o css/ficha-ensaio.css reservava para ela: o body perde o padding-bottom (56px), a página encolhe 56px e o voltar ao topo desce ao lugar de sempre (30px)."
+    },
+    {
+      "pagina": "bazar.lista-*",
+      "caminho": "*",
+      "prop": "*",
+      "motivo": "Virada da ficha (F4.7): o botão Levar passa a aparecer para todos, e na Lista do Bazar a coluna do nome alargava a tabela (a 1366 px com o inventário em trilho, o #bz-registro transbordava 55px). Na Lista o botão fica só com o ícone e sem a alça de arrasto: a tabela se redistribui (largura, altura e posição das células)."
+    },
+    {
+      "pagina": "bazar.receita",
+      "caminho": "html:1>body.bz-rc-aberta:1",
+      "prop": "height",
+      "motivo": "Virada da ficha (F4.7, aprovada pelo Pedro em 2026-12-04): a ficha nova é a dos jogadores e não há mais a faixa do Ensaio. O html[data-virada] tira o pé de 3,5rem que o css/ficha-ensaio.css reservava para ela: o body perde o padding-bottom (56px), a página encolhe 56px e o voltar ao topo desce ao lugar de sempre (30px)."
+    },
+    {
+      "pagina": "bazar.receita",
+      "caminho": "html:1>body.bz-rc-aberta:1",
+      "prop": "padding-bottom",
+      "antes": "56px",
+      "depois": "0px",
+      "motivo": "Virada da ficha (F4.7, aprovada pelo Pedro em 2026-12-04): a ficha nova é a dos jogadores e não há mais a faixa do Ensaio. O html[data-virada] tira o pé de 3,5rem que o css/ficha-ensaio.css reservava para ela: o body perde o padding-bottom (56px), a página encolhe 56px e o voltar ao topo desce ao lugar de sempre (30px)."
     }
   ]
 }

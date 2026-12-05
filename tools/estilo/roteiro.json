@@ -30,16 +30,16 @@
     "nav-aberta": {
       "viewport": [1366, 900],
       "localStorage": { "khalkaria_splash_seen": "1" },
-      "esperar": "#kf-toggle"
+      "esperar": "#fd-gaveta"
     },
     "trilho-ficha": {
       "viewport": [1920, 1080],
       "localStorage": {
         "khalkaria_splash_seen": "1",
         "khalkaria_nav": "{\"v\":1,\"trilho\":true,\"fechados\":[]}",
-        "khalkaria_ficha_open": "1"
+        "khalkaria_ficha3_dock": "aberto"
       },
-      "esperar": "#kf-drawer.kf-open"
+      "esperar": "html[data-ficha3=aberto] #fd-gaveta"
     }
   },
   "porPagina": {

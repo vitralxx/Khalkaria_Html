@@ -19,8 +19,10 @@
    aberto); na página da ficha, até a borda. O html[data-ensaio] (o KhSeletor marca com a faixa à vista) reserva
    o pé da página, para o fim do conteúdo e o voltar ao topo não ficarem
    embaixo dela. Abaixo dos drawers e dos pop-ups. */
-html[data-ensaio] body { padding-bottom: 3.5rem; }
-html[data-ensaio] .back-to-top { bottom: calc(30px + 3.5rem); }
+html[data-ensaio]:not([data-virada]) body { padding-bottom: 3.5rem; }
+html[data-ensaio]:not([data-virada]) .back-to-top { bottom: calc(30px + 3.5rem); }
+/* A virada (F4.7): o html[data-virada] (o KhSeletor marca) tem o data-ensaio para os estilos do seletor e do Levar,
+   mas não há faixa: o pé não é reservado. */
 .ke-faixa {
     position: fixed; left: var(--nav-w); right: 0; bottom: 0;
     z-index: calc(var(--z-ficha3) - 1);
@@ -354,6 +356,11 @@ html[data-ensaio] [data-ke-na-ficha] .ent-add[data-ke-levar] {
 html[data-ensaio] .cards .item-card > .ent-add[data-ke-levar] { float: none; align-self: flex-end; margin: 0; }
 html[data-ensaio] .cards .item-card > .ent-alca[draggable] { float: none; position: absolute; top: 1.05em; left: 1.1em; margin: 0; }
 html[data-ensaio] .c-nome-in > .ent-add[data-ke-levar], html[data-ensaio] .c-nome-in > .ent-alca[draggable] { float: none; margin: 0; }
+/* A virada (F4.7): o botão aparece para todos, e na Lista do Bazar a coluna do nome é estreita (a 1366 px, com o
+   inventário aberto, a tabela passava por baixo dele). Ali fica só o ícone (o nome está no aria-label) e sem a alça. */
+html[data-ensaio] .c-nome-in > .ent-add[data-ke-levar] { padding-inline: .3rem; }
+html[data-ensaio] .c-nome-in > .ent-add[data-ke-levar] .ke-ent-txt { display: none; }
+html[data-ensaio] .c-nome-in > .ent-alca[draggable] { display: none; }   /* na Lista, leva pelo botão ou pela tecla A */
 /* a linha de tabela marcada (a corrupção, F4.6f): os dois abrem a 1ª célula, antes do nome */
 html[data-ensaio] tr[data-kf-tipo] > td > .ent-add[data-ke-levar], html[data-ensaio] tr[data-kf-tipo] > td > .ent-alca[draggable] {
     float: none; vertical-align: middle; margin: 0 var(--esp-1) var(--esp-1) 0;
